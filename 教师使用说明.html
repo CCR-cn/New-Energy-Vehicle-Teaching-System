@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新能源汽车三维互动教学系统 · 教师使用说明</title>
+<style>
+  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#111;background:#fff;margin:0;padding:24px;line-height:1.8;font-size:13px}
+  .wrap{max-width:800px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 4px}
+  h2{font-size:15px;margin:18px 0 6px;border-left:4px solid #ff7a1a;padding-left:8px}
+  .sub{color:#555;font-size:12px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+  th,td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#f2f2f2}
+  .note{background:#fff7e6;border:1px solid #e8b36a;border-radius:6px;padding:8px 10px;font-size:12px;margin:10px 0}
+  ul{margin:6px 0;padding-left:20px}
+  .btn{display:inline-block;border:1px solid #333;border-radius:6px;padding:6px 14px;font-size:13px;cursor:pointer;background:#f5f5f5;margin:8px 0}
+  @media print{.btn{display:none}body{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>新能源汽车三维互动教学系统 · 教师使用说明</h1>
+  <div class="sub">版本 V1.0（P1~P13 收尾版） · 单文件离线 · 适用手机/电脑浏览器 · 打印本说明：点击下方按钮或 Ctrl+P</div>
+  <button class="btn" onclick="window.print()">打印本说明</button>
+
+  <div class="note">教学示意声明：本系统为教学示意级通用构型，不代表任何具体车型实车结构；所有参数、读数、波形、故障码均为教学示意值，非实车诊断依据。实车作业请以车型维修手册与现行国标为准。</div>
+
+  <h2>一、打开与运行</h2>
+  <ul>
+    <li>双击 HTML 文件用 Chrome / Edge / Safari 打开即可，无需安装、无需联网（Three.js 已内嵌，体积&lt;1MB）。</li>
+    <li>手机：用浏览器打开同一文件；竖屏/横屏自适应，工具栏可收纳，图例常驻。</li>
+    <li>建议课堂用"投影"模式（顶栏）切换高对比深色，"字号"调大便于后排观看。</li>
+  </ul>
+
+  <h2>二、模块与课堂组织（首页总目录）</h2>
+  <table>
+    <tr><th>篇</th><th>模块</th><th>教学用途</th></tr>
+    <tr><td>认知篇</td><td>3D 整车总览 / 2D 系统详图 / 架构对比</td><td>认识部件布置与四系统线路；对比纯电/插混/增程差异。</td></tr>
+    <tr><td>专题篇</td><td>充电流程时序 / BMS 专题 / 热管理回路</td><td>讲清快/慢充路径、BMS 采样与保护、三回路热管理。</td></tr>
+    <tr><td>实训篇</td><td>高压安全实训 / 故障诊断训练</td><td>断电六步演练、防护穿戴、急救排序；万用表/示波器/DTC 诊断。</td></tr>
+    <tr><td>考核篇</td><td>测验考核</td><td>选择/判断/识别拖拽/回路连线组卷考试，错题本与成绩单。</td></tr>
+  </table>
+
+  <h2>三、教师专用入口</h2>
+  <ul>
+    <li><b>故障注入</b>：顶栏 ⚙ → 诊断训练页教师面板，口令 <b>2026</b> 解锁后选择故障注入；学生端不显示答案。清除故障恢复"正常车"。</li>
+    <li><b>组卷</b>：测验考核 → 教师组卷，勾选题目保存试卷，"用已存试卷考试"。</li>
+    <li><b>讲解模式</b>：顶栏"讲解模式"，六章分步自动切换视图/图层/工况；←/→ 翻页、Esc 退出，兼容翻页笔。</li>
+    <li><b>讲义打印</b>：顶栏"讲义打印"生成白底讲义（2D 图或讲解章节+部件清单），无交互控件。</li>
+  </ul>
+
+  <h2>四、关键教学口径（务必强调）</h2>
+  <ul>
+    <li>快充绕过 OBC（充电口→PDU→电池）；慢充经过 OBC。</li>
+    <li>增程发动机只发电不驱动车轮；插混发动机可直驱。</li>
+    <li>断电后等待电容放电≥5min（以手册为准），验电≤60V DC 才可按无电作业；先脱离电源再施救。</li>
+    <li>高压维修≥2 人协同、1 人监护，持低压电工作业证（GB/T 47439-2026）。</li>
+  </ul>
+
+  <h2>五、成绩与进度</h2>
+  <ul>
+    <li>测验成绩、错题本、诊断记录、学习进度均存浏览器 localStorage，刷新不丢；"学习进度"页汇总。</li>
+    <li>成绩单/实训报告可打印（姓名栏手填）。</li>
+  </ul>
+
+  <h2>六、依据标准</h2>
+  <ul>
+    <li>GB/T 27930-2023 充电通信；GB/T 20234.1/.3-2023、.2-2015 充电接口；GB/T 18487.1-2023 传导充电。</li>
+    <li>GB 18384-2025 电动汽车安全；GB/T 47439-2026 维修作业安全；《电动汽车安全指南》放电等待。</li>
+  </ul>
+
+  <div class="note">遗留说明：3D 为低多边形示意模型，非精确装配；手机实测帧率因机型而异，低端机可关闭"显示连接管线"与爆炸图以提升流畅度。</div>
+</div>
+</body>
+</html>

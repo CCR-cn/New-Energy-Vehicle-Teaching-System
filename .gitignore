@@ -1,0 +1,17 @@
+# 安卓构建产物与本地配置
+android-project/.gradle/
+android-project/build/
+android-project/app/build/
+android-project/local.properties
+android-project/.idea/
+*.apk
+*.aab
+
+# Windows 启动器编译产物（源码保留，exe 按需重编）
+tools/*.exe
+
+# 临时与系统文件
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini

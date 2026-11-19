@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>新能源汽车三维互动教学系统 · 三维构造总览</title>
 <style>
+/* SECTION: motor */
+#motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+#viewMot{position:absolute;inset:0;display:none;background:#0e131c;z-index:6;overflow:auto;padding:52px 12px 16px}
+.motHead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#motBack{margin-left:auto;border:1px solid #33405e;background:#1c2536;color:#9fb0cc;border-radius:8px;padding:8px 14px;font-size:13px;min-height:40px}
+#motInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#motFieldCv,#motInvCv{width:100%;height:220px;display:block;background:#101623;border:1px solid #2c3852;border-radius:10px}
+#motRpm{width:100%;accent-color:#ff7a1a;height:26px}
+#motCmp{width:100%;border-collapse:collapse;font-size:12px}
+#motCmp th,#motCmp td{border:1px solid #2c3852;padding:6px 8px;text-align:left;color:#c6d2e8}
+#motCmp th{background:#101623;color:#8fa0bf}
+
 /* SECTION: base */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -476,6 +488,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
   <button id="chgBtn">充电时序</button>
   <button id="bmsBtn">BMS 专题</button>
   <button id="thBtn">热管理</button>
+  <button id="motBtn">电机专题</button>
   <button id="safeBtn">安全实训</button>
   <button id="diagBtn">诊断训练</button>
   <button id="diagGear" title="教师设置">⚙</button>
@@ -604,6 +617,23 @@ body.fs1 #infoCard h2{font-size:19px!important}
     <div id="thValves"></div>
     <div id="thText"></div>
     <div class="thNote">通用教学构型：实际车型阀件方案（四通阀/多通阀/电磁阀组合）差异较大，本页为示意回路。冷却液蓝=冷 / 红=热，冷媒紫色。点击节点可跳回 3D 整车定位。</div>
+  </div>
+  <!-- SECTION: motview -->
+  <div id="viewMot">
+    <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">驱动电机系统构造与检修</h3><button id="motBack">← 返回总览</button></div>
+    <div class="bmsGrid">
+      <div class="bmsCard"><h3>永磁同步电机 PMSM（点击任一级查看）</h3><svg id="motPmsmSvg" viewBox="0 0 640 300"></svg><div id="motInfo"></div></div>
+      <div class="bmsCard"><h3>感应异步电机 ASM（点击任一级查看）</h3><svg id="motAsmSvg" viewBox="0 0 640 300"></svg><div class="bmsNote">异步电机无永磁体，转子靠感应电流励磁（鼠笼导条），成本低、耐温好，多用于商用车/部分车型辅驱。</div></div>
+      <div class="bmsCard"><h3>三相旋转磁场与驱动/发电</h3><canvas id="motFieldCv" width="560" height="220"></canvas>
+        <label style="font-size:12px;color:#9fb0cc;display:block;margin-top:8px">转速：<span id="motRpmVal">3000</span> rpm</label>
+        <input type="range" id="motRpm" min="0" max="12000" value="3000">
+        <div class="diagBtnRow"><button id="motModeDrive" class="on">驱动（电能→机械能）</button><button id="motModeGen">发电回收（机械能→电能）</button></div>
+        <div id="motFieldNote" style="font-size:12px;color:#c6d2e8;line-height:1.7"></div></div>
+      <div class="bmsCard"><h3>MCU 逆变桥（直流→三相交流）</h3><canvas id="motInvCv" width="560" height="220"></canvas>
+        <div class="bmsNote">六只 IGBT 按 PWM 轮流导通，把母线直流逆变为 U/V/W 三相交流；回收时反并联二极管整流回充。示意动画。</div></div>
+      <div class="bmsCard" style="min-width:100%"><h3>PMSM 与 ASM 对比</h3><table id="motCmp"></table>
+        <div class="bmsNote">依据 GB/T 18488-2024《电动汽车用驱动电机系统》（2024-05-28 实施）：绕组对机壳冷态绝缘≥20MΩ、耐电压 2U+1000V 1min、电机本体 IP67。本页参数为教学示意值。</div></div>
+    </div>
   </div>
   <!-- SECTION: homeview -->
   <div id="viewHome">
@@ -1849,6 +1879,8 @@ function showInfoCard(id){
   document.getElementById("icFault").textContent=p.fault;
   document.getElementById("icService").textContent=p.service;
   document.getElementById("infoCard").style.display="block";
+  var me=document.getElementById("motEnterBtn");
+  if(me)me.style.display=(id==="motor"||id==="mcu")?"block":"none";
 }
 function hideInfoCard(){state.selected=null;document.getElementById("infoCard").style.display="none";if(state.focusPart){state.focusPart=null;applyHighlight();if(svgRoot)apply2dLayers();}}
 /* SECTION: arch-switch */
@@ -2444,6 +2476,7 @@ function processFlow(now){
     d.el.setAttribute("cy",pt.y);
   }
 }
+/* SECTION: motor */
 /* SECTION: class */
 var cls={proj:false,fs:0,prog:{visited:{},chapters:{}}};
 function clsLoad(){try{var p=JSON.parse(localStorage.getItem("clsProg")||"null");if(p)cls.prog=p;}catch(e){}}
@@ -2452,7 +2485,7 @@ function clsVisit(v){cls.prog.visited[v]=1;clsSave();}
 function clsChapterDone(c){cls.prog.chapters[c]=1;clsSave();}
 var HOME_SECS=[
 {name:"认知篇",items:[["3d","3D 整车总览"],["2d","2D 系统详图"],["cmp","架构对比"]]},
-{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"]]},
+{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"]]},
 {name:"实训篇",items:[["safe","高压安全实训"],["diag","故障诊断训练"]]},
 {name:"考核篇",items:[["quiz","测验考核"]]}
 ];
@@ -3365,6 +3398,99 @@ var TH_MODES=[
 ];
 var TH_VALVE_LABEL={ptc:"PTC 加热阀",chiller:"Chiller 阀",radiator:"散热器阀",valve4:"四通阀换向",cond:"冷凝器支路",evap:"蒸发器支路",engRad:"发动机散热器阀"};
 var TH_POS={pumpBat:[380,430],ptc:[540,160],coolPlate:[500,430],chiller:[420,240],radiator:[700,180],pumpMot:[620,430],mcu:[780,310],motor:[880,310],comp:[660,110],valveGrp:[700,250],condenser:[300,150],evaporator:[190,150],outdoorHX:[830,180],batteryPack:[500,340],engine:[800,430],enginePump:[910,430],engineRadiator:[800,500]};
+/* SECTION: motor */
+var MOT_PARTS={
+pmsm:[
+{id:"shell",name:"壳体水套",x:40,desc:"铝合金壳体带螺旋水套，冷却液循环带走定子热量；防护等级 IP67（GB/T 18488-2024）。损伤：水套渗漏、壳体裂纹。"},
+{id:"stator",name:"定子（铁芯+三相绕组）",x:170,desc:"硅钢片叠压铁芯+U/V/W 三相绕组，通三相交流产生旋转磁场。损伤：匝间短路、对壳绝缘低、绕组烧蚀。"},
+{id:"rotor",name:"转子（永磁体+转轴）",x:300,desc:"转轴上嵌钕铁硼永磁体，磁场与定子旋转磁场作用产生转矩。损伤：退磁（过温）、磁钢脱落。"},
+{id:"resolver",name:"旋转变压器",x:430,desc:"检测转子位置/转速，供 MCU 做磁场定向控制。损伤：信号漂移、插头进水→抖动/无法行驶。"},
+{id:"bearing",name:"端盖轴承",x:540,desc:"前后端盖+深沟球轴承支撑转轴。损伤：磨损异响、旷量、电腐蚀。"}],
+asm:[
+{id:"shell",name:"壳体水套",x:40,desc:"与 PMSM 类似的水冷壳体，IP67。"},
+{id:"stator",name:"定子（三相绕组）",x:170,desc:"三相绕组产生旋转磁场，与 PMSM 定子原理相同。"},
+{id:"rotor",name:"鼠笼转子",x:300,desc:"铜/铝导条+端环构成鼠笼，旋转磁场在导条感应电流产生转矩；无永磁体、无退磁风险，转差率存在。"},
+{id:"resolver",name:"旋变/速度传感器",x:430,desc:"检测转速供矢量控制；部分方案用编码器。"},
+{id:"bearing",name:"端盖轴承",x:540,desc:"支撑转轴，检修同 PMSM。"}]};
+var MOT_CMP=[["转子励磁","永磁体（钕铁硼）","感应电流（鼠笼）"],["功率密度","高","较低"],["成本","磁钢贵","低"],["高温风险","退磁","无退磁"],["转差","同步无转差","有转差"],["典型应用","乘用车主驱","商用车/辅驱"]];
+var mot={ready:false,type:"pmsm",mode:"drive",rpm:3000};
+function motInit(){
+  if(mot.ready)return;
+  mot.ready=true;
+  motBuildExplode("pmsm",document.getElementById("motPmsmSvg"));
+  motBuildExplode("asm",document.getElementById("motAsmSvg"));
+  var tb=document.getElementById("motCmp");
+  tb.innerHTML="<tr><th>维度</th><th>永磁同步 PMSM</th><th>感应异步 ASM</th></tr>";
+  MOT_CMP.forEach(function(r){var tr=document.createElement("tr");r.forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td);});tb.appendChild(tr);});
+  document.getElementById("motRpm").addEventListener("input",function(e){mot.rpm=+e.target.value;document.getElementById("motRpmVal").textContent=mot.rpm;});
+  document.getElementById("motModeDrive").addEventListener("click",function(){mot.mode="drive";this.classList.add("on");document.getElementById("motModeGen").classList.remove("on");});
+  document.getElementById("motModeGen").addEventListener("click",function(){mot.mode="gen";this.classList.add("on");document.getElementById("motModeDrive").classList.remove("on");});
+  document.getElementById("motInfo").textContent=MOT_PARTS.pmsm[0].desc;
+}
+function motBuildExplode(type,svg){
+  svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  MOT_PARTS[type].forEach(function(pt,i){
+    var g=svgEl("g",{"class":"node",style:"cursor:pointer",transform:"translate("+pt.x+",60)"},root);
+    var col=(pt.id==="rotor")?"#ff7a1a":(pt.id==="stator"?"#2f6fed":(pt.id==="resolver"?"#35c46f":"#8b93a5"));
+    if(pt.id==="shell"){svgEl("rect",{x:0,y:0,width:90,height:120,rx:10,fill:"none",stroke:col,"stroke-width":3},g);}
+    else if(pt.id==="stator"){svgEl("rect",{x:10,y:10,width:70,height:100,rx:8,fill:"none",stroke:col,"stroke-width":3},g);for(var k=0;k<3;k++){svgEl("line",{x1:20+k*20,y1:15,x2:20+k*20,y2:105,stroke:col,"stroke-width":2},g);}}
+    else if(pt.id==="rotor"){svgEl("rect",{x:25,y:25,width:40,height:70,rx:6,fill:col,opacity:0.7},g);svgEl("line",{x1:45,y1:-15,x2:45,y2:135,stroke:"#c6d2e8","stroke-width":4},g);if(type==="asm"){for(var b=0;b<4;b++){svgEl("line",{x1:30+b*10,y1:30,x2:30+b*10,y2:90,stroke:"#e8b36a","stroke-width":2},g);}}}
+    else if(pt.id==="resolver"){svgEl("circle",{cx:45,cy:60,r:22,fill:"none",stroke:col,"stroke-width":3},g);svgEl("circle",{cx:45,cy:60,r:8,fill:col},g);}
+    else{svgEl("circle",{cx:45,cy:60,r:26,fill:"none",stroke:col,"stroke-width":4},g);svgEl("circle",{cx:45,cy:60,r:12,fill:"none",stroke:col,"stroke-width":2},g);}
+    var t=svgEl("text",{x:45,y:160,"text-anchor":"middle",fill:"#dfe6f2","font-size":11},g);
+    t.textContent=pt.name.split("（")[0];
+    g.addEventListener("click",function(){document.getElementById("motInfo").textContent="【"+pt.name+"】"+pt.desc;});
+  });
+}
+function motTick(now){
+  var t=now/1000;
+  var w=mot.rpm/60*2*Math.PI*0.05; /* 教学降速 */
+  var ang=t*w;
+  var cv=document.getElementById("motFieldCv");
+  var ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  var cx=140,cy=110,R=80;
+  var phases=[["#ff7a1a",0],["#35c46f",2*Math.PI/3],["#2f6fed",4*Math.PI/3]];
+  /* 三相正弦 */
+  phases.forEach(function(ph,i){
+    ctx.strokeStyle=ph[0];ctx.lineWidth=2;ctx.beginPath();
+    for(var x=0;x<240;x++){var y=110-40*Math.sin(x/240*4*Math.PI+ang+ph[1]);if(x===0)ctx.moveTo(300+x,y);else ctx.lineTo(300+x,y);}
+    ctx.stroke();
+  });
+  /* 合成磁场矢量 */
+  var vx=Math.cos(ang),vy=Math.sin(ang);
+  ctx.strokeStyle="#e8b36a";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+vx*R,cy+vy*R);ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,cy,R,0,2*Math.PI);ctx.strokeStyle="#33405e";ctx.lineWidth=1.5;ctx.stroke();
+  /* 转子跟随 */
+  var ra=(mot.mode==="drive")?ang:ang-0.5;
+  ctx.strokeStyle="#ff7a1a";ctx.lineWidth=5;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(ra)*R*0.6,cy+Math.sin(ra)*R*0.6);ctx.stroke();
+  ctx.fillStyle="#8fa0bf";ctx.font="11px sans-serif";
+  ctx.fillText("合成磁场",cx-25,cy+R+18);
+  ctx.fillText(mot.mode==="drive"?"转子跟随（驱动）":"转子超前（发电）",300,200);
+  document.getElementById("motFieldNote").textContent=mot.mode==="drive"?"驱动：三相电流合成磁场旋转，永磁转子被拖着同步旋转，电能→机械能。":"发电回收：车轮反拖转子，转子磁场切割定子绕组感应三相电动势，经 MCU 整流回充，机械能→电能。";
+  /* 逆变桥 */
+  var iv=document.getElementById("motInvCv");
+  var c2=iv.getContext("2d");
+  c2.clearRect(0,0,iv.width,iv.height);
+  c2.strokeStyle="#8fa0bf";c2.lineWidth=2;
+  c2.beginPath();c2.moveTo(40,30);c2.lineTo(520,30);c2.moveTo(40,190);c2.lineTo(520,190);c2.stroke();
+  c2.fillStyle="#8fa0bf";c2.font="11px sans-serif";c2.fillText("母线+（电池/PDU）",40,20);c2.fillText("母线−",40,208);
+  var legX=[140,280,420];
+  var names=["U","V","W"];
+  legX.forEach(function(x,i){
+    var onTop=Math.sin(ang+i*2*Math.PI/3)>0;
+    c2.strokeStyle="#33405e";c2.beginPath();c2.moveTo(x,30);c2.lineTo(x,190);c2.stroke();
+    c2.fillStyle=onTop?"#ff7a1a":"#33405e";c2.fillRect(x-12,60,24,26);
+    c2.fillStyle=onTop?"#33405e":"#ff7a1a";c2.fillRect(x-12,130,24,26);
+    c2.strokeStyle=phases[i][0];c2.lineWidth=3;
+    c2.beginPath();c2.moveTo(x,110);c2.lineTo(x+60,110);c2.stroke();
+    c2.fillStyle=phases[i][0];c2.fillText(names[i],x+66,114);
+  });
+  c2.fillStyle="#8fa0bf";c2.fillText("上/下桥臂 IGBT 按 PWM 互补导通 → U/V/W 三相交流",140,215);
+}
 /* SECTION: cp-guide */
 var CP_STATES=[
 {id:"open",name:"未连接",s3:false,s2:false,k:false,v1:"12V",v2:"—",cc:"开路",
@@ -4480,7 +4606,9 @@ function setView(v){
   if(!renderer&&v==="3d")v="2d";
   state.view=v;
   hideInfoCard();
-  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog");
+  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot");
+  document.getElementById("viewMot").style.display=isMot?"block":"none";
+  if(isMot)motInit();
   document.getElementById("viewHome").style.display=isHome?"block":"none";
   document.getElementById("viewProg").style.display=isProg?"block":"none";
   if(isHome)clsHomeRender();
@@ -4494,8 +4622,8 @@ function setView(v){
   document.getElementById("viewBms").style.display=isBms?"block":"none";
   document.getElementById("viewTh").style.display=isTh?"block":"none";
   document.getElementById("viewSafe").style.display=isSafe?"block":"none";
-  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg)?"hidden":"visible";
-  document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg)?"none":"block";
+  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"hidden":"visible";
+  document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"none":"block";
   if(isBms)bmsInit();
   if(isTh){thInit();thSyncArch();}
   if(isSafe)safeInit();
@@ -4565,6 +4693,7 @@ function loop(){
   if(state.view==="safe")safeTick(now);
   if(state.view==="diag")diagScopeTick(now);
   if(state.view==="quiz")quizTick(now);
+  if(state.view==="mot")motTick(now);
   if((state.scenario||state.view==="chg")&&state.view!=="cmp")applyHighlight();
   if(state.view==="cmp")cmpRender(now);
   else if(renderer&&(state.view==="3d"||state.view==="chg"))renderer.render(scene,camera);
@@ -4764,6 +4893,11 @@ function bindUI(){
   /* P11：测验考核 */
   document.getElementById("quizBtn").addEventListener("click",function(){setView("quiz");});
   document.getElementById("quizBack").addEventListener("click",function(){setView("3d");});
+  /* P14：电机专题 */
+  document.getElementById("motBtn").addEventListener("click",function(){setView("mot");});
+  document.getElementById("motBack").addEventListener("click",function(){setView("3d");});
+  document.getElementById("detailBtn").insertAdjacentHTML("afterend","<button id=\"motEnterBtn\" style=\"display:none;margin-top:8px;width:100%;border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:9px;font-size:13px;min-height:40px\">进入电机专题 →</button>");
+  document.getElementById("motEnterBtn").addEventListener("click",function(){setView("mot");});
   /* P12：课堂辅助 */
   clsLoad();
   document.body.appendChild(document.getElementById("printSheet"));

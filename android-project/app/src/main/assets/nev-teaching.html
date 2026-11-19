@@ -9,6 +9,12 @@
 #mot3dHolder{height:340px;border:1px solid #2c3852;border-radius:10px;overflow:hidden;background:#101623;position:relative}
 #mot3dHolder canvas{display:block;touch-action:none}
 #m3Info{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#m3Pop{display:none;position:absolute;right:10px;top:10px;width:min(320px,80%);max-height:calc(100% - 20px);overflow:auto;background:rgba(20,27,42,.97);border:1px solid #ff7a1a66;border-radius:12px;padding:12px;z-index:5}
+#m3Pop h4{font-size:14px;color:#ff9a4d;margin-bottom:6px;padding-right:26px}
+#m3Pop .sec{margin-top:8px}
+#m3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
+#m3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
+#m3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
 #motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
@@ -628,7 +634,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
     <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">驱动电机系统构造与检修</h3><button id="motBack">← 返回总览</button></div>
     <div class="bmsGrid">
       <div class="bmsCard" style="min-width:100%"><h3>电机 3D 结构与工作原理（拖动旋转 · 点击部件看说明）</h3>
-        <div id="mot3dHolder"></div>
+        <div id="mot3dHolder"><div id="m3Pop"><button id="m3PopClose">×</button><h4 id="m3PopName"></h4><div class="sec"><h5>结构与作用</h5><p id="m3PopDesc"></p></div><div class="sec"><h5>工作原理</h5><p id="m3PopPrin"></p></div><div class="sec"><h5>常见故障与检修</h5><p id="m3PopFault"></p></div><div class="sec"><h5>当前状况提示</h5><p id="m3PopState"></p></div></div></div>
         <div class="diagBtnRow">
           <button id="m3TypeP" class="on">永磁同步 PMSM</button>
           <button id="m3TypeA">感应异步 ASM</button>
@@ -3519,6 +3525,14 @@ function motTick(now){
 /* SECTION: motor3d */
 var m3={ready:false,renderer:null,scene:null,camera:null,groups:{},phaseMeshes:[],statorMat:null,bearingMats:[],rotorGrp:null,shellMat:null,arrow:null,type:"pmsm",state:"normal",run:true,explode:0,shellOp:0.25,ang:0,last:0,ctl:{theta:0.9,phi:1.15,radius:7.5},pick:[],moved:0};
 var M3_OFF={shell:[0,2.4,0],endcapF:[2.2,0,0],endcapR:[-2.2,0,0],bearingF:[1.5,0,0],bearingR:[-1.5,0,0],stator:[0,0,0],rotor:[0.9,0,0],resolver:[-3.1,0,0]};
+var M3_POP={
+shell:{name:"壳体水套",desc:"铝合金壳体带螺旋水套，冷却液循环带走定子热量；支撑整机并满足 IP67 防护（GB/T 18488-2024）。",prin:"冷却液从进水口进入螺旋水套，沿定子外圆流动吸热后出水口回到散热器/Chiller，与热管理回路联动。",fault:"水套渗漏→绝缘下降/过温；壳体裂纹→防护失效。检修：打压检漏、查冷却液液位与水泵。"},
+stator:{name:"定子（铁芯+三相绕组）",desc:"硅钢片叠压铁芯+U/V/W 三相绕组，是产生旋转磁场的静止部分。",prin:"三相绕组通入相位互差120°的交流电，合成幅值恒定、匀速旋转的磁场；转速 n=60f/p。",fault:"匝间短路（三相电阻不平衡>5%）、对壳绝缘低（冷态应≥20MΩ）、绕组烧蚀。检修：毫欧档测三相平衡、兆欧档测对壳绝缘。"},
+rotorP:{name:"转子（永磁体+转轴）",desc:"转轴上嵌钕铁硼永磁体，红蓝交替为 N/S 极。",prin:"永磁转子磁场被定子旋转磁场拖着同步旋转，无转差；发电时转子超前磁场切割绕组。",fault:"过温退磁→转矩下降；磁钢脱落→扫膛。检修：查退磁（反电动势偏低）、异响与振动。"},
+rotorA:{name:"鼠笼转子",desc:"铜/铝导条+两端端环构成鼠笼，无永磁体。",prin:"旋转磁场在导条中感应电流，感应磁场与定子磁场作用产生转矩；转子转速略低于同步速（转差率）。",fault:"导条断裂→转矩脉动/启动困难；端环开焊。检修：电流频谱分析、振动检测。"},
+resolver:{name:"旋转变压器",desc:"检测转子位置与转速的传感器，励磁+正余弦两组信号。",prin:"MCU 靠旋变角度做磁场定向控制（FOC），保证定子磁场始终与转子磁场保持正确夹角。",fault:"信号漂移/插头进水→抖动、无法行驶、报旋变故障码。检修：测励磁与正余弦阻值、示波器看包络。"},
+bearing:{name:"端盖轴承",desc:"前后端盖+深沟球轴承支撑转轴，保证气隙均匀。",prin:"轴承承受径向/轴向载荷，使转子与定子保持均匀气隙（约0.5~1mm示意）。",fault:"磨损异响、旷量、电腐蚀→振动/扫膛。检修：听诊/测振，更换轴承（见拆装演练）。"},
+endcap:{name:"端盖",desc:"封闭壳体两端、安装轴承与旋变，保证同轴度。",prin:"端盖止口与壳体配合定位轴承外圈，拆装需对角均匀紧固螺栓。",fault:"止口磨损→同轴度差→扫膛；螺栓松动。检修：查止口配合、按扭矩对角紧固。"}};
 var M3_STATE_TXT={
 normal:"正常运行：三相电流平衡，合成磁场匀速旋转，转子平稳跟随，轴承无旷量，温度正常。",
 hot:"过温降功率：定子绕组温度超限（示意>150℃），MCU 限制电流→转速/转矩下降。模型定子发红、转速自动降至 30%。原因常为冷却回路故障（水泵/水套），关联热管理模块。",
@@ -3553,6 +3567,7 @@ function mot3dInit(){
   document.getElementById("m3State").addEventListener("change",function(e){m3.state=e.target.value;document.getElementById("m3Info").textContent=M3_STATE_TXT[m3.state];});
   document.getElementById("m3Explode").addEventListener("input",function(e){m3.explode=e.target.value/100;});
   document.getElementById("m3Shell").addEventListener("input",function(e){m3.shellOp=e.target.value/100;});
+  document.getElementById("m3PopClose").addEventListener("click",function(){document.getElementById("m3Pop").style.display="none";});
 }
 function mot3dBuild(type){
   m3.type=type;
@@ -3625,14 +3640,24 @@ function mot3dPick(e){
   var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
   var rc=new THREE.Raycaster();rc.setFromCamera(nd,m3.camera);
   var hits=rc.intersectObjects(m3.pick,false);
-  if(!hits.length)return;
+  var pop=document.getElementById("m3Pop");
+  if(!hits.length){pop.style.display="none";return;}
   var id=hits[0].object.userData.mid;
-  var map={shell:"shell",stator:"stator",rotor:"rotor",resolver:"resolver",bearingF:"bearing",bearingR:"bearing",endcapF:"bearing",endcapR:"bearing"};
-  var key=map[id]||"shell";
-  var list=MOT_PARTS[m3.type];
-  var found=null;
-  list.forEach(function(pt){if(pt.id===key)found=pt;});
-  if(found)document.getElementById("m3Info").textContent="【"+found.name+"】"+found.desc;
+  var key=id;
+  if(id==="rotor")key=(m3.type==="pmsm")?"rotorP":"rotorA";
+  if(id==="bearingF"||id==="bearingR")key="bearing";
+  if(id==="endcapF"||id==="endcapR")key="endcap";
+  var info=M3_POP[key];
+  if(!info){pop.style.display="none";return;}
+  document.getElementById("m3PopName").textContent=info.name;
+  document.getElementById("m3PopDesc").textContent=info.desc;
+  document.getElementById("m3PopPrin").textContent=info.prin;
+  document.getElementById("m3PopFault").textContent=info.fault;
+  var stTxt="当前状况："+document.getElementById("m3State").selectedOptions[0].textContent+"。";
+  if(m3.state!=="normal")stTxt+=M3_STATE_TXT[m3.state];
+  document.getElementById("m3PopState").textContent=stTxt;
+  pop.style.display="block";
+  document.getElementById("m3Info").textContent="【"+info.name+"】"+info.desc;
 }
 function mot3dTick(now){
   if(!m3.ready)return;

@@ -5801,19 +5801,20 @@ function vcuBuild(type){
     for(var q=0;q<6;q++){cy(g,0.02,0.34,0x35c46f,0.35+q*0.1,0,-1.07,"z");}
     g=grp("vcuEar");bx(g,0.3,0.12,0.5,0x8b93a5,1.45,-0.3,0);bx(g,0.3,0.12,0.5,0x8b93a5,-1.45,-0.3,0);
   }else{
+    /* 等距环形布局：半径3.4、11个外围节点相邻间距约1.9，大于节点尺寸，杜绝重叠 */
     var NODES=[
       {id:"sysVcu",p:[0,0.4,0],c:0xc98a8a,aux:false},
-      {id:"sysMcu",p:[2.6,0.2,1.2],c:0xc98a8a,aux:false},
-      {id:"sysBatt",p:[2.6,0.2,-1.6],c:0xc98a8a,aux:false},
-      {id:"sysBms",p:[1.2,0.2,-2.6],c:0xc98a8a,aux:false},
-      {id:"sysCluster",p:[-1.4,0.2,2.4],c:0x9b59d0,aux:false},
-      {id:"sysObc",p:[-2.8,0.2,1.2],c:0x9b59d0,aux:true},
-      {id:"sysDcdc",p:[-2.8,0.2,-1.2],c:0x9b59d0,aux:false},
-      {id:"sys12v",p:[-1.4,0.2,-2.4],c:0x2e8b57,aux:false},
-      {id:"sysAcCtrl",p:[0,0.2,2.9],c:0x9b59d0,aux:true},
-      {id:"sysEps",p:[0,0.2,-2.9],c:0x9b59d0,aux:true},
-      {id:"sysPedalA",p:[1.6,0.2,2.4],c:0x30343c,aux:false},
-      {id:"sysStart",p:[-1.6,0.2,-2.4],c:0x30343c,aux:false}];
+      {id:"sysMcu",p:[2.85,0.2,1.85],c:0xc98a8a,aux:false},
+      {id:"sysBatt",p:[3.4,0.2,0],c:0xc98a8a,aux:false},
+      {id:"sysBms",p:[2.85,0.2,-1.85],c:0xc98a8a,aux:false},
+      {id:"sysCluster",p:[-2.23,0.2,2.57],c:0x9b59d0,aux:false},
+      {id:"sysObc",p:[-3.27,0.2,0.94],c:0x9b59d0,aux:true},
+      {id:"sysDcdc",p:[-3.27,0.2,-0.94],c:0x9b59d0,aux:false},
+      {id:"sys12v",p:[-2.23,0.2,-2.57],c:0x2e8b57,aux:false},
+      {id:"sysAcCtrl",p:[-0.47,0.2,3.37],c:0x9b59d0,aux:true},
+      {id:"sysEps",p:[1.44,0.2,-3.08],c:0x9b59d0,aux:true},
+      {id:"sysPedalA",p:[1.44,0.2,3.08],c:0x30343c,aux:false},
+      {id:"sysStart",p:[-0.47,0.2,-3.37],c:0x30343c,aux:false}];
     NODES.forEach(function(nd){
       var g=grp(nd.id);
       var m=bx(g,nd.id==="sysVcu"?0.9:0.6,0.35,nd.id==="sysVcu"?0.7:0.45,nd.c,nd.p[0],nd.p[1],nd.p[2]);

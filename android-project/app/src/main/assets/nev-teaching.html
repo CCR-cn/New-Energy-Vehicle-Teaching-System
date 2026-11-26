@@ -91,9 +91,9 @@
 #a3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
 #a3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
 #a3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
-#acCycleSvg,#acHeatSvg,#acCompSvg,#acPtcSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
-#acCycleSvg .node,#acHeatSvg .node,#acCompSvg .node,#acPtcSvg .node{cursor:pointer}
-#acCycleInfo,#acHeatInfo,#acCompInfo,#acPtcInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#acCycleSvg,#acHeatSvg,#acCompSvg,#acPtcSvg,#acHeatStructSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#acCycleSvg .node,#acHeatSvg .node,#acCompSvg .node,#acPtcSvg .node,#acHeatStructSvg .node{cursor:pointer}
+#acCycleInfo,#acHeatInfo,#acCompInfo,#acPtcInfo,#acHeatStructInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
 #acFaultTable{width:100%;border-collapse:collapse;font-size:12px}
 #acFaultTable th,#acFaultTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8;vertical-align:top}
 #acFaultTable th{background:#101623;color:#8fa0bf}
@@ -983,6 +983,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
           <button id="a3TypeScroll" class="on">涡旋压缩机</button>
           <button id="a3TypePtcC">黏接陶瓷 PTC</button>
           <button id="a3TypePtcM">金属管状 PTC</button>
+          <button id="a3TypeHeat">制热系统</button>
           <button id="a3Run" class="on">运行</button>
         </div>
         <select id="a3State">
@@ -1007,6 +1008,9 @@ body.fs1 #infoCard h2{font-size:19px!important}
         <svg id="acHeatSvg" viewBox="0 0 1000 320"></svg>
         <div id="acHeatInfo">红=高温冷却液 · 蓝=低温冷却液 · 灰虚线=空气路径（鼓风机→蒸发芯体/加热芯体→出风口热风）。点击部件查看。</div>
       </div>
+      <div class="bmsCard" style="min-width:100%"><h3>制热系统 2D 结构图（对照教材图6-27 原图布局 · 点击部件/管路看讲解）</h3>
+        <svg id="acHeatStructSvg" viewBox="0 0 1000 430"></svg>
+        <div id="acHeatStructInfo">PTC 加热器→加热器水泵→加热芯体（高温冷却液红路）；加热芯体→PTC 回液（低温冷却液蓝路）；鼓风机（车外新风/车内循环风）→蒸发芯体→加热芯体→出风口热风。点击任一部件或管路查看。</div></div>
       <div class="bmsCard" style="min-width:100%"><h3>涡旋压缩机 2D 结构（定涡盘/动涡盘相位差180° · 六工作腔由外向内缩小 · 点击看讲解）</h3>
         <svg id="acCompSvg" viewBox="0 0 1000 320"></svg>
         <div id="acCompInfo">定涡盘固定机架、动涡盘由驱动电机驱动公转；两盘啮合相位差180°；外围滤芯吸气、中心孔阀片排气。点击区域查看。</div>
@@ -5173,13 +5177,20 @@ acCore:{name:"加热芯体",desc:"图6-27：高温冷却液流经的换热芯体
 acEvapCore:{name:"蒸发芯体",desc:"图6-27 风道中的蒸发芯体（制冷除湿用）。",prin:"制热时空气也可流经它除湿后再加热（风道布置示意）。",fault:"脏堵→风量小。检修：清洁/换滤芯。"},
 acBlower:{name:"鼓风机",desc:"图6-27：驱动车外新风/车内循环风流过芯体。",prin:"风量由调速模块控制；失效→出风口无风（表6-21）。",fault:"失效→更换鼓风机；调速模块烧坏→无法调节风量（表6-21）。"},
 acOutlet:{name:"出风口",desc:"图6-27：热风出口。",prin:"吸收热量后的空气从此排出提高车内温度。",fault:"无风查鼓风机/风门/滤芯。"},
-acTempSensor:{name:"PTC 温度传感器",desc:"检测温度供控制与保护（教材构造列表）。",prin:"硅化物线性 PTC 热敏电阻常用于温度传感器（视野拓展）。",fault:"失效→系统无法启动/制冷时断时续（表6-21 更换）。"}};
+acTempSensor:{name:"PTC 温度传感器",desc:"检测温度供控制与保护（教材构造列表）。",prin:"硅化物线性 PTC 热敏电阻常用于温度传感器（视野拓展）。",fault:"失效→系统无法启动/制冷时断时续（表6-21 更换）。"},
+acFresh:{name:"车外新风进",desc:"图6-27 鼓风机车外新风进口。",prin:"引入车外新鲜空气进入鼓风机，与循环风按风门比例混合。",fault:"进口堵塞→风量不足。检修：清理进口与滤芯。"},
+acRecirc:{name:"车内循环风进",desc:"图6-27 鼓风机车内循环风进口。",prin:"车内空气再循环，升温/降温更快；与新风由风门切换。",fault:"风门卡滞→无法切换进风模式。检修：查风门执行器。"},
+acHotPipe:{name:"高温冷却液管路",desc:"图6-27 PTC→加热器水泵→加热芯体的高温冷却液供给管路。",prin:"把 PTC 加热后的冷却液送至加热芯体供空气吸热。",fault:"泄漏/堵塞→无热风。检修：查漏与循环通畅。"},
+acColdPipe:{name:"低温冷却液管路",desc:"图6-27 加热芯体→PTC 的回液管路（低温冷却液）。",prin:"在加热芯体放热后的冷却液回 PTC 再加热，构成循环。",fault:"泄漏→冷却液不足、制热差。检修：查漏并按规范补充。"},
+acImpeller:{name:"鼓风机叶轮",desc:"鼓风机内离心叶轮（图6-27 风扇叶片）。",prin:"电机带动叶轮旋转产生气流，把空气送过蒸发芯体/加热芯体。",fault:"轴承磨损→异响；失效→出风口无风（表6-21 更换鼓风机）。"},
+acDuct:{name:"风道（自然风进）",desc:"图6-27 鼓风机到芯体的风道。",prin:"引导气流先过蒸发芯体（除湿）再过加热芯体（吸热）到出风口。",fault:"风门/风道漏风→出风不足。检修：查密封与风门。"}};
 var AC_STATE_TXT={
 normal:"正常运行：压缩机连续吸气压缩排气；PTC 按外界温度自限温发热；制冷/制热循环正常。",
 compFail:"空调压缩机故障：动涡盘停转、无排气（模型光点停止）。对应表6-21：系统无法启动/不制冷→更换空调压缩机；检修前高压断电+放电。",
 sensorFail:"PTC 温度传感器失效：自限温反馈丢失，模型演示发热失控全功率闪红警示。对应表6-21：更换 PTC 温度传感器。",
 overheat:"空调控制单元温度过高：保护性间歇停机→制冷时断时续（模型压缩机blink停转）。对应表6-21：更换空调控制单元。"};
 var AC_OFF_SCROLL={acFixed:[0,1.2,0],acOrbit:[0,0.6,0],acChamber:[0,0.3,0],acDischarge:[0,1.8,0],acFilter:[0,-0.4,1.4],acMotor:[0,-1.4,0],acCtrl:[1.6,0.6,0]};
+var AC_OFF_HEAT={acPtc:[0,1.4,0],acPump:[-1.2,0.8,0],acCore:[0,0.4,0],acEvapCore:[0,-0.6,0],acBlower:[-1.2,-0.4,0],acOutlet:[1.4,0,0],acHotPipe:[0,0.8,0.8],acColdPipe:[0.8,0.8,0],acFresh:[-0.8,0.4,0],acRecirc:[-0.8,-0.4,0],acDuct:[0,-0.4,0.8]};
 var AC_OFF_PTCC={acChip:[0,1.0,0],acFin:[0,0.5,1.2],acTempSensor:[1.5,0.6,0]};
 var AC_OFF_PTCM={acTube:[0,1.0,0],acAlFin:[0,0.5,1.2],acThermo:[-1.6,0.6,0],acFuse:[1.6,0.6,0]};
 var ac={ready:false,type:"scroll",renderer:null,scene:null,camera:null,groups:{},pick:[],ctl:{theta:0.8,phi:1.05,radius:7},explode:0,shellOp:0.25,shellMat:null,run:true,state:"normal",temp:10,orbitGrp:null,chamberDots:[],dischargeMat:null,chipMats:[],tubeMat:null,extra:[],last:0,moved:0,lastTxt:""};
@@ -5206,28 +5217,30 @@ function acInit(){
   el.addEventListener("pointerup",up);
   el.addEventListener("pointercancel",up);
   el.addEventListener("wheel",function(e){e.preventDefault();ac.ctl.radius=Math.max(3,Math.min(20,ac.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
-  function typeBtn(id,type,txt){document.getElementById(id).addEventListener("click",function(){["a3TypeScroll","a3TypePtcC","a3TypePtcM"].forEach(function(x){document.getElementById(x).classList.remove("on");});this.classList.add("on");acBuild(type);document.getElementById("a3Info").textContent=txt;});}
+  function typeBtn(id,type,txt){document.getElementById(id).addEventListener("click",function(){["a3TypeScroll","a3TypePtcC","a3TypePtcM","a3TypeHeat"].forEach(function(x){document.getElementById(x).classList.remove("on");});this.classList.add("on");acBuild(type);document.getElementById("a3Info").textContent=txt;});}
   typeBtn("a3TypeScroll","scroll","涡旋压缩机：动涡盘公转（不自转），六工作腔由外向内缩小→连续吸气/压缩/排气；中心阀片排气、外周滤芯吸气。点击部件看讲解。");
   typeBtn("a3TypePtcC","ptcC","黏接陶瓷 PTC：陶瓷芯片+铝波纹散热片+树脂胶黏接。拖外界温度滑杆：温度升高→电阻增大→发热降低（自限温）。点击部件看讲解。");
   typeBtn("a3TypePtcM","ptcM","金属管状 PTC：镍铁合金丝发热管+镶铝散热片，配套温度控制器+热熔断器。拖温度滑杆看自限温。点击部件看讲解。");
+  typeBtn("a3TypeHeat","heat","制热系统（图6-27 硬件）：PTC 加热水泵送加热芯体；鼓风机双进风→蒸发芯体→加热芯体→出风口。红点=高温冷却液、蓝点=低温冷却液、灰→橙点=空气被加热。点击部件看讲解。");
   document.getElementById("a3Run").addEventListener("click",function(){ac.run=!ac.run;this.classList.toggle("on",ac.run);this.textContent=ac.run?"运行":"停止";});
   document.getElementById("a3State").addEventListener("change",function(e){ac.state=e.target.value;document.getElementById("a3Info").textContent=AC_STATE_TXT[ac.state];});
   document.getElementById("a3Temp").addEventListener("input",function(e){ac.temp=+e.target.value;document.getElementById("a3TempVal").textContent=ac.temp;});
   document.getElementById("a3Explode").addEventListener("input",function(e){ac.explode=e.target.value/100;});
   document.getElementById("a3Shell").addEventListener("input",function(e){ac.shellOp=e.target.value/100;});
   document.getElementById("a3PopClose").addEventListener("click",function(){document.getElementById("a3Pop").style.display="none";});
-  acCycle2d();acHeat2d();acComp2d();acPtc2d();
+  acCycle2d();acHeat2d();acComp2d();acPtc2d();acHeatStruct2d();
 }
 function acBuild(type){
   ac.type=type;
   (ac.extra||[]).forEach(function(o){ac.scene.remove(o);});ac.extra=[];
   for(var k in ac.groups)ac.scene.remove(ac.groups[k]);
-  ac.groups={};ac.pick=[];ac.chamberDots=[];ac.chipMats=[];ac.orbitGrp=null;ac.dischargeMat=null;ac.tubeMat=null;ac.shellMat=null;
+  ac.groups={};ac.pick=[];ac.chamberDots=[];ac.chipMats=[];ac.orbitGrp=null;ac.dischargeMat=null;ac.tubeMat=null;ac.shellMat=null;ac.impellerGrp=null;ac.flowDots=[];
   function grp(id){var g=new THREE.Group();g.userData.mid=id;ac.groups[id]=g;ac.scene.add(g);return g;}
   function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);ac.pick.push(mesh);return mesh;}
   function mat(color,op){var m=new THREE.MeshStandardMaterial({color:color,roughness:0.45,metalness:0.35,transparent:true,opacity:(op===undefined?1:op)});m.transparent=m.opacity<0.999;m.depthWrite=m.opacity>=0.999;return m;}
   function bx(g,w,hh,d,color,x,y,z,op){var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat(color,op));mesh.position.set(x,y,z);return reg(g,mesh);}
   function cy(g,r,len,color,x,y,z,axis,op){var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,22),mat(color,op));if(axis==="z")mesh.rotation.x=Math.PI/2;if(axis==="x")mesh.rotation.z=Math.PI/2;mesh.position.set(x,y,z);return reg(g,mesh);}
+  function pipeSeg(g,x1,y1,z1,x2,y2,z2,color){var len=Math.hypot(x2-x1,y2-y1,z2-z1);var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,len,10),mat(color));mesh.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);mesh.lookAt(x2,y2,z2);mesh.rotateX(Math.PI/2);return reg(g,mesh);}
   function spiral(g,color,phase,y){
     for(var i=0;i<44;i++){
       var t=i/44*2.6*2*Math.PI;
@@ -5275,6 +5288,40 @@ function acBuild(type){
     g3=grp("acThermo");bx(g3,0.35,0.25,0.2,0x4a5a74,-1.5,0.3,0);
     g3=grp("acFuse");cy(g3,0.07,0.3,0xe8b36a,1.5,0.3,0,"x");
   }
+  if(type==="heat"){
+    var g4=grp("acPtc");
+    bx(g4,1.6,0.5,0.9,0x6a2a2a,0.7,1.7,0);
+    for(var fp=0;fp<10;fp++){bx(g4,0.04,0.3,0.8,0xb8bec9,0.05+fp*0.145,2.05,0);}
+    g4=grp("acPump");
+    cy(g4,0.18,0.3,0x8b93a5,-0.7,1.35,0,"x");
+    bx(g4,0.25,0.25,0.25,0x2e8b57,-0.95,1.35,0);
+    g4=grp("acCore");
+    bx(g4,1.6,0.7,0.9,0xc98a8a,0.7,0.1,0);
+    for(var fc=0;fc<8;fc++){bx(g4,0.03,0.6,0.85,0x8b3a3a,0.05+fc*0.185,0.1,0);}
+    g4=grp("acEvapCore");
+    bx(g4,1.6,0.6,0.9,0x4a3a6a,0.7,-0.75,0);
+    for(var fe=0;fe<8;fe++){bx(g4,0.03,0.5,0.85,0x2f6fed,0.05+fe*0.185,-0.75,0);}
+    g4=grp("acBlower");
+    var hous=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.5,24,1,true),mat(0x8b93a5,0.5));hous.rotation.x=Math.PI/2;hous.position.set(-1.9,-0.75,0);reg(g4,hous);
+    ac.impellerGrp=new THREE.Group();ac.impellerGrp.position.set(-1.9,-0.75,0);g4.add(ac.impellerGrp);
+    for(var bl=0;bl<4;bl++){var bm2=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.08,0.3),mat(0x30343c));bm2.rotation.z=bl*Math.PI/4;bm2.userData.mid="acBlower";ac.impellerGrp.add(bm2);ac.pick.push(bm2);}
+    cy(g4,0.1,0.5,0x30343c,-1.9,-0.75,0,"z");
+    g4=grp("acFresh");cy(g4,0.09,0.7,0x35c46f,-2.45,-0.35,0,"x");
+    g4=grp("acRecirc");cy(g4,0.09,0.7,0xe8b36a,-2.45,-1.15,0,"x");
+    g4=grp("acDuct");bx(g4,1.0,0.35,0.5,0x555b66,-0.9,-0.75,0);
+    g4=grp("acOutlet");bx(g4,0.5,0.6,0.8,0x3a4a3a,2.4,0.1,0);
+    for(var ar=0;ar<3;ar++){var cone=new THREE.Mesh(new THREE.ConeGeometry(0.07,0.25,10),mat(0xe8b36a));cone.rotation.z=-Math.PI/2;cone.position.set(2.85,0.1+(ar-1)*0.18,0);reg(g4,cone);}
+    g4=grp("acHotPipe");
+    pipeSeg(g4,-0.1,1.7,0,-0.7,1.7,0,0xe33b3b);pipeSeg(g4,-0.7,1.7,0,-0.7,1.53,0,0xe33b3b);
+    pipeSeg(g4,-0.52,1.35,0,0.7,1.35,0,0xe33b3b);pipeSeg(g4,0.7,1.35,0,0.7,0.45,0,0xe33b3b);
+    g4=grp("acColdPipe");
+    pipeSeg(g4,1.5,0.1,0,1.9,0.1,0,0x2f6fed);pipeSeg(g4,1.9,0.1,0,1.9,1.7,0,0x2f6fed);pipeSeg(g4,1.9,1.7,0,1.5,1.7,0,0x2f6fed);
+    var hotPts=[[-0.1,1.7,0],[-0.7,1.7,0],[-0.7,1.35,0],[0.7,1.35,0],[0.7,0.45,0]];
+    var coldPts=[[1.5,0.1,0],[1.9,0.1,0],[1.9,1.7,0],[1.5,1.7,0]];
+    var airPts=[[-1.9,-0.75,0],[-0.9,-0.75,0],[0.7,-0.75,0],[0.7,0.1,0],[1.6,0.1,0],[2.4,0.1,0]];
+    function addDots(pts,n,kind){for(var i=0;i<n;i++){var dm=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.8});var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),dm);dot.userData.phase=i/n;ac.scene.add(dot);ac.extra.push(dot);ac.flowDots.push({mesh:dot,pts:pts,kind:kind});}}
+    addDots(hotPts,4,"hot");addDots(coldPts,4,"cold");addDots(airPts,5,"air");
+  }
   for(var gk in ac.groups)ac.groups[gk].userData.base=ac.groups[gk].position.clone();
 }
 function acPick(e){
@@ -5300,7 +5347,7 @@ function acTick(now){
   if(!ac.ready)return;
   var dt=Math.min(0.1,(now-(ac.last||now))/1000);ac.last=now;
   var t=now/1000;
-  var OFF=(ac.type==="scroll")?AC_OFF_SCROLL:(ac.type==="ptcC")?AC_OFF_PTCC:AC_OFF_PTCM;
+  var OFF=(ac.type==="scroll")?AC_OFF_SCROLL:(ac.type==="heat")?AC_OFF_HEAT:(ac.type==="ptcC")?AC_OFF_PTCC:AC_OFF_PTCM;
   for(var k in ac.groups){var o=OFF[k]||[0,0,0];ac.groups[k].position.set(o[0]*ac.explode,o[1]*ac.explode,o[2]*ac.explode);}
   if(ac.type==="scroll"){
     var run=ac.run&&ac.state!=="compFail";
@@ -5323,6 +5370,22 @@ function acTick(now){
     if(ac.shellMat){ac.shellMat.opacity=ac.shellOp;ac.shellMat.transparent=ac.shellOp<0.999;ac.shellMat.depthWrite=ac.shellOp>=0.999;}
     var st2="压缩机："+(run?"连续吸气/压缩/排气":"停机")+(ac.state==="overheat"?"（保护间歇）":"")+" · 工作腔光点由外向内=吸气→压缩→排气 · 中心阀片闪=排气";
     if(st2!==ac.lastTxt){ac.lastTxt=st2;document.getElementById("a3Info").textContent=st2;}
+  }else if(ac.type==="heat"){
+    var runH=ac.run&&ac.state!=="compFail";
+    if(ac.impellerGrp&&runH)ac.impellerGrp.rotation.z+=dt*6;
+    (ac.flowDots||[]).forEach(function(fd){
+      fd.mesh.visible=runH;
+      if(!runH)return;
+      var speed=(fd.kind==="air")?0.25:0.2;
+      var frac=(t*speed+fd.mesh.userData.phase)%1;
+      var seg=frac*(fd.pts.length-1),i0=Math.min(fd.pts.length-2,Math.floor(seg)),f=seg-i0;
+      fd.mesh.position.set(fd.pts[i0][0]+(fd.pts[i0+1][0]-fd.pts[i0][0])*f,fd.pts[i0][1]+(fd.pts[i0+1][1]-fd.pts[i0][1])*f,fd.pts[i0][2]+(fd.pts[i0+1][2]-fd.pts[i0][2])*f);
+      if(fd.kind==="hot"){fd.mesh.material.color.setHex(0xe33b3b);fd.mesh.material.emissive.setHex(0xe33b3b);}
+      else if(fd.kind==="cold"){fd.mesh.material.color.setHex(0x2f6fed);fd.mesh.material.emissive.setHex(0x2f6fed);}
+      else{var h2=frac;fd.mesh.material.color.setRGB(0.6+0.4*h2,0.6-0.2*h2,0.6-0.4*h2);fd.mesh.material.emissive.setRGB(0.3+0.4*h2,0.3-0.1*h2,0.3-0.2*h2);}
+    });
+    var stH="制热系统：PTC 加热冷却液→加热器水泵→加热芯体（红点=高温冷却液）；回液蓝点=低温冷却液；鼓风机空气经蒸发芯体/加热芯体吸热→出风口热风（灰→橙点）。";
+    if(stH!==ac.lastTxt){ac.lastTxt=stH;document.getElementById("a3Info").textContent=stH;}
   }else{
     /* PTC 自限温：开关型示意，居里点约40℃ */
     var power=(ac.state==="sensorFail")?1:(ac.temp<40?1:Math.max(0.12,1-(ac.temp-40)/22));
@@ -5475,6 +5538,87 @@ function acPtc2d(){
   region("acThermo",600,225,150,32,"#4a5a74","温度控制器（配套）");
   region("acFuse",780,225,150,32,"#e8b36a","热熔断器（配套）");
   txt(750,272,"配套保护更安全 · 散热效果好","#8fa0bf",11);
+}
+function acHeatStruct2d(){
+  var svg=document.getElementById("acHeatStructSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  function region(id,draw){
+    var g=svgEl("g",{"class":"node"},root);
+    draw(g);
+    g.addEventListener("click",function(){acInfoSet(id,"acHeatStructInfo");});
+    return g;
+  }
+  function arrow(x,y,dx,dy,c){
+    var len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+    svgEl("line",{x1:x,y1:y,x2:x+dx,y2:y+dy,stroke:c,"stroke-width":3},root);
+    svgEl("path",{d:"M"+(x+dx)+" "+(y+dy)+"L"+(x+dx-ux*10-uy*5)+" "+(y+dy-uy*10+ux*5)+"L"+(x+dx-ux*10+uy*5)+" "+(y+dy-uy*10-ux*5)+"Z",fill:c},root);
+  }
+  /* PTC 加热器（顶部，带散热鳍片） */
+  region("acPtc",function(g){
+    svgEl("rect",{x:500,y:25,width:260,height:85,rx:8,fill:"#3a2a2a",stroke:"#8b93a5","stroke-width":2.5},g);
+    for(var i=0;i<16;i++){svgEl("line",{x1:515+i*15,y1:35,x2:515+i*15,y2:100,stroke:"#b8bec9","stroke-width":2},g);}
+    var t=svgEl("text",{x:630,y:18,"text-anchor":"middle",fill:"#dfe6f2","font-size":13},g);t.textContent="PTC加热器";
+  });
+  /* 加热器水泵 M */
+  region("acPump",function(g){
+    svgEl("circle",{cx:390,cy:125,r:22,fill:"#1c2536",stroke:"#8b93a5","stroke-width":2.5},g);
+    var t=svgEl("text",{x:390,y:130,"text-anchor":"middle",fill:"#dfe6f2","font-size":14},g);t.textContent="M";
+    svgEl("rect",{x:412,y:115,width:14,height:20,fill:"#8b93a5"},g);
+    var t2=svgEl("text",{x:330,y:129,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);t2.textContent="加热器水泵";
+  });
+  /* 高温冷却液管路（红）：PTC左→泵→加热芯体顶 */
+  region("acHotPipe",function(g){
+    svgEl("path",{d:"M500 60L390 60L390 103",fill:"none",stroke:"#e33b3b","stroke-width":4},g);
+    svgEl("path",{d:"M426 125L560 125L560 200",fill:"none",stroke:"#e33b3b","stroke-width":4},g);
+    svgEl("path",{d:"M560 165L554 153L566 153Z",fill:"#e33b3b"},g);
+    var t=svgEl("text",{x:480,y:150,"text-anchor":"middle",fill:"#e33b3b","font-size":12},g);t.textContent="高温冷却液";
+  });
+  /* 低温冷却液管路（蓝）：加热芯体右→PTC右 */
+  region("acColdPipe",function(g){
+    svgEl("path",{d:"M760 235L800 235L800 60L760 60",fill:"none",stroke:"#2f6fed","stroke-width":4},g);
+    svgEl("path",{d:"M800 150L794 162L806 162Z",fill:"#2f6fed"},g);
+    var t=svgEl("text",{x:865,y:150,"text-anchor":"middle",fill:"#2f6fed","font-size":12},g);t.textContent="低温冷却液";
+  });
+  /* 加热芯体 */
+  region("acCore",function(g){
+    svgEl("rect",{x:540,y:200,width:220,height:70,rx:4,fill:"#c98a8a",opacity:0.85,stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:650,y:240,"text-anchor":"middle",fill:"#101623","font-size":13},g);t.textContent="加热芯体";
+  });
+  /* 蒸发芯体 */
+  region("acEvapCore",function(g){
+    svgEl("rect",{x:540,y:275,width:220,height:60,rx:4,fill:"#4a3a6a",opacity:0.9,stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:650,y:310,"text-anchor":"middle",fill:"#dfe6f2","font-size":13},g);t.textContent="蒸发芯体";
+  });
+  /* 鼓风机（圆形+叶轮） */
+  region("acBlower",function(g){
+    svgEl("circle",{cx:280,cy:300,r:65,fill:"#1c2536",stroke:"#8b93a5","stroke-width":3},g);
+    for(var b=0;b<3;b++){var a=b*2*Math.PI/3+0.4;svgEl("line",{x1:280,y1:300,x2:280+60*Math.cos(a),y2:300+60*Math.sin(a),stroke:"#8fa0bf","stroke-width":3},g);}
+    var t=svgEl("text",{x:280,y:296,"text-anchor":"middle",fill:"#dfe6f2","font-size":13},g);t.textContent="鼓风机";
+  });
+  /* 车外新风进 / 车内循环风进 */
+  region("acFresh",function(g){
+    arrow(150,240,70,32,"#35c46f");
+    var t=svgEl("text",{x:120,y:228,"text-anchor":"middle",fill:"#35c46f","font-size":12},g);t.textContent="车外新风进";
+  });
+  region("acRecirc",function(g){
+    arrow(170,392,65,-40,"#e8b36a");
+    var t=svgEl("text",{x:140,y:412,"text-anchor":"middle",fill:"#e8b36a","font-size":12},g);t.textContent="车内循环风进";
+  });
+  /* 风道（自然风进） */
+  region("acDuct",function(g){
+    svgEl("path",{d:"M345 285L480 252L540 252L540 320L480 320L345 315Z",fill:"#555b66",opacity:0.55,stroke:"#8b93a5","stroke-width":1.5},g);
+    arrow(400,268,60,-14,"#8fa0bf");
+    var t=svgEl("text",{x:430,y:240,"text-anchor":"middle",fill:"#8fa0bf","font-size":12},g);t.textContent="自然风进";
+  });
+  /* 出风口 + 热风出 */
+  region("acOutlet",function(g){
+    svgEl("rect",{x:830,y:205,width:120,height:70,rx:4,fill:"#1c2536",stroke:"#8b93a5","stroke-width":2.5},g);
+    var t=svgEl("text",{x:890,y:245,"text-anchor":"middle",fill:"#dfe6f2","font-size":13},g);t.textContent="出风口";
+    arrow(955,222,35,0,"#e8b36a");arrow(955,240,35,0,"#e8b36a");arrow(955,258,35,0,"#e8b36a");
+    var t2=svgEl("text",{x:960,y:196,"text-anchor":"middle",fill:"#e8b36a","font-size":12},g);t2.textContent="热风出";
+  });
+  txt(500,420,"对照教材图6-27 布局：PTC→水泵→加热芯体（红=高温冷却液）· 芯体→PTC（蓝=低温冷却液）· 鼓风机双进风→蒸发芯体→加热芯体→出风口热风 · 点击看讲解","#8fa0bf",11);
 }
 /* SECTION: cp-guide */
 var CP_STATES=[

@@ -99,6 +99,22 @@
 #acFaultTable th{background:#101623;color:#8fa0bf}
 #acFaultTable td.f{color:#ff9a4d}
 @media (max-width:760px){#viewAc{padding:44px 8px 12px}}
+/* SECTION: vcu */
+#vcuBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+#viewVcu{position:absolute;inset:0;display:none;background:#0e131c;z-index:6;overflow:auto;padding:52px 12px 16px}
+#vcu3dHolder{height:340px;border:1px solid #2c3852;border-radius:10px;overflow:hidden;background:#101623;position:relative}
+#vcu3dHolder canvas{display:block;touch-action:none}
+#v3Info{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#v3Pop{display:none;position:absolute;right:10px;top:10px;width:min(320px,80%);max-height:calc(100% - 20px);overflow:auto;background:rgba(20,27,42,.97);border:1px solid #ff7a1a66;border-radius:12px;padding:12px;z-index:5}
+#v3Pop h4{font-size:14px;color:#ff9a4d;margin-bottom:6px;padding-right:26px}
+#v3Pop .sec{margin-top:8px}
+#v3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
+#v3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
+#v3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
+#vcuSysSvg,#vcuHwSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#vcuSysSvg .node,#vcuHwSvg .node{cursor:pointer}
+#vcuSysInfo,#vcuHwInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+@media (max-width:760px){#viewVcu{padding:44px 8px 12px}}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
 #motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
@@ -297,7 +313,7 @@ body.print-sheet #printSheet{display:block}
 }
 /* 投影高对比：仅改背景/文字，线路规范色保持不变 */
 body.proj{background:#000;color:#fff}
-body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk,body.proj #viewStr,body.proj #viewAc{background:#000!important;color:#fff}
+body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk,body.proj #viewStr,body.proj #viewAc,body.proj #viewVcu{background:#000!important;color:#fff}
 body.proj #notice,body.proj .safeStd,body.proj .diagStd,body.proj .bmsNote,body.proj .thNote{background:#1a1a00;color:#ffd75e}
 body.proj .arch-btn,body.proj button{border-color:#888}
 /* 字号三档 */
@@ -588,6 +604,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
   <button id="brkBtn">制动专题</button>
   <button id="strBtn">转向专题</button>
   <button id="acBtn">空调专题</button>
+  <button id="vcuBtn">整车控制专题</button>
   <button id="safeBtn">安全实训</button>
   <button id="diagBtn">诊断训练</button>
   <button id="diagGear" title="教师设置">⚙</button>
@@ -1050,6 +1067,61 @@ body.fs1 #infoCard h2{font-size:19px!important}
           <div class="faultCard" style="flex:1;min-width:230px"><h4>检修要点与扩展</h4><p>表6-21 四类故障逐项排查；制冷剂泄漏先检漏修复再按规范加注（水分过高需换制冷剂/干燥瓶）；电动压缩机为高压部件：检修前断电+放电等待、测对壳绝缘（扩展安全要求，关联安全实训）；鼓风机/调速模块查供电与 PWM 信号；PTC 查高压供电、温度传感器与配套温度控制器/热熔断器。</p></div>
         </div>
         <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》6.3（6.3.1/6.3.2、图6-25~6-27、表6-21）整理并扩展；所有参数为教学示意值。</div></div>
+    </div>
+  </div>
+  <!-- SECTION: vcuview -->
+  <div id="viewVcu">
+    <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">整车控制系统构造与检修（教材项目7）</h3><button id="vcuBack">← 返回总览</button></div>
+    <div class="bmsGrid">
+      <div class="bmsCard" style="min-width:100%"><h3>整车控制 3D 结构（拖动旋转 · 点击部件/节点看说明）</h3>
+        <div id="vcu3dHolder"><div id="v3Pop"><button id="v3PopClose">×</button><h4 id="v3PopName"></h4><div class="sec"><h5>结构与作用</h5><p id="v3PopDesc"></p></div><div class="sec"><h5>工作原理</h5><p id="v3PopPrin"></p></div><div class="sec"><h5>常见故障与检修</h5><p id="v3PopFault"></p></div><div class="sec"><h5>当前状况提示</h5><p id="v3PopState"></p></div></div></div>
+        <div class="diagBtnRow">
+          <button id="v3TypeHw" class="on">VCU 控制器硬件</button>
+          <button id="v3TypeSys">整车控制系统拓扑</button>
+          <button id="v3Run" class="on">运行</button>
+        </div>
+        <select id="v3State">
+          <option value="normal">状况：正常运行</option>
+          <option value="lowbatt">状况：电量低·能量优化管理（关闭辅助用电）</option>
+          <option value="limp">状况：非严重故障·跛行回家</option>
+          <option value="canfail">状况：CAN 通信故障</option>
+        </select>
+        <label style="font-size:12px;color:#9fb0cc;display:block">爆炸分解（硬件模式）</label>
+        <input type="range" class="m3Range" id="v3Explode" min="0" max="100" value="0">
+        <label style="font-size:12px;color:#9fb0cc;display:block">壳体不透明度（硬件模式）</label>
+        <input type="range" class="m3Range" id="v3Shell" min="0" max="100" value="25">
+        <div id="v3Info">硬件模式：VCU 壳体/控制板/主芯片/CAN 收发器/电源模块/两组插接件。拓扑模式：VCU 居中，绿线=CAN 总线（信号光点往返），橙线=高压动力路径，红线=低压供电路径；「电量低」演示关闭辅助用电、「跛行」限功率、「CAN 故障」信号中断。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>整车控制系统工作原理 2D 图（对照教材图7-1 · 带图例 · 正交走线 · 点击节点看讲解）</h3>
+        <svg id="vcuSysSvg" viewBox="0 0 1000 500"></svg>
+        <div id="vcuSysInfo">传感器与各子系统控制器把整车运行信息与实时状态反馈给 VCU；VCU 按驾驶员意图与控制策略运算，经 CAN 总线和硬件接口把指令传给各子系统控制器或执行器。点击任一节点查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>VCU 控制器硬件 2D 结构图（俯视+剖面 · 点击区域看讲解）</h3>
+        <svg id="vcuHwSvg" viewBox="0 0 1000 400"></svg>
+        <div id="vcuHwInfo">VCU 硬件示意：壳体+密封+控制板（主芯片/CAN 收发器/电源模块）+两组整车线束插接件+安装耳。点击区域查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>整车控制九大功能（教材7.1.2 原文摘要）</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>1 驾驶员意图解析</h4><p>根据加速踏板和制动踏板信号解析驾驶意图（加速、减速、制动等）；VCU 按计算规则把踏板信号转化为驱动电机转矩命令，直接（或经 CAN）送给电机控制器，控制其输出功率进而控制电机转速。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>2 整车状态监测与显示</h4><p>通过传感器和 CAN 总线监测车辆状态，把各子系统状态与故障诊断信息送车载信息显示系统经组合仪表显示：车速、里程、驱动电机转速/温度、动力电池电量/电压/电流、故障信息等。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>3 工作模式判断与驱动控制</h4><p>用启动开关状态、充电信号、加速/制动踏板位置、车速等判断整车工作模式（充电模式/行驶模式）；再按当前与前一阶段参数状态核算转矩能力与即将输出的合理转矩，实现驱动控制。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>4 整车能量优化管理</h4><p>控制驱动电机、空调、制动、转向、冷却等用电设备优化能量、提高续驶里程。例：动力电池电量较低时 VCU 发指令关闭部分辅助设备（音响、空调等），电能优先供行驶并保证安全。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>5 整车通信网络管理</h4><p>管理整车通信网络，经 CAN 协调驱动电机、空调、转向、制动、冷却等系统通信：信息组织与传输、网络状态监控、网络节点管理、信息优先权动态分配、网络故障诊断与维修等。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>6 制动能量回收控制</h4><p>综合判断车速、驾驶员制动意图与动力电池状态，控制驱动电机回收制动能量：达到回收条件时 VCU 向电机控制器发指令使电机进入再生制动状态，把部分制动能量存入动力电池，提高能量利用效率。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>7 故障诊断和处理</h4><p>监控车辆电控系统并做故障诊断与安全保护；按传感器输入与 CAN 通信信息对故障诊断、等级分类、报警显示、故障码存储；不太严重的故障可让车辆「跛行回家」。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>8 电动化辅助系统管理</h4><p>电动化辅助系统包括电动空调、电动控制（制动/转向等）、电动助力转向、辅助动力电池加热系统等；整车控制系统根据动力电池状态对其进行管理。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>9 远程控制</h4><p>远程信息查询、远程充电控制、远程空调控制等：APP 实时查电量/续航/空调状态/电池温度；离车较远提前开空调调温；车厂也可经远程控制收集常见故障信息为开发节约成本。</p></div>
+        </div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>构造 · 知识链接 · 课堂讨论 · 检修扩展</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>三大组成（7.1.1 原文）</h4><p>低压电气控制系统：控制低压电气设备和电路，如低压蓄电池、刮水器、照明灯，以及低压电气设备、整车控制器（VCU）、高压电气设备的电路电源等。高压电气控制系统：控制高压电气设备，如动力电池、驱动电机和 DC/DC 变换器等。整车网络化控制系统：用于 VCU 与电机控制器、BMS、车身控制管理系统、信息显示系统等子系统的通信与管理；VCU 一般通过 CAN 总线与各子系统实现通信与管理。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>知识链接：VCU 四性</h4><p>VCU 是纯电动汽车整车控制系统的核心部件，必须具有高可靠性以及良好的容错性、电磁兼容性和环境适应性，以保障纯电动汽车的安全、稳定运行（教材原文）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>知识链接：再生制动</h4><p>再生制动（regenerative braking）又称反馈制动：制动时车辆将动能转化为电能并储存起来，而不是将其变成无用的热量释放出去（教材原文）。回收受电池温度/SOC/车速限制（扩展定性）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>课堂讨论参考答案（扩展）</h4><p>①除加速/减速/制动外的驾驶意图：倒车、驻车、蠕行跟车、定速巡航、转向、坡道起步等（由挡位开关、巡航开关、踏板组合等信号解析）。②具远程控制的设备举例：智能空调/家居插座、扫地机器人、燃油车远程启动、共享车锁、远程充电桩等（定性举例）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>检修要点（扩展）</h4><p>VCU 不工作先查低压供电/搭铁与启动开关信号；通信故障查 CAN_H/CAN_L 电压与终端电阻、插接件退针进水；故障码结合冻结帧定位；跛行模式属保护策略勿盲目清码；刷写软件须按厂家流程并保持供电稳定；高压侧检修遵守断电+放电等待（关联安全实训）。</p></div>
+        </div>
+        <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》项目7（7.1.1/7.1.2、图7-1）整理并扩展；所有参数为教学示意值。</div></div>
     </div>
   </div>
   <!-- SECTION: homeview -->
@@ -2902,7 +2974,7 @@ function clsVisit(v){cls.prog.visited[v]=1;clsSave();}
 function clsChapterDone(c){cls.prog.chapters[c]=1;clsSave();}
 var HOME_SECS=[
 {name:"认知篇",items:[["3d","3D 整车总览"],["2d","2D 系统详图"],["cmp","架构对比"]]},
-{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"],["str","转向系统专题"],["ac","空调系统专题"]]},
+{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"],["str","转向系统专题"],["ac","空调系统专题"],["vcu","整车控制专题"]]},
 {name:"实训篇",items:[["safe","高压安全实训"],["diag","故障诊断训练"]]},
 {name:"考核篇",items:[["quiz","测验考核"]]}
 ];
@@ -2930,7 +3002,7 @@ function clsHomeRender(){
   var vh=document.createElement("h3");vh.textContent="版本说明";ver.appendChild(vh);
   var vd=document.createElement("div");vd.style.cssText="font-size:12px;color:#c6d2e8;line-height:1.9;background:#151c2a;border:1px solid #2c3852;border-radius:12px;padding:12px";
   vd.innerHTML="<b style='color:#fff'>版本 V1.1（P1~P13 + 电机专题/独立3D）</b> · 单文件离线 · Three.js 内嵌 · 体积&lt;1MB<br>"+
-   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 转向系统专题 / 空调系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
+   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 转向系统专题 / 空调系统专题 / 整车控制专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
    "<b style='color:#e8b36a'>教学示意声明：</b>本系统为教学示意级通用构型，不代表任何具体车型实车结构；所有参数、读数、波形、故障码均为教学示意值，非实车诊断依据。<br>"+
    "<b style='color:#e8b36a'>依据标准汇总：</b>GB/T 27930-2023（充电通信）、GB/T 20234.1/.3-2023 与 .2-2015（充电接口）、GB/T 18487.1-2023（传导充电）、GB 18384-2025（电动汽车安全）、GB/T 47439-2026（维修作业安全）、《电动汽车安全指南》（放电等待）。";
   ver.appendChild(vd);b.appendChild(ver);
@@ -3041,6 +3113,10 @@ var QUIZ_BANK=[
 {id:"q35",type:"tf",sys:"th",arch:"all",chap:1,q:"PTC 热敏电阻的电阻随外界温度升高而增大，因此 PTC 加热器发热量随温度升高而降低。",ans:true,why:"教材6.3.1 正温度系数自限温原文。对应空调专题 PTC 演示。"},
 {id:"q36",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机定涡盘与动涡盘安装时的相位角相差多少？",opts:["90°","120°","180°","360°"],ans:2,why:"教材6.3.1 原文：安装时相差180°，即相位角相差180°。对应空调专题涡旋结构图。"},
 {id:"q37",type:"drag",sys:"th",arch:"all",chap:1,q:"把空调故障拖到对应原因（表6-21）",items:[{name:"系统无法启动",slot:"鼓风机失效/压力开关失效"},{name:"不制冷",slot:"制冷剂泄漏/膨胀阀损坏"},{name:"制冷时断时续",slot:"控制单元温度过高"},{name:"无法调节风量",slot:"鼓风机调速模块烧坏"}],why:"表6-21 原文对应关系。对应空调专题故障表。"},
+{id:"q38",type:"mc",sys:"can",arch:"all",chap:1,q:"纯电动汽车整车控制系统通常由哪三部分组成？",opts:["低压电气控制、高压电气控制、整车网络化控制","机械、液压、电气","驱动、制动、转向","电池、电机、电控"],ans:0,why:"教材7.1.1：低压电气控制系统、高压电气控制系统、整车网络化控制系统三部分。对应整车控制专题。"},
+{id:"q39",type:"tf",sys:"can",arch:"all",chap:1,q:"VCU 一般通过 CAN 总线与各子系统实现通信与管理。",ans:true,why:"教材7.1.1 原文。对应整车控制专题拓扑图。"},
+{id:"q40",type:"mc",sys:"hv",arch:"all",chap:1,q:"制动能量回收时，回收的能量储存到哪里？",opts:["低压蓄电池","动力电池","真空罐","冷凝器"],ans:1,why:"教材7.1.2 第6条：使驱动电机工作再生制动状态，让部分制动能量储存在动力电池中。对应整车控制专题。"},
+{id:"q41",type:"drag",sys:"can",arch:"all",chap:1,q:"把整车控制功能拖到对应描述",items:[{name:"驾驶员意图解析",slot:"踏板信号→转矩命令"},{name:"能量优化管理",slot:"电量低关闭辅助用电"},{name:"故障诊断和处理",slot:"等级分类/存码/跛行回家"},{name:"远程控制",slot:"APP 远程空调/充电/查询"}],why:"教材7.1.2 九大功能原文对应。对应整车控制专题功能卡。"},
 {id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"},
 {id:"q26",type:"mc",sys:"lv",arch:"all",chap:1,q:"纯电动汽车一般前轮、后轮分别采用什么形式的制动器？",opts:["前鼓后盘","前盘后鼓","四轮全鼓式","四轮全盘式"],ans:1,why:"教材6.1.1：一般前轮为盘式制动器，后轮为鼓式制动器。对应制动专题。"},
 {id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
@@ -3053,7 +3129,11 @@ var QUIZ_BANK=[
 {id:"q34",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机的主要部件是？",opts:["定涡盘和动涡盘","活塞和气缸","叶片和转子","齿轮和齿条"],ans:0,why:"教材6.3.1：主要部件为定涡盘和动涡盘，相互啮合、安装相位差180°。对应空调专题。"},
 {id:"q35",type:"tf",sys:"th",arch:"all",chap:1,q:"PTC 热敏电阻的电阻随外界温度升高而增大，因此 PTC 加热器发热量随温度升高而降低。",ans:true,why:"教材6.3.1 正温度系数自限温原文。对应空调专题 PTC 演示。"},
 {id:"q36",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机定涡盘与动涡盘安装时的相位角相差多少？",opts:["90°","120°","180°","360°"],ans:2,why:"教材6.3.1 原文：安装时相差180°，即相位角相差180°。对应空调专题涡旋结构图。"},
-{id:"q37",type:"drag",sys:"th",arch:"all",chap:1,q:"把空调故障拖到对应原因（表6-21）",items:[{name:"系统无法启动",slot:"鼓风机失效/压力开关失效"},{name:"不制冷",slot:"制冷剂泄漏/膨胀阀损坏"},{name:"制冷时断时续",slot:"控制单元温度过高"},{name:"无法调节风量",slot:"鼓风机调速模块烧坏"}],why:"表6-21 原文对应关系。对应空调专题故障表。"}
+{id:"q37",type:"drag",sys:"th",arch:"all",chap:1,q:"把空调故障拖到对应原因（表6-21）",items:[{name:"系统无法启动",slot:"鼓风机失效/压力开关失效"},{name:"不制冷",slot:"制冷剂泄漏/膨胀阀损坏"},{name:"制冷时断时续",slot:"控制单元温度过高"},{name:"无法调节风量",slot:"鼓风机调速模块烧坏"}],why:"表6-21 原文对应关系。对应空调专题故障表。"},
+{id:"q38",type:"mc",sys:"can",arch:"all",chap:1,q:"纯电动汽车整车控制系统通常由哪三部分组成？",opts:["低压电气控制、高压电气控制、整车网络化控制","机械、液压、电气","驱动、制动、转向","电池、电机、电控"],ans:0,why:"教材7.1.1：低压电气控制系统、高压电气控制系统、整车网络化控制系统三部分。对应整车控制专题。"},
+{id:"q39",type:"tf",sys:"can",arch:"all",chap:1,q:"VCU 一般通过 CAN 总线与各子系统实现通信与管理。",ans:true,why:"教材7.1.1 原文。对应整车控制专题拓扑图。"},
+{id:"q40",type:"mc",sys:"hv",arch:"all",chap:1,q:"制动能量回收时，回收的能量储存到哪里？",opts:["低压蓄电池","动力电池","真空罐","冷凝器"],ans:1,why:"教材7.1.2 第6条：使驱动电机工作再生制动状态，让部分制动能量储存在动力电池中。对应整车控制专题。"},
+{id:"q41",type:"drag",sys:"can",arch:"all",chap:1,q:"把整车控制功能拖到对应描述",items:[{name:"驾驶员意图解析",slot:"踏板信号→转矩命令"},{name:"能量优化管理",slot:"电量低关闭辅助用电"},{name:"故障诊断和处理",slot:"等级分类/存码/跛行回家"},{name:"远程控制",slot:"APP 远程空调/充电/查询"}],why:"教材7.1.2 九大功能原文对应。对应整车控制专题功能卡。"}
 ];
 var quiz={ready:false,paper:[],idx:0,answers:{},start:0,limit:0,running:false,scores:[],wrong:[],mode:"normal"};
 function quizInit(){
@@ -5620,6 +5700,330 @@ function acHeatStruct2d(){
   });
   txt(500,420,"对照教材图6-27 布局：PTC→水泵→加热芯体（红=高温冷却液）· 芯体→PTC（蓝=低温冷却液）· 鼓风机双进风→蒸发芯体→加热芯体→出风口热风 · 点击看讲解","#8fa0bf",11);
 }
+/* SECTION: vcu */
+var VCU_POP={
+vcuShell:{name:"VCU 壳体",desc:"铝合金壳体+安装耳，容纳控制板并屏蔽电磁干扰（电磁兼容性要求）。",prin:"壳体接地屏蔽+密封防护，保障环境适应性（防水/防尘/振动）。",fault:"壳体裂纹/密封老化→进水腐蚀。检修：查密封面与安装紧固。"},
+vcuCover:{name:"上盖与密封圈",desc:"壳体上盖+密封圈，螺栓对角紧固。",prin:"与壳体构成密封腔保护控制板。",fault:"密封老化→进水→通信/供电异常。检修：换密封圈、按扭矩紧固。"},
+vcuPcb:{name:"控制板（PCB）",desc:"VCU 核心电路板，承载主芯片/收发器/电源与采样电路。",prin:"采集踏板/挡位/开关等输入，运行控制策略，输出驱动与 CAN 报文。",fault:"焊点开裂/腐蚀→间歇故障。检修：查供电基准与焊点，必要时换总成。"},
+vcuChip:{name:"主芯片（MCU/DSP）",desc:"控制板主处理器，运行整车控制策略软件。",prin:"解析驾驶员意图、判断工作模式、核算转矩、能量管理、故障诊断等九大功能在此运算。",fault:"软件/硬件故障→故障灯亮、跛行。检修：读码、按厂家流程刷写或换总成。"},
+vcuCan:{name:"CAN 收发器",desc:"控制板上的 CAN 收发芯片（通常多路）。",prin:"把主芯片报文转为 CAN_H/CAN_L 差分信号与各子系统通信；网络管理/优先权分配依托它。",fault:"收发器损坏→CAN 掉线。检修：查差分电压与终端电阻、换总成。"},
+vcuPower:{name:"电源模块",desc:"把整车低压（12V）转换为芯片各级工作电压的电源电路。",prin:"稳压/滤波/防反接与浪涌保护，保障容错性。",fault:"电源失效→VCU 不工作。检修：查输入供电/搭铁与输出基准。"},
+vcuConnA:{name:"整车线束插接件 A",desc:"主插接件：踏板/挡位/启动开关等输入与驱动输出引脚。",prin:"硬件接口通道：传感器信号入、执行器指令出（图7-1 输入输出线）。",fault:"退针/进水/烧蚀→信号丢失。检修：对照引脚表查通断与密封。"},
+vcuConnB:{name:"整车线束插接件 B",desc:"通信与供电插接件：CAN 多路+低压供电/搭铁。",prin:"CAN 总线与电源入口。",fault:"互锁/供电针异常→不上电或掉线。检修：查供电与 CAN 针脚。"},
+vcuEar:{name:"安装耳",desc:"壳体安装固定耳，螺栓连接车身。",prin:"固定+接地搭铁路径之一。",fault:"松动→振动异响/搭铁不良。检修：紧固并查搭铁。"},
+sysVcu:{name:"整车控制器 VCU",desc:"整车控制系统核心（图7-1 中心）。",prin:"接收传感器/子系统反馈→按意图与策略运算→经 CAN 与硬件接口下发指令；九大控制功能。",fault:"见故障诊断功能：等级分类/报警/存码/跛行。检修：供电/搭铁/CAN/插接件/读码。"},
+sysMcu:{name:"电机控制器",desc:"接收 VCU 转矩命令控制驱动电机（图7-1）。",prin:"把转矩命令转为逆变输出；再生制动时按 VCU 指令整流回充。",fault:"掉线→限功率/跛行。检修：CAN 与供电、故障码。"},
+sysMotor:{name:"驱动电机",desc:"执行驱动/再生制动（图7-1 与控制器成组）。",prin:"电能↔机械能转换；回收时动能→电能存电池。",fault:"过温/旋变故障→限功率。检修：见电机专题。"},
+sysBatt:{name:"动力电池",desc:"高压能量源（图7-1）。",prin:"供驱动与高压附件；回收时接受充电。",fault:"SOC/温度限制回收与功率。检修：见 BMS 专题。"},
+sysBms:{name:"BMS",desc:"电池管理系统，与 VCU CAN 通信（图7-1）。",prin:"上报电量/电压/电流/温度与允许充放电功率，供能量管理与回收判断。",fault:"掉线→限功率/不充电。检修：CAN 与采样线。"},
+sysCluster:{name:"组合仪表",desc:"信息显示系统（图7-1）。",prin:"显示车速/里程/电机转速温度/电池电量电压电流/故障信息。",fault:"显示缺失查 CAN 与供电。"},
+sysObc:{name:"车载充电机",desc:"慢充整流（图7-1 右上）。",prin:"交流→直流给电池充电；充电模式由 VCU 判断协调。",fault:"不充电查唤醒与 CAN。"},
+sysInv:{name:"AC/DC 逆变器",desc:"图7-1 右上辅助装置（充电相关功率变换）。",prin:"与车载充电机配合完成充电功率变换（示意）。",fault:"查供电与通信。"},
+sysDcdc:{name:"DC/DC 变换器",desc:"高压→12V（图7-1 右下）。",prin:"为低压蓄电池充电与低压设备供电，含 VCU 供电来源。",fault:"无输出→低压亏电→VCU 不工作。检修：见高压专题。"},
+sys12v:{name:"低压蓄电池",desc:"12V 电源（图7-1 绿色原车装置）。",prin:"唤醒/常电供 VCU 与低压设备；DC/DC 工作时由其充电。",fault:"亏电→整车无法上电。检修：查电压与桩头。"},
+sysEps:{name:"电动助力转向系统",desc:"辅助装置（图7-1 左）。",prin:"按车速/转矩提供助力；受 VCU 能量管理约束。",fault:"见转向专题。"},
+sysGear:{name:"换挡开关",desc:"挡位意图输入（图7-1）。",prin:"D/R/N 等信号送 VCU 解析意图与模式判断。",fault:"信号错→挡位显示异常/不走车。检修：查开关与线束。"},
+sysTrans:{name:"变速器固定2挡",desc:"原车装置（图7-1 绿色）：固定速比减速。",prin:"机械驱动路径：电机→固定2挡→车轮。",fault:"异响查轴承/齿轮。"},
+sysWheel:{name:"车轮",desc:"机械驱动末端（图7-1 绿色）。",prin:"接受驱动/回收转矩；轮速供 ABS/VCU。",fault:"见制动/转向专题。"},
+sysPedalA:{name:"加速踏板",desc:"驾驶员意图输入（图7-1）。",prin:"踏板位置信号→VCU 解析为转矩命令。",fault:"信号漂移→加速异常/限功率。检修：查双路信号一致性。"},
+sysPedalB:{name:"制动踏板",desc:"制动意图输入（图7-1）。",prin:"制动信号→VCU 协调再生回收与液压制动。",fault:"信号故障→回收失效/液位灯亮。检修：查开关与插接件。"},
+sysStart:{name:"启动开关",desc:"上电意图输入（图7-1 右下）。",prin:"启动信号→VCU 自检→上高压流程协调。",fault:"信号丢失→无法上电。检修：查开关与线束。"},
+sysHvBox:{name:"高压控制盒",desc:"高压分配与保护（图7-1 下排）。",prin:"按 VCU/BMS 指令通断支路；预充/主继电器协调。",fault:"见高压专题。"},
+sysAcCtrl:{name:"空调控制单元",desc:"电动空调控制（图7-1 下排）。",prin:"按 VCU 能量管理指令运行/降功率/关闭（电量低时优先保行驶）。",fault:"见空调专题。"},
+sysComp:{name:"空调压缩机",desc:"电动压缩机执行件（图7-1 下排）。",prin:"受空调控制单元驱动；能量优化时被限制/关闭。",fault:"见空调专题。"},
+sysPtc:{name:"PTC 加热器",desc:"采暖执行件（图7-1 下排）。",prin:"高压加热冷却液；能量管理约束功率。",fault:"见空调专题。"},
+sysVacPump:{name:"电动真空泵",desc:"制动助力真空源（图7-1 下排）。",prin:"按真空度闭环启停；受 VCU 管理。",fault:"见制动专题。"},
+sysVacTank:{name:"真空罐",desc:"储存真空（图7-1 左下）。",prin:"为助力器提供真空储备。",fault:"见制动专题。"},
+sysWaterPump:{name:"加热器水泵",desc:"采暖冷却液循环泵（图7-1 中部）。",prin:"受控循环 PTC→加热芯体；冷却回路亦受 VCU 热管理协调。",fault:"见空调专题。"}};
+var VCU_STATE_TXT={
+normal:"正常运行：CAN 信号往返正常，VCU 按意图/策略下发指令；高压动力路径与低压供电路径正常。",
+lowbatt:"电量低·能量优化管理：VCU 关闭/限制辅助用电（模型空调/压缩机等辅助节点变暗），电能优先供行驶保证安全（教材7.1.2 第4条）。",
+limp:"非严重故障·跛行回家：VCU 限制转矩/车速保安全行驶到维修点（模型 VCU 黄色脉冲、动力路径光点变慢）；故障等级分类/报警/存码（第7条）。",
+canfail:"CAN 通信故障：网络管理检测到掉线（模型绿线光点停止、线路红色脉冲）；信息优先权动态分配与网络故障诊断介入；相关子系统进入失效保护。"};
+var VCU_OFF_HW={vcuShell:[0,-1.2,0],vcuCover:[0,1.6,0],vcuPcb:[0,0.6,0],vcuChip:[0,1.1,0.5],vcuCan:[0.9,1.1,0],vcuPower:[-0.9,1.1,0],vcuConnA:[0,0,1.6],vcuConnB:[0,0,-1.6],vcuEar:[1.6,0,0]};
+var vcu={ready:false,type:"hw",renderer:null,scene:null,camera:null,groups:{},pick:[],ctl:{theta:0.8,phi:1.1,radius:8},explode:0,shellOp:0.25,shellMat:null,run:true,state:"normal",chipMat:null,canMats:[],links:[],nodes:[],extra:[],last:0,moved:0,lastTxt:""};
+function vcuInit(){
+  if(vcu.ready)return;
+  var holder=document.getElementById("vcu3dHolder");
+  try{vcu.renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){holder.textContent="当前环境不支持 3D。";return;}
+  vcu.ready=true;
+  vcu.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  holder.appendChild(vcu.renderer.domElement);
+  vcu.scene=new THREE.Scene();
+  vcu.scene.background=new THREE.Color(0x101623);
+  vcu.camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+  vcu.scene.add(new THREE.HemisphereLight(0xcfd8e8,0x1a2030,0.95));
+  var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(5,8,6);vcu.scene.add(dl);
+  vcuBuild("hw");
+  function fit(){var w=holder.clientWidth,hh=holder.clientHeight;if(w<10||hh<10)return;vcu.renderer.setSize(w,hh);vcu.camera.aspect=w/hh;vcu.camera.updateProjectionMatrix();}
+  fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(holder);
+  var el=vcu.renderer.domElement,pts={},pinch=0;
+  el.addEventListener("pointerdown",function(e){el.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};vcu.moved=0;var v=Object.values(pts);if(v.length===2)pinch=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);});
+  el.addEventListener("pointermove",function(e){var pt=pts[e.pointerId];if(!pt)return;var dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.x=e.clientX;pt.y=e.clientY;vcu.moved+=Math.abs(dx)+Math.abs(dy);var v=Object.values(pts);if(v.length===1){vcu.ctl.theta-=dx*0.006;vcu.ctl.phi=Math.max(0.15,Math.min(2.9,vcu.ctl.phi-dy*0.006));}else if(v.length===2){var d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);if(pinch>0)vcu.ctl.radius=Math.max(3,Math.min(24,vcu.ctl.radius*pinch/d));pinch=d;}});
+  function up(e){var single=Object.keys(pts).length===1;delete pts[e.pointerId];pinch=0;if(single&&vcu.moved<8)vcuPick(e);}
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointercancel",up);
+  el.addEventListener("wheel",function(e){e.preventDefault();vcu.ctl.radius=Math.max(3,Math.min(24,vcu.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
+  document.getElementById("v3TypeHw").addEventListener("click",function(){this.classList.add("on");document.getElementById("v3TypeSys").classList.remove("on");vcuBuild("hw");document.getElementById("v3Info").textContent="VCU 硬件：壳体/上盖密封/控制板/主芯片/CAN 收发器/电源模块/插接件A（输入输出）/插接件B（CAN+供电）/安装耳。点击部件看讲解。";});
+  document.getElementById("v3TypeSys").addEventListener("click",function(){this.classList.add("on");document.getElementById("v3TypeHw").classList.remove("on");vcuBuild("sys");document.getElementById("v3Info").textContent="整车控制拓扑：VCU 居中；绿=CAN（光点往返）、橙=高压动力（电池→MCU）、红=低压（DC/DC→12V→VCU）。切换状况看能量优化/跛行/CAN 故障演示。";});
+  document.getElementById("v3Run").addEventListener("click",function(){vcu.run=!vcu.run;this.classList.toggle("on",vcu.run);this.textContent=vcu.run?"运行":"停止";});
+  document.getElementById("v3State").addEventListener("change",function(e){vcu.state=e.target.value;document.getElementById("v3Info").textContent=VCU_STATE_TXT[vcu.state];});
+  document.getElementById("v3Explode").addEventListener("input",function(e){vcu.explode=e.target.value/100;});
+  document.getElementById("v3Shell").addEventListener("input",function(e){vcu.shellOp=e.target.value/100;});
+  document.getElementById("v3PopClose").addEventListener("click",function(){document.getElementById("v3Pop").style.display="none";});
+  vcuSys2d();vcuHw2d();
+}
+function vcuBuild(type){
+  vcu.type=type;
+  (vcu.extra||[]).forEach(function(o){vcu.scene.remove(o);});vcu.extra=[];
+  for(var k in vcu.groups)vcu.scene.remove(vcu.groups[k]);
+  vcu.groups={};vcu.pick=[];vcu.canMats=[];vcu.links=[];vcu.nodes=[];vcu.chipMat=null;vcu.shellMat=null;
+  function grp(id){var g=new THREE.Group();g.userData.mid=id;vcu.groups[id]=g;vcu.scene.add(g);return g;}
+  function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);vcu.pick.push(mesh);return mesh;}
+  function mat(color,op){var m=new THREE.MeshStandardMaterial({color:color,roughness:0.45,metalness:0.35,transparent:true,opacity:(op===undefined?1:op)});m.transparent=m.opacity<0.999;m.depthWrite=m.opacity>=0.999;return m;}
+  function bx(g,w,hh,d,color,x,y,z,op){var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat(color,op));mesh.position.set(x,y,z);return reg(g,mesh);}
+  function cy(g,r,len,color,x,y,z,axis,op){var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,20),mat(color,op));if(axis==="z")mesh.rotation.x=Math.PI/2;if(axis==="x")mesh.rotation.z=Math.PI/2;mesh.position.set(x,y,z);return reg(g,mesh);}
+  if(type==="hw"){
+    var g=grp("vcuShell");
+    var sh=bx(g,2.6,0.9,1.8,0x8b93a5,0,0,0,vcu.shellOp);vcu.shellMat=sh.material;
+    g=grp("vcuCover");bx(g,2.6,0.1,1.8,0x9aa2b1,0,0.5,0);
+    for(var b=0;b<8;b++){cy(g,0.04,0.12,0x555b66,-1.1+b*0.31,0.56,0.8,"y");cy(g,0.04,0.12,0x555b66,-1.1+b*0.31,0.56,-0.8,"y");}
+    g=grp("vcuPcb");bx(g,2.3,0.06,1.5,0x2e8b57,0,0.15,0);
+    g=grp("vcuChip");var cm=bx(g,0.5,0.1,0.5,0x30343c,-0.3,0.24,0);vcu.chipMat=cm.material;
+    g=grp("vcuCan");
+    var c1=bx(g,0.22,0.08,0.16,0x4a5a74,0.5,0.22,0.3);var c2=bx(g,0.22,0.08,0.16,0x4a5a74,0.5,0.22,-0.3);
+    vcu.canMats=[c1.material,c2.material];
+    g=grp("vcuPower");bx(g,0.4,0.18,0.4,0x6b7484,-0.9,0.26,0.4);cy(g,0.09,0.2,0x30343c,-0.9,0.26,-0.3,"y");
+    g=grp("vcuConnA");bx(g,1.0,0.35,0.3,0x30343c,-0.4,0,1.05);
+    for(var p=0;p<12;p++){cy(g,0.02,0.34,0xe8b36a,-0.85+(p%6)*0.18,0.08-Math.floor(p/6)*0.16,1.07,"z");}
+    g=grp("vcuConnB");bx(g,0.7,0.3,0.3,0x4a5a74,0.6,0,-1.05);
+    for(var q=0;q<6;q++){cy(g,0.02,0.34,0x35c46f,0.35+q*0.1,0,-1.07,"z");}
+    g=grp("vcuEar");bx(g,0.3,0.12,0.5,0x8b93a5,1.45,-0.3,0);bx(g,0.3,0.12,0.5,0x8b93a5,-1.45,-0.3,0);
+  }else{
+    var NODES=[
+      {id:"sysVcu",p:[0,0.4,0],c:0xc98a8a,aux:false},
+      {id:"sysMcu",p:[2.6,0.2,1.2],c:0xc98a8a,aux:false},
+      {id:"sysBatt",p:[2.6,0.2,-1.6],c:0xc98a8a,aux:false},
+      {id:"sysBms",p:[1.2,0.2,-2.6],c:0xc98a8a,aux:false},
+      {id:"sysCluster",p:[-1.4,0.2,2.4],c:0x9b59d0,aux:false},
+      {id:"sysObc",p:[-2.8,0.2,1.2],c:0x9b59d0,aux:true},
+      {id:"sysDcdc",p:[-2.8,0.2,-1.2],c:0x9b59d0,aux:false},
+      {id:"sys12v",p:[-1.4,0.2,-2.4],c:0x2e8b57,aux:false},
+      {id:"sysAcCtrl",p:[0,0.2,2.9],c:0x9b59d0,aux:true},
+      {id:"sysEps",p:[0,0.2,-2.9],c:0x9b59d0,aux:true},
+      {id:"sysPedalA",p:[1.6,0.2,2.4],c:0x30343c,aux:false},
+      {id:"sysStart",p:[-1.6,0.2,-2.4],c:0x30343c,aux:false}];
+    NODES.forEach(function(nd){
+      var g=grp(nd.id);
+      var m=bx(g,nd.id==="sysVcu"?0.9:0.6,0.35,nd.id==="sysVcu"?0.7:0.45,nd.c,nd.p[0],nd.p[1],nd.p[2]);
+      vcu.nodes.push({id:nd.id,mat:m.material,aux:nd.aux,base:nd.c});
+    });
+    function link(a,b,color,kind){
+      var pa=NODES.filter(function(n){return n.id===a;})[0].p,pb=NODES.filter(function(n){return n.id===b;})[0].p;
+      var len=Math.hypot(pb[0]-pa[0],pb[1]-pa[1],pb[2]-pa[2]);
+      var lm=mat(color);
+      var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,len,8),lm);
+      mesh.position.set((pa[0]+pb[0])/2,(pa[1]+pb[1])/2,(pa[2]+pb[2])/2);
+      mesh.lookAt(pb[0],pb[1],pb[2]);mesh.rotateX(Math.PI/2);
+      vcu.scene.add(mesh);vcu.extra.push(mesh);
+      var dots=[];
+      for(var i=0;i<3;i++){
+        var dm=new THREE.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:0.8});
+        var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),dm);
+        dot.userData.phase=i/3;vcu.scene.add(dot);vcu.extra.push(dot);dots.push(dot);
+      }
+      vcu.links.push({a:pa,b:pb,kind:kind,mat:lm,dots:dots});
+    }
+    ["sysMcu","sysBms","sysCluster","sysObc","sysDcdc","sysAcCtrl","sysEps"].forEach(function(id){link("sysVcu",id,0x35c46f,"can");});
+    link("sysPedalA","sysVcu",0x8fa0bf,"io");
+    link("sysStart","sysVcu",0x8fa0bf,"io");
+    link("sysBatt","sysMcu",0xff7a1a,"hv");
+    link("sysDcdc","sys12v",0xe33b3b,"lv");
+    link("sys12v","sysVcu",0xe33b3b,"lv");
+  }
+  for(var gk in vcu.groups)vcu.groups[gk].userData.base=vcu.groups[gk].position.clone();
+}
+function vcuPick(e){
+  var el=vcu.renderer.domElement,rect=el.getBoundingClientRect();
+  var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(nd,vcu.camera);
+  var hits=rc.intersectObjects(vcu.pick,false);
+  var pop=document.getElementById("v3Pop");
+  if(!hits.length){pop.style.display="none";return;}
+  var info=VCU_POP[hits[0].object.userData.mid];
+  if(!info){pop.style.display="none";return;}
+  document.getElementById("v3PopName").textContent=info.name;
+  document.getElementById("v3PopDesc").textContent=info.desc;
+  document.getElementById("v3PopPrin").textContent=info.prin;
+  document.getElementById("v3PopFault").textContent=info.fault;
+  var stTxt="当前状况："+document.getElementById("v3State").selectedOptions[0].textContent+"。";
+  if(vcu.state!=="normal")stTxt+=VCU_STATE_TXT[vcu.state];
+  document.getElementById("v3PopState").textContent=stTxt;
+  pop.style.display="block";
+  document.getElementById("v3Info").textContent="【"+info.name+"】"+info.desc;
+}
+function vcuTick(now){
+  if(!vcu.ready)return;
+  var dt=Math.min(0.1,(now-(vcu.last||now))/1000);vcu.last=now;
+  var t=now/1000;
+  if(vcu.type==="hw"){
+    for(var k in vcu.groups){var o=VCU_OFF_HW[k]||[0,0,0];vcu.groups[k].position.set(o[0]*vcu.explode,o[1]*vcu.explode,o[2]*vcu.explode);}
+    if(vcu.shellMat){vcu.shellMat.opacity=vcu.shellOp;vcu.shellMat.transparent=vcu.shellOp<0.999;vcu.shellMat.depthWrite=vcu.shellOp>=0.999;}
+    if(vcu.chipMat){
+      if(vcu.state==="limp")vcu.chipMat.emissive.setRGB(0.4+0.2*Math.sin(t*6),0.3,0.02);
+      else if(vcu.run)vcu.chipMat.emissive.setRGB(0.1+0.1*Math.sin(t*4),0.15,0.05);
+      else vcu.chipMat.emissive.setRGB(0,0,0);
+    }
+    vcu.canMats.forEach(function(m){
+      if(vcu.state==="canfail")m.emissive.setRGB(0.5+0.3*Math.sin(t*8),0.03,0.02);
+      else if(vcu.run)m.emissive.setRGB(0.05,0.2+0.1*Math.sin(t*5),0.08);
+      else m.emissive.setRGB(0,0,0);
+    });
+  }else{
+    var canOn=vcu.run&&vcu.state!=="canfail";
+    var slow=(vcu.state==="limp")?0.35:1;
+    vcu.links.forEach(function(lk){
+      var on=vcu.run&&(lk.kind!=="can"||canOn);
+      if(lk.kind==="can"&&vcu.state==="canfail")lk.mat.emissive.setRGB(0.4+0.3*Math.sin(t*8),0.02,0.02);
+      else lk.mat.emissive.setRGB(0,0,0);
+      lk.dots.forEach(function(dot){
+        dot.visible=on;
+        if(!on)return;
+        var speed=(lk.kind==="hv"||lk.kind==="lv")?0.22*slow:0.3;
+        var frac=(t*speed+dot.userData.phase)%1;
+        if(lk.kind==="can"&&dot.userData.phase>0.5)frac=1-frac; /* 往返 */
+        dot.position.set(lk.a[0]+(lk.b[0]-lk.a[0])*frac,lk.a[1]+(lk.b[1]-lk.a[1])*frac+0.12,lk.a[2]+(lk.b[2]-lk.a[2])*frac);
+      });
+    });
+    vcu.nodes.forEach(function(nd){
+      if(nd.aux&&vcu.state==="lowbatt"){nd.mat.opacity=0.22;nd.mat.transparent=true;nd.mat.depthWrite=false;nd.mat.emissive.setRGB(0,0,0);}
+      else{nd.mat.opacity=1;nd.mat.transparent=false;nd.mat.depthWrite=true;
+        if(nd.id==="sysVcu"&&vcu.state==="limp")nd.mat.emissive.setRGB(0.4+0.2*Math.sin(t*6),0.3,0.02);
+        else nd.mat.emissive.setRGB(0,0,0);}
+    });
+    var stS="拓扑：CAN 光点往返=信息反馈/指令下发 · 橙=高压动力 · 红=低压供电"+(vcu.state==="lowbatt"?" · 辅助节点变暗=能量优化关闭辅助用电":"")+(vcu.state==="limp"?" · 动力光点变慢=跛行限功率":"")+(vcu.state==="canfail"?" · CAN 光点停止/线路红闪=通信故障":"");
+    if(stS!==vcu.lastTxt){vcu.lastTxt=stS;document.getElementById("v3Info").textContent=stS;}
+  }
+  var c=vcu.ctl;
+  vcu.camera.position.set(c.radius*Math.sin(c.phi)*Math.sin(c.theta),c.radius*Math.cos(c.phi),c.radius*Math.sin(c.phi)*Math.cos(c.theta));
+  vcu.camera.lookAt(0,0.2,0);
+  vcu.renderer.render(vcu.scene,vcu.camera);
+}
+function vcuInfoSet(id,el){var info=VCU_POP[id];if(info)document.getElementById(el).textContent="【"+info.name+"】"+info.desc+" 原理："+info.prin+" 检修："+info.fault;}
+function vcuSys2d(){
+  var svg=document.getElementById("vcuSysSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  /* 图例（教材图7-1 图例） */
+  var LG=[["输入输出","#8fa0bf",2],["低压线","#e33b3b",2],["CAN总线","#35c46f",3],["机械驱动","#2f6fed",5],["高压线","#ff7a1a",5]];
+  LG.forEach(function(l,i){var x=40+i*150;svgEl("line",{x1:x,y1:22,x2:x+34,y2:22,stroke:l[1],"stroke-width":l[2]},root);txt(x+72,26,l[0],"#c6d2e8",11);});
+  txt(830,26,"粉=主要/辅助装置 · 绿=原车装置","#8fa0bf",11);
+  function node(id,x,y,w,hh,label,fill,dash){
+    var g=svgEl("g",{"class":"node"},root);
+    var r=svgEl("rect",{x:x,y:y,width:w,height:hh,rx:6,fill:fill||"#5a3a4a",stroke:"#8b93a5","stroke-width":1.5},g);
+    if(dash)r.setAttribute("stroke-dasharray","5 4");
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":11},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){vcuInfoSet(id,"vcuSysInfo");});
+    return g;
+  }
+  function path(d,c,w){svgEl("path",{d:d,fill:"none",stroke:c,"stroke-width":w||2},root);}
+  var MAIN="#5a3a4a",AUX="#4a3a5a",ORIG="#2e5b3a";
+  node("sysWheel",60,90,110,45,"车轮",ORIG);
+  node("sysCluster",250,90,120,40,"组合仪表",AUX);
+  node("sysVcu",430,90,140,50,"VCU",MAIN);
+  node("sysObc",700,80,120,40,"车载充电机",AUX);
+  node("sysInv",850,80,120,40,"AC/DC 逆变器",AUX);
+  node("sysEps",60,180,130,40,"电动助力转向系统",AUX);
+  node("sysGear",250,190,110,36,"换挡开关",AUX);
+  node("sysTrans",380,190,120,36,"变速器固定2挡",ORIG);
+  node("sysMotor",520,180,110,40,"驱动电机",MAIN,true);
+  node("sysMcu",650,180,110,40,"电机控制器",MAIN,true);
+  node("sysBatt",760,250,110,40,"动力电池",MAIN);
+  node("sysBms",890,250,90,40,"BMS",MAIN);
+  node("sys12v",760,330,110,40,"低压蓄电池",ORIG);
+  node("sysWaterPump",520,260,120,36,"加热器水泵",AUX);
+  node("sysPedalA",300,260,110,30,"加速踏板",AUX);
+  node("sysPedalB",300,300,110,30,"制动踏板",AUX);
+  node("sysVacTank",40,420,90,40,"真空罐",AUX);
+  node("sysVacPump",150,420,110,40,"电动真空泵",AUX);
+  node("sysPtc",280,420,100,40,"PTC加热器",AUX);
+  node("sysComp",400,420,100,40,"空调压缩机",AUX);
+  node("sysAcCtrl",520,420,110,40,"空调控制单元",AUX);
+  node("sysHvBox",650,420,110,40,"高压控制盒",AUX);
+  node("sysDcdc",780,420,100,40,"DC/DC变换器",AUX);
+  node("sysStart",900,420,80,40,"启动开关",AUX);
+  /* CAN 绿：VCU→主干→下排；分支到 MCU/BMS/仪表/EPS */
+  path("M505 140L505 395","#35c46f",3);
+  path("M70 395L940 395","#35c46f",3);
+  [85,205,330,450,575,705,830,940].forEach(function(x){path("M"+x+" 395L"+x+" 420","#35c46f",3);});
+  path("M430 110L370 110","#35c46f",3);
+  path("M570 125L600 125L600 150L705 150L705 180","#35c46f",3);
+  path("M760 210L935 210L935 250","#35c46f",3);
+  path("M70 395L70 220","#35c46f",3);
+  /* 输入输出 灰：踏板/换挡/启动→VCU */
+  path("M300 275L240 275L240 160L450 160L450 140","#8fa0bf",2);
+  path("M300 315L230 315L230 150L440 150L440 140","#8fa0bf",2);
+  path("M305 190L305 170L460 170L460 140","#8fa0bf",2);
+  path("M940 420L985 420L985 70L560 70L560 90","#8fa0bf",2);
+  path("M580 260L580 220","#8fa0bf",2);
+  path("M130 440L150 440","#8fa0bf",2);
+  path("M500 440L520 440","#8fa0bf",2);
+  path("M820 100L850 100","#8fa0bf",2);
+  /* 机械驱动 蓝：车轮→变速器→电机→MCU；EPS→车轮 */
+  path("M90 135L90 250L440 250L440 226","#2f6fed",5);
+  path("M500 204L520 204","#2f6fed",5);
+  path("M630 200L650 200","#2f6fed",5);
+  path("M125 180L125 135","#2f6fed",5);
+  path("M360 208L380 208","#8fa0bf",2);
+  /* 高压 橙：电池→MCU；OBC→电池；电池→高压盒→PTC/DC-DC */
+  path("M705 220L705 235L740 235L740 270L760 270","#ff7a1a",5);
+  path("M770 120L770 250","#ff7a1a",5);
+  path("M745 290L745 405L680 405L680 420","#ff7a1a",5);
+  path("M650 440L630 440L630 412L330 412L330 420","#ff7a1a",5);
+  path("M760 440L780 440","#ff7a1a",5);
+  /* 低压 红：DC/DC→12V→VCU */
+  path("M880 440L960 440L960 350L870 350","#e33b3b",2);
+  path("M815 330L815 310L510 310L510 140","#e33b3b",2);
+  txt(500,485,"图7-1：传感器/子系统反馈→VCU 运算→CAN/硬件接口下发指令 · 正交走线 · 点击节点看讲解","#8fa0bf",11);
+}
+function vcuHw2d(){
+  var svg=document.getElementById("vcuHwSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  function region(id,x,y,w,hh,fill,label){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:4,fill:fill,stroke:"#33405e","stroke-width":1.5,opacity:0.92},g);
+    if(label){var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);t.textContent=label;}
+    g.addEventListener("click",function(){vcuInfoSet(id,"vcuHwInfo");});
+    return g;
+  }
+  txt(250,24,"俯视图","#8fa0bf",12);
+  txt(750,24,"剖面图","#8fa0bf",12);
+  svgEl("rect",{x:60,y:40,width:380,height:240,rx:10,fill:"none",stroke:"#8b93a5","stroke-width":4},root);
+  region("vcuPcb",90,60,320,180,"#2e8b57","控制板");
+  region("vcuChip",150,90,90,70,"#30343c","主芯片");
+  region("vcuCan",280,90,60,30,"#4a5a74","CAN1");
+  region("vcuCan",280,130,60,30,"#4a5a74","CAN2");
+  region("vcuPower",150,180,80,40,"#6b7484","电源模块");
+  region("vcuConnA",110,290,140,40,"#30343c","插接件A·输入输出");
+  region("vcuConnB",280,290,120,40,"#4a5a74","插接件B·CAN+供电");
+  region("vcuEar",40,140,20,60,"#8b93a5","");
+  region("vcuEar",440,140,20,60,"#8b93a5","");
+  region("vcuCover",560,50,380,24,"#9aa2b1","上盖");
+  region("vcuShell",560,74,380,10,"#555b66","密封圈");
+  region("vcuPcb",580,94,340,20,"#2e8b57","控制板");
+  region("vcuChip",620,114,80,26,"#30343c","主芯片");
+  region("vcuCan",720,114,60,26,"#4a5a74","CAN");
+  region("vcuPower",800,114,70,26,"#6b7484","电源");
+  region("vcuShell",560,150,380,30,"#8b93a5","壳体底");
+  region("vcuConnA",600,190,120,40,"#30343c","插接件A");
+  region("vcuConnB",760,190,100,40,"#4a5a74","插接件B");
+  txt(750,260,"层序：上盖→密封圈→控制板（芯片/CAN/电源）→壳体底；插接件侧出","#8fa0bf",11);
+  txt(250,360,"安装耳两侧 · 螺栓对角紧固保证密封","#8fa0bf",11);
+  txt(750,300,"检修：供电/搭铁→CAN 差分与终端电阻→插接件密封→读码/刷写","#8fa0bf",11);
+}
 /* SECTION: cp-guide */
 var CP_STATES=[
 {id:"open",name:"未连接",s3:false,s2:false,k:false,v1:"12V",v2:"—",cc:"开路",
@@ -6735,7 +7139,7 @@ function setView(v){
   if(!renderer&&v==="3d")v="2d";
   state.view=v;
   hideInfoCard();
-  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk"),isStr=(v==="str"),isAc=(v==="ac");
+  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk"),isStr=(v==="str"),isAc=(v==="ac"),isVcu=(v==="vcu");
   document.getElementById("viewMot").style.display=isMot?"block":"none";
   if(isMot)motInit();
   document.getElementById("viewHvs").style.display=isHvs?"block":"none";
@@ -6746,6 +7150,8 @@ function setView(v){
   if(isStr)strInit();
   document.getElementById("viewAc").style.display=isAc?"block":"none";
   if(isAc)acInit();
+  document.getElementById("viewVcu").style.display=isVcu?"block":"none";
+  if(isVcu)vcuInit();
   document.getElementById("viewHome").style.display=isHome?"block":"none";
   document.getElementById("viewProg").style.display=isProg?"block":"none";
   if(isHome)clsHomeRender();
@@ -6759,7 +7165,7 @@ function setView(v){
   document.getElementById("viewBms").style.display=isBms?"block":"none";
   document.getElementById("viewTh").style.display=isTh?"block":"none";
   document.getElementById("viewSafe").style.display=isSafe?"block":"none";
-  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk||isStr||isAc)?"hidden":"visible";
+  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk||isStr||isAc||isVcu)?"hidden":"visible";
   document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"none":"block";
   if(isBms)bmsInit();
   if(isTh){thInit();thSyncArch();}
@@ -6835,6 +7241,7 @@ function loop(){
   if(state.view==="brk")brkTick(now);
   if(state.view==="str")strTick(now);
   if(state.view==="ac")acTick(now);
+  if(state.view==="vcu")vcuTick(now);
   if((state.scenario||state.view==="chg")&&state.view!=="cmp")applyHighlight();
   if(state.view==="cmp")cmpRender(now);
   else if(renderer&&(state.view==="3d"||state.view==="chg"))renderer.render(scene,camera);
@@ -7044,6 +7451,8 @@ function bindUI(){
   document.getElementById("strBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("acBtn").addEventListener("click",function(){setView("ac");});
   document.getElementById("acBack").addEventListener("click",function(){setView("3d");});
+  document.getElementById("vcuBtn").addEventListener("click",function(){setView("vcu");});
+  document.getElementById("vcuBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("motBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("detailBtn").insertAdjacentHTML("afterend","<button id=\"motEnterBtn\" style=\"display:none;margin-top:8px;width:100%;border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:9px;font-size:13px;min-height:40px\">进入电机专题 →</button>");
   document.getElementById("motEnterBtn").addEventListener("click",function(){setView("mot");});

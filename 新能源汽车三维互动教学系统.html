@@ -5821,6 +5821,8 @@ lkHvBox:{name:"高压控制盒（连接）",desc:"内含快充继电器、PTC �
 lkComp:{name:"压缩机控制器（连接）",desc:"接收 VCU 温度信号与 CAN-H/L 指令；高压经 FU6 供入，驱动压缩机 M（图7-12）。",prin:"VCU 处理空调面板风速/A/C/冷暖模式信号后经 CAN 控制压缩机控制器运行。",fault:"连接故障→压缩机不启动、空调不制冷。检修：控制器/压缩机及电路→与 VCU 的 CAN 连接。"}};
 var VCU_LINK_IDS=["lkGear","lkPedal","lkBrake","lkObc","lkDcdc","lkMcu","lkBms","lkHvBox","lkComp"];
 var VCU_LINK_KIND={lkGear:"io",lkPedal:"io",lkBrake:"io",lkObc:"can",lkDcdc:"io",lkMcu:"can",lkBms:"can",lkHvBox:"io",lkComp:"can"};
+/* 实车位置关系（示意）：VCU驾驶舱中部；挡位/踏板驾驶舱；MCU/DC/DC前舱右；OBC/高压控制盒前舱左；压缩机前部下方；BMS电池包上；动力电池后部底盘 */
+var VCU_LINK_POS={lkGear:[-0.9,0.55,1.7],lkPedal:[-1.9,0.15,2.6],lkBrake:[-2.7,0.15,2.2],lkObc:[-2.5,0.35,-2.3],lkDcdc:[2.5,0.35,-2.5],lkMcu:[1.9,0.3,-1.5],lkBms:[0.9,0.55,3.0],lkHvBox:[-1.3,0.35,-2.7],lkComp:[2.3,-0.25,-3.3]};
 var VCU_STATE_TXT={
 normal:"正常运行：CAN 信号往返正常，VCU 按意图/策略下发指令；高压动力路径与低压供电路径正常。",
 lowbatt:"电量低·能量优化管理：VCU 关闭/限制辅助用电（模型空调/压缩机等辅助节点变暗），电能优先供行驶保证安全（教材7.1.2 第4条）。",
@@ -5863,7 +5865,7 @@ function vcuInit(){
   }
   vcuTypeBtn("v3TypeHw","hw","VCU 硬件：壳体/上盖密封/控制板/主芯片/CAN 收发器/电源模块/插接件A（输入输出）/插接件B（CAN+供电）/安装耳。点击部件看讲解。");
   vcuTypeBtn("v3TypeSys","sys","整车控制拓扑：VCU 居中；绿=CAN（光点往返）、橙=高压动力（电池→MCU）、红=低压（DC/DC→12V→VCU）。切换状况看能量优化/跛行/CAN 故障演示。");
-  vcuTypeBtn("v3TypeLink","link","VCU 连接系统：九类连接对象环布（绿=CAN、灰=硬线信号/使能）。下拉选择连接故障：该线路红闪、信号光点停止、节点报警，信息栏给出症状与检修顺序。");
+  vcuTypeBtn("v3TypeLink","link","VCU 连接系统按实车位置布局：驾驶舱=挡位/加速/制动踏板，前舱右=MCU/DC-DC，前舱左=OBC/高压控制盒，前部下方=压缩机，后部=BMS/动力电池（绿=CAN、灰=硬线）。下拉选择连接故障看中断演示与检修顺序。");
   document.getElementById("v3LinkState").addEventListener("change",function(e){
     vcu.linkState=e.target.value;
     if(vcu.linkState==="normal"){document.getElementById("v3Info").textContent="连接正常：九类连接信号往返正常。选择某一连接故障查看中断演示与检修顺序。";}
@@ -5951,18 +5953,18 @@ function vcuBuild(type){
     var g0=grp("sysVcu");
     bx(g0,0.9,0.35,0.7,0xc98a8a,0,0.4,0);
     VCU_LINK_IDS.forEach(function(id,i){
-      var a=i/VCU_LINK_IDS.length*2*Math.PI-Math.PI/2;
-      var px=3.4*Math.cos(a),pz=3.4*Math.sin(a);
+      var pp=VCU_LINK_POS[id];
+      var px=pp[0],py=pp[1],pz=pp[2];
       var g=grp(id);
-      var m=bx(g,0.62,0.32,0.46,(VCU_LINK_KIND[id]==="can")?0x35c46f:0x4a5a74,px,0.2,pz);
+      var m=bx(g,0.62,0.32,0.46,(VCU_LINK_KIND[id]==="can")?0x35c46f:0x4a5a74,px,py,pz);
       vcu.nodes.push({id:id,mat:m.material,aux:false,base:(VCU_LINK_KIND[id]==="can")?0x35c46f:0x4a5a74});
       var kind=VCU_LINK_KIND[id];
       var color=(kind==="can")?0x35c46f:0x8fa0bf;
-      var len=Math.hypot(px,pz);
+      var len=Math.hypot(px,py-0.4,pz);
       var lm=mat(color);
       var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,len,8),lm);
-      mesh.position.set(px/2,0.3,pz/2);
-      mesh.lookAt(px,0.3,pz);mesh.rotateX(Math.PI/2);
+      mesh.position.set(px/2,(0.4+py)/2,pz/2);
+      mesh.lookAt(px,py,pz);mesh.rotateX(Math.PI/2);
       vcu.scene.add(mesh);vcu.extra.push(mesh);
       var dots=[];
       for(var d=0;d<3;d++){
@@ -5970,7 +5972,7 @@ function vcuBuild(type){
         var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),dm);
         dot.userData.phase=d/3;vcu.scene.add(dot);vcu.extra.push(dot);dots.push(dot);
       }
-      vcu.links.push({a:[0,0.4,0],b:[px,0.2,pz],kind:kind,mat:lm,dots:dots,id:id});
+      vcu.links.push({a:[0,0.4,0],b:[px,py,pz],kind:kind,mat:lm,dots:dots,id:id});
     });
   }
   for(var gk in vcu.groups)vcu.groups[gk].userData.base=vcu.groups[gk].position.clone();

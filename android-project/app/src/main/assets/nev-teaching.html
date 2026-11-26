@@ -59,6 +59,26 @@
 #brkFaultTable td.f{color:#ff9a4d}
 #brkSteps{font-size:12px;color:#c6d2e8;line-height:1.9;padding-left:20px}
 @media (max-width:760px){#viewBrk{padding:44px 8px 12px}}
+/* SECTION: str */
+#strBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+#viewStr{position:absolute;inset:0;display:none;background:#0e131c;z-index:6;overflow:auto;padding:52px 12px 16px}
+#str3dHolder{height:340px;border:1px solid #2c3852;border-radius:10px;overflow:hidden;background:#101623;position:relative}
+#str3dHolder canvas{display:block;touch-action:none}
+#s3Info{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#s3Pop{display:none;position:absolute;right:10px;top:10px;width:min(320px,80%);max-height:calc(100% - 20px);overflow:auto;background:rgba(20,27,42,.97);border:1px solid #ff7a1a66;border-radius:12px;padding:12px;z-index:5}
+#s3Pop h4{font-size:14px;color:#ff9a4d;margin-bottom:6px;padding-right:26px}
+#s3Pop .sec{margin-top:8px}
+#s3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
+#s3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
+#s3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
+#strSysSvg,#strTypeSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#strSysSvg .node,#strTypeSvg .node{cursor:pointer}
+#strSysInfo,#strTypeInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#strFaultTable{width:100%;border-collapse:collapse;font-size:12px}
+#strFaultTable th,#strFaultTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8;vertical-align:top}
+#strFaultTable th{background:#101623;color:#8fa0bf}
+#strFaultTable td.f{color:#ff9a4d}
+@media (max-width:760px){#viewStr{padding:44px 8px 12px}}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
 #motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
@@ -257,7 +277,7 @@ body.print-sheet #printSheet{display:block}
 }
 /* 投影高对比：仅改背景/文字，线路规范色保持不变 */
 body.proj{background:#000;color:#fff}
-body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk{background:#000!important;color:#fff}
+body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk,body.proj #viewStr{background:#000!important;color:#fff}
 body.proj #notice,body.proj .safeStd,body.proj .diagStd,body.proj .bmsNote,body.proj .thNote{background:#1a1a00;color:#ffd75e}
 body.proj .arch-btn,body.proj button{border-color:#888}
 /* 字号三档 */
@@ -546,6 +566,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
   <button id="motBtn">电机专题</button>
   <button id="hvBtn">高压专题</button>
   <button id="brkBtn">制动专题</button>
+  <button id="strBtn">转向专题</button>
   <button id="safeBtn">安全实训</button>
   <button id="diagBtn">诊断训练</button>
   <button id="diagGear" title="教师设置">⚙</button>
@@ -862,6 +883,73 @@ body.fs1 #infoCard h2{font-size:19px!important}
           <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：ABS 与检修要点</h4><p>ABS 通过轮速传感器监测车轮，紧急制动时由 ABS 泵高频调节轮缸压力防抱死，保持转向能力（扩展定性）。检修要点：摩擦片/衬块厚度低于极限即换（示意极限见维修手册）；制动液按手册周期更换并排气；盘/鼓表面裂纹、沟槽超限检修或更换；导向销清洁润滑、防尘罩完好；踏板自由行程按手册调整。</p></div>
         </div>
         <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》项目6（6.1.1/6.1.2、图6-1~6-4、表6-7）整理并扩展；所有参数为教学示意值。</div></div>
+    </div>
+  </div>
+  <!-- SECTION: strview -->
+  <div id="viewStr">
+    <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">辅助系统 · 转向系统构造与检修（教材6.2）</h3><button id="strBack">← 返回总览</button></div>
+    <div class="bmsGrid">
+      <div class="bmsCard" style="min-width:100%"><h3>电动助力转向 EPS 3D 结构（拖动旋转 · 点击部件看说明 · 「转向」演示助力过程）</h3>
+        <div id="str3dHolder"><div id="s3Pop"><button id="s3PopClose">×</button><h4 id="s3PopName"></h4><div class="sec"><h5>结构与作用</h5><p id="s3PopDesc"></p></div><div class="sec"><h5>工作原理</h5><p id="s3PopPrin"></p></div><div class="sec"><h5>常见故障与检修</h5><p id="s3PopFault"></p></div><div class="sec"><h5>当前状况提示</h5><p id="s3PopState"></p></div></div></div>
+        <div class="diagBtnRow">
+          <button id="s3TypeC" class="on">转向轴助力式</button>
+          <button id="s3TypeP">齿轮助力式</button>
+          <button id="s3TypeR">齿条助力式</button>
+          <button id="s3Run" class="on">运行</button>
+          <button id="s3Steer">转向</button>
+        </div>
+        <select id="s3State">
+          <option value="normal">状况：正常运行</option>
+          <option value="noassist">状况：助力失效/转向沉重</option>
+          <option value="freeplay">状况：自由行程过大</option>
+          <option value="lamp">状况：故障灯常亮</option>
+        </select>
+        <label style="font-size:12px;color:#9fb0cc;display:block">车速：<span id="s3SpeedVal">20</span> km/h（车速敏感助力：低速助力大、高速助力小）</label>
+        <input type="range" class="m3Range" id="s3Speed" min="0" max="120" value="20">
+        <label style="font-size:12px;color:#9fb0cc;display:block">爆炸分解</label>
+        <input type="range" class="m3Range" id="s3Explode" min="0" max="100" value="0">
+        <div id="s3Info">按「转向」：转矩传感器测输入力→电子控制单元结合车速计算助力→助力电机经减速机构/电磁离合器施加助力→齿条带动横拉杆与车轮转向。切换三种助力形式看电机安装位置变化（图6-19）。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>EPS 构造与信号流 2D 图（对照教材图6-18 · 正交走线 · 点击部件看讲解）</h3>
+        <svg id="strSysSvg" viewBox="0 0 1000 420"></svg>
+        <div id="strSysInfo">绿线=转矩/转角/车速信号输入电子控制单元；橙线=控制单元向助力电机发行动指令（电流）。点击任一部件查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>三种助力形式 2D 对比（对照教材图6-19 · 点击看电机位置与驱动对象）</h3>
+        <svg id="strTypeSvg" viewBox="0 0 1000 300"></svg>
+        <div id="strTypeInfo">按助力电机位置分：转向轴助力式、齿轮助力式、齿条助力式。点击任一示意图查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>转向系统常见故障原因与排除方法（教材表6-14 原文）</h3>
+        <table id="strFaultTable">
+          <tr><th>故障</th><th>故障原因</th><th>排除方法</th></tr>
+          <tr><td class="f" rowspan="5">转向盘自由行程过大</td><td>转向盘和转向轴之间的固定螺母松动，导致转向器主、从动部分啮合间隙过大</td><td>拧紧转向盘和转向轴之间的固定螺母</td></tr>
+          <tr><td>摇臂轴与衬套间松旷</td><td>检修摇臂轴或更换衬套</td></tr>
+          <tr><td>转向器内主、从动轴承松旷</td><td>更换主、从动轴承</td></tr>
+          <tr><td>横、直拉杆球头调节不当或磨损</td><td>检修横、直拉杆球头</td></tr>
+          <tr><td>转向节主销与衬套磨损严重等</td><td>检修转向节主销或更换衬套</td></tr>
+          <tr><td class="f" rowspan="5">转向沉重</td><td>转向轴弯曲变形</td><td>检修转向轴</td></tr>
+          <tr><td>转向器内主动轴承预紧力过大</td><td>放松转向器内主动轴承</td></tr>
+          <tr><td>轮胎气压不足</td><td>为轮胎充气至标准气压</td></tr>
+          <tr><td>转向器内缺转向油</td><td>为转向器添加转向油</td></tr>
+          <tr><td>摇臂轴和衬套装配过紧</td><td>检修摇臂轴和衬套</td></tr>
+          <tr><td class="f" rowspan="2">前轮摆动</td><td>前轮定位失常</td><td>检查并调整前轮定位参数</td></tr>
+          <tr><td>前轮质量不平衡</td><td>调节转向机构及前轮的动平衡</td></tr>
+          <tr><td class="f" rowspan="3">行驶跑偏</td><td>前轮轮胎新旧程度不同或气压不一致</td><td>可在平坦地段检查轮胎磨损与气压；路试检查制动鼓上轮毂的温度，若有问题，则进行排除</td></tr>
+          <tr><td>前桥或车架变形，前轮轮毂轴承与主销松旷</td><td>检查前桥、车架有无变形及钢板弹簧的片数是否合理，若有问题，则进行排除</td></tr>
+          <tr><td>前轮定位参数不符合要求</td><td>检查并调整前轮定位参数</td></tr>
+          <tr><td class="f" rowspan="2">故障灯常亮</td><td>转向角传感器故障</td><td>更换转向角传感器</td></tr>
+          <tr><td>电子控制单元故障</td><td>检查电子控制单元，并进行维修</td></tr>
+        </table>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>转向系统知识点与扩展</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>构造（6.2.1 图6-18）</h4><p>传统燃油车转向系统包括机械转向、液压助力转向、电动助力转向等；纯电动汽车多采用电动助力转向系统（EPS）。EPS 由机械转向系统发展而来，主要由转矩传感器、车速传感器、电磁离合器、电子控制单元、助力电机、减速机构等组成。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>工作原理（原文）</h4><p>驾驶员操纵转向盘时，转矩传感器根据输入力的大小和方向产生相应转矩信号，同时车速传感器产生车速信号；两信号输入电子控制单元后，控制单元计算助力电机的转矩并发出动作指令；助力电机的转矩经减速机构和转向器后，形成与行驶状况相适应的转向助力，使汽车实现转向。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>三种分类（图6-19 原文）</h4><p>按助力电机位置分三种：①转向轴助力式——电机固定在转向轴一侧，通过减速机构与转向轴相连，直接驱动转向轴转向；②齿轮助力式——电机、减速机构与转向齿轮相连，直接驱动转向齿轮转向；③齿条助力式——电机、减速机构与转向齿条相连，直接驱动转向齿条转向。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：车速敏感助力</h4><p>低速（泊车）需要大助力减轻操纵力，高速需要小助力保证路感与稳定（定性规律）。3D 卡车速滑杆即演示该规律：车速越高助力增益越小、转向响应越「沉」。电磁离合器在故障/超速时切断助力传递，回到机械转向保底。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：EPS vs 液压助力</h4><p>EPS 无液压泵/油管/转向油，按需耗电、节能，结构紧凑免维护液压油；且电机可控性强，是车道保持/自动泊车等主动转向功能的执行基础（扩展定性）。液压助力靠发动机带动油泵，纯电动车无发动机故普遍改用 EPS。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>检修要点（6.2.2 + 扩展）</h4><p>故障灯常亮先读故障码：转向角传感器故障更换传感器、控制单元故障检修控制单元（表6-14）。自由行程过大查固定螺母/球头/轴承间隙；转向沉重先查胎压与机械件，再查助力是否失效（传感器/电机/离合器/供电）。转矩传感器拆装后需按手册标定（扩展）。</p></div>
+        </div>
+        <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》6.2（6.2.1/6.2.2、图6-18/6-19、表6-14）整理并扩展；所有参数为教学示意值。</div></div>
     </div>
   </div>
   <!-- SECTION: homeview -->
@@ -2714,7 +2802,7 @@ function clsVisit(v){cls.prog.visited[v]=1;clsSave();}
 function clsChapterDone(c){cls.prog.chapters[c]=1;clsSave();}
 var HOME_SECS=[
 {name:"认知篇",items:[["3d","3D 整车总览"],["2d","2D 系统详图"],["cmp","架构对比"]]},
-{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"]]},
+{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"],["str","转向系统专题"]]},
 {name:"实训篇",items:[["safe","高压安全实训"],["diag","故障诊断训练"]]},
 {name:"考核篇",items:[["quiz","测验考核"]]}
 ];
@@ -2742,7 +2830,7 @@ function clsHomeRender(){
   var vh=document.createElement("h3");vh.textContent="版本说明";ver.appendChild(vh);
   var vd=document.createElement("div");vd.style.cssText="font-size:12px;color:#c6d2e8;line-height:1.9;background:#151c2a;border:1px solid #2c3852;border-radius:12px;padding:12px";
   vd.innerHTML="<b style='color:#fff'>版本 V1.1（P1~P13 + 电机专题/独立3D）</b> · 单文件离线 · Three.js 内嵌 · 体积&lt;1MB<br>"+
-   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
+   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 转向系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
    "<b style='color:#e8b36a'>教学示意声明：</b>本系统为教学示意级通用构型，不代表任何具体车型实车结构；所有参数、读数、波形、故障码均为教学示意值，非实车诊断依据。<br>"+
    "<b style='color:#e8b36a'>依据标准汇总：</b>GB/T 27930-2023（充电通信）、GB/T 20234.1/.3-2023 与 .2-2015（充电接口）、GB/T 18487.1-2023（传导充电）、GB 18384-2025（电动汽车安全）、GB/T 47439-2026（维修作业安全）、《电动汽车安全指南》（放电等待）。";
   ver.appendChild(vd);b.appendChild(ver);
@@ -2845,11 +2933,19 @@ var QUIZ_BANK=[
 {id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
 {id:"q28",type:"mc",sys:"lv",arch:"all",chap:1,q:"电动真空泵由什么组成？",opts:["电动机和叶片泵","发动机和叶片泵","电动机和齿轮泵","电动机和柱塞泵"],ans:0,why:"教材6.1.1：电动机为叶片泵提供动力，产生离心力使助力器接口处产生真空。对应制动专题。"},
 {id:"q29",type:"drag",sys:"lv",arch:"all",chap:1,q:"把制动故障拖到对应原因（表6-7）",items:[{name:"制动踏板过硬",slot:"真空泄漏、失效"},{name:"制动拖滞",slot:"浮动销锈蚀/活塞卡住"},{name:"液位警告灯常亮",slot:"制动液不足/传感器故障"},{name:"制动系统有噪声",slot:"衬块破裂/螺栓松动"}],why:"表6-7：踏板过硬查真空助力；拖滞查浮动销/活塞/助力器卡滞；液位灯查液量与传感器；噪声查衬块与紧固。对应制动专题故障表。"},
+{id:"q30",type:"mc",sys:"lv",arch:"all",chap:1,q:"EPS 中根据驾驶员输入力大小和方向产生助力计算依据信号的是？",opts:["车速传感器","转矩传感器","转向角传感器","轮速传感器"],ans:1,why:"教材6.2.1：转矩传感器根据输入力的大小和方向产生相应转矩信号，与车速信号一起供控制单元计算助力。对应转向专题。"},
+{id:"q31",type:"tf",sys:"lv",arch:"all",chap:1,q:"纯电动汽车的转向系统多采用电动助力转向系统（EPS）。",ans:true,why:"教材6.2.1 原文：纯电动汽车多采用电动助力转向系统。对应转向专题。"},
+{id:"q32",type:"mc",sys:"lv",arch:"all",chap:1,q:"齿条助力式 EPS 的助力电机经减速机构直接驱动什么？",opts:["转向轴","转向齿轮","转向齿条","转向盘"],ans:2,why:"教材6.2.1 分类原文：齿条助力式电机、减速机构与转向齿条相连，直接驱动转向齿条。对应转向专题三形式对比。"},
+{id:"q33",type:"drag",sys:"lv",arch:"all",chap:1,q:"把转向故障拖到对应原因（表6-14）",items:[{name:"转向盘自由行程过大",slot:"固定螺母松动/球头磨损"},{name:"转向沉重",slot:"胎压不足/轴承预紧力过大"},{name:"前轮摆动",slot:"前轮定位失常/质量不平衡"},{name:"故障灯常亮",slot:"转向角传感器/控制单元故障"}],why:"表6-14：自由行程查间隙件；沉重查胎压与机械预紧；摆动查定位与动平衡；故障灯查传感器与控制单元。对应转向专题故障表。"},
 {id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"},
 {id:"q26",type:"mc",sys:"lv",arch:"all",chap:1,q:"纯电动汽车一般前轮、后轮分别采用什么形式的制动器？",opts:["前鼓后盘","前盘后鼓","四轮全鼓式","四轮全盘式"],ans:1,why:"教材6.1.1：一般前轮为盘式制动器，后轮为鼓式制动器。对应制动专题。"},
 {id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
 {id:"q28",type:"mc",sys:"lv",arch:"all",chap:1,q:"电动真空泵由什么组成？",opts:["电动机和叶片泵","发动机和叶片泵","电动机和齿轮泵","电动机和柱塞泵"],ans:0,why:"教材6.1.1：电动机为叶片泵提供动力，产生离心力使助力器接口处产生真空。对应制动专题。"},
-{id:"q29",type:"drag",sys:"lv",arch:"all",chap:1,q:"把制动故障拖到对应原因（表6-7）",items:[{name:"制动踏板过硬",slot:"真空泄漏、失效"},{name:"制动拖滞",slot:"浮动销锈蚀/活塞卡住"},{name:"液位警告灯常亮",slot:"制动液不足/传感器故障"},{name:"制动系统有噪声",slot:"衬块破裂/螺栓松动"}],why:"表6-7：踏板过硬查真空助力；拖滞查浮动销/活塞/助力器卡滞；液位灯查液量与传感器；噪声查衬块与紧固。对应制动专题故障表。"}
+{id:"q29",type:"drag",sys:"lv",arch:"all",chap:1,q:"把制动故障拖到对应原因（表6-7）",items:[{name:"制动踏板过硬",slot:"真空泄漏、失效"},{name:"制动拖滞",slot:"浮动销锈蚀/活塞卡住"},{name:"液位警告灯常亮",slot:"制动液不足/传感器故障"},{name:"制动系统有噪声",slot:"衬块破裂/螺栓松动"}],why:"表6-7：踏板过硬查真空助力；拖滞查浮动销/活塞/助力器卡滞；液位灯查液量与传感器；噪声查衬块与紧固。对应制动专题故障表。"},
+{id:"q30",type:"mc",sys:"lv",arch:"all",chap:1,q:"EPS 中根据驾驶员输入力大小和方向产生助力计算依据信号的是？",opts:["车速传感器","转矩传感器","转向角传感器","轮速传感器"],ans:1,why:"教材6.2.1：转矩传感器根据输入力的大小和方向产生相应转矩信号，与车速信号一起供控制单元计算助力。对应转向专题。"},
+{id:"q31",type:"tf",sys:"lv",arch:"all",chap:1,q:"纯电动汽车的转向系统多采用电动助力转向系统（EPS）。",ans:true,why:"教材6.2.1 原文：纯电动汽车多采用电动助力转向系统。对应转向专题。"},
+{id:"q32",type:"mc",sys:"lv",arch:"all",chap:1,q:"齿条助力式 EPS 的助力电机经减速机构直接驱动什么？",opts:["转向轴","转向齿轮","转向齿条","转向盘"],ans:2,why:"教材6.2.1 分类原文：齿条助力式电机、减速机构与转向齿条相连，直接驱动转向齿条。对应转向专题三形式对比。"},
+{id:"q33",type:"drag",sys:"lv",arch:"all",chap:1,q:"把转向故障拖到对应原因（表6-14）",items:[{name:"转向盘自由行程过大",slot:"固定螺母松动/球头磨损"},{name:"转向沉重",slot:"胎压不足/轴承预紧力过大"},{name:"前轮摆动",slot:"前轮定位失常/质量不平衡"},{name:"故障灯常亮",slot:"转向角传感器/控制单元故障"}],why:"表6-14：自由行程查间隙件；沉重查胎压与机械预紧；摆动查定位与动平衡；故障灯查传感器与控制单元。对应转向专题故障表。"}
 ];
 var quiz={ready:false,paper:[],idx:0,answers:{},start:0,limit:0,running:false,scores:[],wrong:[],mode:"normal"};
 function quizInit(){
@@ -4702,6 +4798,226 @@ function brkVac2d(){
   txt(677,218,"真空通路","#8fa0bf",10);
   txt(500,325,"图6-4：泵→单向阀→真空罐→助力器（真空通路）· 绿线=压力信号/报警 · 橙线=泵控制 · 正交走线无交叉 · 点击部件看讲解","#8fa0bf",11);
 }
+/* SECTION: str */
+var STR_POP={
+strWheel:{name:"转向盘",desc:"驾驶员转向操纵输入件（图6-18 顶部）。",prin:"操纵力经转向轴输入；转矩传感器据此测量输入力大小与方向。",fault:"与转向轴固定螺母松动→自由行程过大（表6-14）。检修：拧紧固定螺母。"},
+strColumn:{name:"转向轴",desc:"连接转向盘与转向器的轴（图6-18）。",prin:"传递驾驶员转矩；转向轴助力式中电机经减速机构直接驱动它。",fault:"弯曲变形→转向沉重。检修：检修转向轴（表6-14）。"},
+strTorque:{name:"转矩传感器",desc:"装在转向轴上的扭杆式传感器（图6-18 绿色件）。",prin:"根据输入力的大小和方向产生相应转矩信号（含转角信息）送电子控制单元，是助力计算的依据。",fault:"信号漂移/损坏→助力异常、故障灯亮。检修：读码、查信号，拆装后按手册标定（扩展）。"},
+strMotor:{name:"助力电机",desc:"EPS 助力执行电机（图6-18/6-19 粉色件），位置随助力形式变化。",prin:"按控制单元指令输出转矩，经减速机构放大后施加到转向轴/齿轮/齿条，形成与行驶状况相适应的助力。",fault:"电机/供电故障→助力失效转向沉重。检修：查供电搭铁、绕组与故障码。"},
+strReducer:{name:"减速机构",desc:"电机与转向件之间的蜗轮蜗杆/齿轮减速增扭机构（图6-18/6-19）。",prin:"降低转速放大转矩，把电机小转矩变为足够转向助力。",fault:"磨损/缺油→异响、助力不足。检修：查间隙与润滑，按手册维护。"},
+strClutch:{name:"电磁离合器",desc:"电机与减速机构之间的通断件（图6-18）。",prin:"正常通电接合传递助力；故障或车速超限时断开，切断助力回到纯机械转向保底（扩展说明）。",fault:"不接合→无助力；打滑→助力不足。检修：查线圈供电与接合电流。"},
+strEcu:{name:"电子控制单元",desc:"EPS 控制核心（图6-18 左上）。",prin:"接收转矩/转角与车速信号，计算助力电机转矩并发出动作指令（电流）；内置故障诊断点亮故障灯。",fault:"控制单元故障→故障灯常亮。检修：检查电子控制单元并维修（表6-14）。"},
+strSpeed:{name:"车速传感器",desc:"提供车速信号的传感器（图6-18 左下）。",prin:"车速信号供控制单元做车速敏感助力：低速大助力、高速小助力（定性）。",fault:"信号丢失→助力策略失效、故障灯亮。检修：查传感器与线束。"},
+strGear:{name:"转向器（齿轮齿条）",desc:"转向齿轮+转向齿条机构（图6-18 底部粉色件）。",prin:"把旋转运动变为齿条直线运动，经横拉杆推动转向节使车轮偏转；齿轮助力式电机驱动齿轮、齿条助力式电机驱动齿条。",fault:"主从动轴承松旷/啮合间隙大→自由行程大；缺转向油→沉重。检修：换轴承、调间隙、补油（表6-14）。"},
+strRack:{name:"转向齿条与横拉杆",desc:"齿条直线运动经横拉杆/球头传到左右转向节（图6-18 底部横杆）。",prin:"齿条左右移动→横拉杆推拉转向节→车轮偏转实现转向。",fault:"球头调节不当或磨损→自由行程大/摆头。检修：检修横直拉杆球头（表6-14）。"},
+strWheelTire:{name:"车轮（转向轮）",desc:"左右前轮，转向执行末端。",prin:"随转向节偏转实现行驶方向改变；前轮定位参数保证直线稳定与回正。",fault:"定位失常→前轮摆动/跑偏；胎压不足→转向沉重。检修：调定位/动平衡、充气至标准气压（表6-14）。"},
+strAngle:{name:"转向角传感器（扩展）",desc:"检测转向盘转角/角速度供诊断与车身稳定系统使用（表6-14 提及）。",prin:"输出转角信号；故障时故障灯常亮。",fault:"转向角传感器故障→故障灯常亮。检修：更换转向角传感器（表6-14）。"}};
+var STR_STATE_TXT={
+normal:"正常运行：转矩/车速信号正常，控制单元按车速敏感规律计算助力，电机经减速机构施加助力，转向轻便且高速有路感。",
+noassist:"助力失效/转向沉重：电机不输出（模型电机熄灭、齿条响应变慢），全靠人力转向。先查胎压与机械件（表6-14），再查传感器/电机/离合器/供电与故障码。",
+freeplay:"自由行程过大：转向盘先空转一段齿条才动（模型死区演示）。查固定螺母、主从动轴承、球头与主销衬套间隙（表6-14）。",
+lamp:"故障灯常亮：控制单元检测到故障（模型控制单元闪红）。读码区分：转向角传感器故障→更换传感器；电子控制单元故障→检修控制单元（表6-14）。"};
+var STR_OFF={strWheel:[0,1.6,0],strColumn:[0,0.8,0],strTorque:[0.9,0.8,0],strMotor:[-1.4,0.4,0],strReducer:[-0.9,0.4,0],strClutch:[-0.5,0.4,0.6],strEcu:[-1.2,1.2,0.6],strSpeed:[-1.2,-0.4,0.8],strGear:[0,-0.6,0],strRack:[0,-1.2,0],strWheelTire:[0,-0.6,0],strAngle:[0.9,1.4,0.4]};
+var STR_MOTOR_POS={c:[-0.55,1.05,0],p:[-0.55,0.12,0],r:[-0.85,-0.42,0]};
+var str={ready:false,type:"c",renderer:null,scene:null,camera:null,groups:{},pick:[],ctl:{theta:0.7,phi:1.2,radius:7.5},explode:0,run:true,steer:false,state:"normal",speed:20,ang:0,rack:0,motorMat:null,ecuMat:null,wheelGrp:null,rackGrp:null,tireMeshes:[],extra:[],last:0,moved:0,lastTxt:""};
+function strInit(){
+  if(str.ready)return;
+  var holder=document.getElementById("str3dHolder");
+  try{str.renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){holder.textContent="当前环境不支持 3D。";return;}
+  str.ready=true;
+  str.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  holder.appendChild(str.renderer.domElement);
+  str.scene=new THREE.Scene();
+  str.scene.background=new THREE.Color(0x101623);
+  str.camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+  str.scene.add(new THREE.HemisphereLight(0xcfd8e8,0x1a2030,0.95));
+  var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(5,8,6);str.scene.add(dl);
+  strBuild("c");
+  function fit(){var w=holder.clientWidth,hh=holder.clientHeight;if(w<10||hh<10)return;str.renderer.setSize(w,hh);str.camera.aspect=w/hh;str.camera.updateProjectionMatrix();}
+  fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(holder);
+  var el=str.renderer.domElement,pts={},pinch=0;
+  el.addEventListener("pointerdown",function(e){el.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};str.moved=0;var v=Object.values(pts);if(v.length===2)pinch=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);});
+  el.addEventListener("pointermove",function(e){var pt=pts[e.pointerId];if(!pt)return;var dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.x=e.clientX;pt.y=e.clientY;str.moved+=Math.abs(dx)+Math.abs(dy);var v=Object.values(pts);if(v.length===1){str.ctl.theta-=dx*0.006;str.ctl.phi=Math.max(0.15,Math.min(2.9,str.ctl.phi-dy*0.006));}else if(v.length===2){var d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);if(pinch>0)str.ctl.radius=Math.max(3,Math.min(20,str.ctl.radius*pinch/d));pinch=d;}});
+  function up(e){var single=Object.keys(pts).length===1;delete pts[e.pointerId];pinch=0;if(single&&str.moved<8)strPick(e);}
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointercancel",up);
+  el.addEventListener("wheel",function(e){e.preventDefault();str.ctl.radius=Math.max(3,Math.min(20,str.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
+  function typeBtn(id,type,txt){document.getElementById(id).addEventListener("click",function(){["s3TypeC","s3TypeP","s3TypeR"].forEach(function(x){document.getElementById(x).classList.remove("on");});this.classList.add("on");strBuild(type);document.getElementById("s3Info").textContent=txt;});}
+  typeBtn("s3TypeC","c","转向轴助力式：电机固定在转向轴一侧，经减速机构与转向轴相连，直接驱动转向轴（图6-19a）。按「转向」看助力过程。");
+  typeBtn("s3TypeP","p","齿轮助力式：电机、减速机构与转向齿轮相连，直接驱动转向齿轮（图6-19b）。按「转向」看助力过程。");
+  typeBtn("s3TypeR","r","齿条助力式：电机、减速机构与转向齿条相连，直接驱动转向齿条（图6-19c）。按「转向」看助力过程。");
+  document.getElementById("s3Run").addEventListener("click",function(){str.run=!str.run;this.classList.toggle("on",str.run);this.textContent=str.run?"运行":"停止";});
+  document.getElementById("s3Steer").addEventListener("click",function(){str.steer=!str.steer;this.classList.toggle("on",str.steer);this.textContent=str.steer?"回正":"转向";});
+  document.getElementById("s3State").addEventListener("change",function(e){str.state=e.target.value;document.getElementById("s3Info").textContent=STR_STATE_TXT[str.state];});
+  document.getElementById("s3Speed").addEventListener("input",function(e){str.speed=+e.target.value;document.getElementById("s3SpeedVal").textContent=str.speed;});
+  document.getElementById("s3Explode").addEventListener("input",function(e){str.explode=e.target.value/100;});
+  document.getElementById("s3PopClose").addEventListener("click",function(){document.getElementById("s3Pop").style.display="none";});
+  strSys2d();strType2d();
+}
+function strBuild(type){
+  str.type=type;
+  (str.extra||[]).forEach(function(o){str.scene.remove(o);});str.extra=[];
+  for(var k in str.groups)str.scene.remove(str.groups[k]);
+  str.groups={};str.pick=[];str.tireMeshes=[];str.motorMat=null;str.ecuMat=null;str.wheelGrp=null;str.rackGrp=null;
+  str.ang=0;str.rack=0;
+  function grp(id){var g=new THREE.Group();g.userData.mid=id;str.groups[id]=g;str.scene.add(g);return g;}
+  function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);str.pick.push(mesh);return mesh;}
+  function mat(color){return new THREE.MeshStandardMaterial({color:color,roughness:0.45,metalness:0.35});}
+  function bx(g,w,hh,d,color,x,y,z){var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat(color));mesh.position.set(x,y,z);return reg(g,mesh);}
+  function cy(g,r,len,color,x,y,z,axis){var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,22),mat(color));if(axis==="z")mesh.rotation.x=Math.PI/2;if(axis==="x")mesh.rotation.z=Math.PI/2;mesh.position.set(x,y,z);return reg(g,mesh);}
+  /* 转向盘 */
+  var g=grp("strWheel");str.wheelGrp=g;
+  var tor=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.06,10,30),mat(0x2e8b57));tor.rotation.x=Math.PI/2*0.85;tor.position.y=2.25;reg(g,tor);
+  bx(g,0.9,0.05,0.08,0x2e8b57,0,2.22,0);bx(g,0.08,0.05,0.4,0x2e8b57,0,2.2,0.15);
+  /* 转向轴 */
+  g=grp("strColumn");cy(g,0.07,2.1,0x9aa2b1,0,1.1,0,"y");
+  /* 转矩传感器 */
+  g=grp("strTorque");cy(g,0.14,0.3,0x35c46f,0,1.62,0,"y");
+  /* 转向角传感器（扩展） */
+  g=grp("strAngle");cy(g,0.12,0.12,0x7fd6a4,0,1.95,0,"y");
+  /* 助力电机+减速机构+电磁离合器：位置随类型 */
+  var mp=STR_MOTOR_POS[type];
+  g=grp("strMotor");
+  var mm=cy(g,0.17,0.55,0xc98a8a,mp[0]-0.35,mp[1],mp[2],"x");str.motorMat=mm.material;
+  g=grp("strReducer");bx(g,0.28,0.28,0.28,0x8b93a5,mp[0],mp[1],mp[2]);
+  g=grp("strClutch");cy(g,0.11,0.12,0xe8b36a,mp[0]+0.22,mp[1],mp[2],"x");
+  /* 电子控制单元+车速传感器 */
+  g=grp("strEcu");var em=bx(g,0.4,0.3,0.16,0x4a5a74,-1.25,1.7,0.35);str.ecuMat=em.material;
+  g=grp("strSpeed");bx(g,0.25,0.2,0.15,0x2f6fed,-1.25,0.5,0.35);
+  /* 转向器齿轮 */
+  g=grp("strGear");cy(g,0.13,0.22,0xc98a8a,0,0.02,0,"y");
+  /* 齿条+横拉杆 */
+  g=grp("strRack");str.rackGrp=g;
+  cy(g,0.07,2.4,0x9aa2b1,0,-0.28,0,"x");
+  cy(g,0.045,0.7,0x6b7484,-1.5,-0.28,0.15,"x");cy(g,0.045,0.7,0x6b7484,1.5,-0.28,0.15,"x");
+  /* 车轮 */
+  g=grp("strWheelTire");
+  var t1=cy(g,0.4,0.24,0x23272f,-1.95,-0.28,0.3,"z");var t2=cy(g,0.4,0.24,0x23272f,1.95,-0.28,0.3,"z");
+  str.tireMeshes=[t1,t2];
+  cy(g,0.16,0.26,0xb8bec9,-1.95,-0.28,0.3,"z");cy(g,0.16,0.26,0xb8bec9,1.95,-0.28,0.3,"z");
+  for(var gk in str.groups)str.groups[gk].userData.base=str.groups[gk].position.clone();
+}
+function strPick(e){
+  var el=str.renderer.domElement,rect=el.getBoundingClientRect();
+  var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(nd,str.camera);
+  var hits=rc.intersectObjects(str.pick,false);
+  var pop=document.getElementById("s3Pop");
+  if(!hits.length){pop.style.display="none";return;}
+  var info=STR_POP[hits[0].object.userData.mid];
+  if(!info){pop.style.display="none";return;}
+  document.getElementById("s3PopName").textContent=info.name;
+  document.getElementById("s3PopDesc").textContent=info.desc;
+  document.getElementById("s3PopPrin").textContent=info.prin;
+  document.getElementById("s3PopFault").textContent=info.fault;
+  var stTxt="当前状况："+document.getElementById("s3State").selectedOptions[0].textContent+"。";
+  if(str.state!=="normal")stTxt+=STR_STATE_TXT[str.state];
+  document.getElementById("s3PopState").textContent=stTxt;
+  pop.style.display="block";
+  document.getElementById("s3Info").textContent="【"+info.name+"】"+info.desc;
+}
+function strTick(now){
+  if(!str.ready)return;
+  var dt=Math.min(0.1,(now-(str.last||now))/1000);str.last=now;
+  var t=now/1000;
+  for(var k in str.groups){var o=STR_OFF[k]||[0,0,0];str.groups[k].position.set(o[0]*str.explode,o[1]*str.explode,o[2]*str.explode);}
+  var target=(str.steer&&str.run)?1:0;
+  var gain=1-str.speed/160; /* 车速敏感助力增益 */
+  var rate=(str.state==="noassist")?1.2:3.5*Math.max(0.35,gain);
+  str.ang+=(target-str.ang)*Math.min(1,dt*rate);
+  /* 自由行程死区：盘先空转 */
+  var dead=(str.state==="freeplay")?0.35:0;
+  var rackIn=Math.max(0,Math.abs(str.ang)-dead)*(str.ang>=0?1:-1);
+  var rackMove=rackIn*0.45*((str.state==="noassist")?0.5:1);
+  if(str.wheelGrp)str.wheelGrp.rotation.y=str.ang*2.4;
+  if(str.rackGrp){var ro=STR_OFF.strRack;str.rackGrp.position.set(ro[0]*str.explode-rackMove,ro[1]*str.explode,ro[2]*str.explode);}
+  str.tireMeshes.forEach(function(tm){tm.rotation.y=0;});
+  if(str.groups["strWheelTire"])str.groups["strWheelTire"].rotation.y=rackMove*0.5;
+  var assisting=str.run&&str.state!=="noassist"&&Math.abs(target-str.ang)>0.02;
+  if(str.motorMat){
+    if(assisting)str.motorMat.emissive.setRGB(0.45*Math.max(0.3,gain),0.12,0.1);
+    else str.motorMat.emissive.setRGB(0,0,0);
+  }
+  if(str.ecuMat){
+    if(str.state==="lamp")str.ecuMat.emissive.setRGB(0.5+0.4*Math.sin(t*8),0.04,0.02);
+    else str.ecuMat.emissive.setRGB(0,0,0);
+  }
+  var txt="转向输入 "+Math.round(str.ang*100)+"% · 车速 "+str.speed+" km/h · 助力增益 "+Math.round(Math.max(0.35,gain)*100)+"% · 电机："+(assisting?"输出助力":"待机")+(str.state==="freeplay"?" · 自由行程死区演示":"")+(str.state==="noassist"?" · 无助力，人力转向":"");
+  if(txt!==str.lastTxt){str.lastTxt=txt;document.getElementById("s3Info").textContent=txt+"。";}
+  var c=str.ctl;
+  str.camera.position.set(c.radius*Math.sin(c.phi)*Math.sin(c.theta),c.radius*Math.cos(c.phi),c.radius*Math.sin(c.phi)*Math.cos(c.theta));
+  str.camera.lookAt(0,0.8,0);
+  str.renderer.render(str.scene,str.camera);
+}
+function strInfoSet(id,el){var info=STR_POP[id];if(info)document.getElementById(el).textContent="【"+info.name+"】"+info.desc+" 原理："+info.prin+" 检修："+info.fault;}
+function strSys2d(){
+  var svg=document.getElementById("strSysSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function node(id,x,y,w,hh,label){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:8,fill:"#1c2536",stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){strInfoSet(id,"strSysInfo");});
+    return g;
+  }
+  function path(d,c,w){svgEl("path",{d:d,fill:"none",stroke:c||"#8fa0bf","stroke-width":w||2},root);}
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  /* 中列机械链：转向盘→转矩传感器→减速机构→转向器→横拉杆→车轮；左列信号链 */
+  node("strWheel",440,20,120,40,"转向盘");
+  node("strTorque",440,90,120,36,"转矩传感器");
+  node("strReducer",440,170,120,36,"减速机构");
+  node("strGear",440,250,120,40,"转向器");
+  node("strWheelTire",100,240,90,60,"左前轮");
+  node("strWheelTire",810,240,90,60,"右前轮");
+  node("strMotor",200,160,110,36,"助力电机");
+  node("strClutch",330,160,90,36,"电磁离合器");
+  node("strEcu",60,60,150,40,"电子控制单元");
+  node("strSpeed",60,160,130,36,"车速传感器");
+  /* 机械链竖线（转向轴） */
+  path("M500 60L500 90","#8fa0bf",4);path("M500 126L500 170","#8fa0bf",4);path("M500 206L500 250","#8fa0bf",4);
+  path("M440 270L190 270");path("M560 270L810 270");
+  /* 电机→离合器→减速机构 水平 */
+  path("M310 178L330 178");path("M420 178L440 178");
+  /* 绿：转矩/转角 → ECU */
+  path("M440 108L230 108L230 80L210 80","#35c46f");
+  /* 绿：车速 → ECU */
+  path("M190 178L260 178L260 130L150 130L150 100","#35c46f");
+  /* 橙：ECU → 电机（电流指令） */
+  path("M120 100L120 150L255 150L255 160","#e8b36a");
+  txt(330,100,"转矩/转角","#35c46f",10);
+  txt(222,170,"车速","#35c46f",10);
+  txt(185,143,"电流指令","#e8b36a",10);
+  txt(500,330,"转向轴（机械传递）","#8fa0bf",10);
+  txt(500,400,"图6-18：转矩+车速信号→电子控制单元→助力电机电流指令→减速机构/离合器→转向器→车轮 · 正交走线 · 点击部件看讲解","#8fa0bf",11);
+}
+function strType2d(){
+  var svg=document.getElementById("strTypeSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  var TYPES=[
+    {key:"c",x:20,label:"(a) 转向轴助力式",motor:[95,95],info:"转向轴助力式：助力电机固定在转向轴一侧，通过减速机构与转向轴相连，直接驱动转向轴转向。"},
+    {key:"p",x:350,label:"(b) 齿轮助力式",motor:[150,165],info:"齿轮助力式：助力电机、减速机构与转向齿轮相连，直接驱动转向齿轮转向。"},
+    {key:"r",x:680,label:"(c) 齿条助力式",motor:[105,196],info:"齿条助力式：助力电机、减速机构与转向齿条相连，直接驱动转向齿条转向。"}];
+  TYPES.forEach(function(tp){
+    var g=svgEl("g",{"class":"node",transform:"translate("+tp.x+",0)"},root);
+    svgEl("rect",{x:0,y:10,width:300,height:250,rx:10,fill:"#101623",stroke:"#2c3852","stroke-width":1.5},g);
+    svgEl("circle",{cx:60,cy:45,r:20,fill:"none",stroke:"#2e8b57","stroke-width":5},g);
+    svgEl("line",{x1:68,y1:62,x2:150,y2:175,stroke:"#9aa2b1","stroke-width":5},g);
+    svgEl("circle",{cx:152,cy:180,r:9,fill:"#c98a8a"},g);
+    svgEl("line",{x1:40,y1:205,x2:260,y2:205,stroke:"#9aa2b1","stroke-width":6},g);
+    svgEl("line",{x1:40,y1:205,x2:25,y2:225,stroke:"#6b7484","stroke-width":4},g);
+    svgEl("line",{x1:260,y1:205,x2:275,y2:225,stroke:"#6b7484","stroke-width":4},g);
+    svgEl("rect",{x:tp.motor[0]-22,y:tp.motor[1]-11,width:44,height:22,rx:6,fill:"#c98a8a",stroke:"#ff7a1a","stroke-width":2},g);
+    var mt=svgEl("text",{x:tp.motor[0],y:tp.motor[1]+4,"text-anchor":"middle",fill:"#101623","font-size":9},g);
+    mt.textContent="电机";
+    var lt=svgEl("text",{x:150,y:280,"text-anchor":"middle",fill:"#dfe6f2","font-size":13},g);
+    lt.textContent=tp.label;
+    g.addEventListener("click",function(){document.getElementById("strTypeInfo").textContent="【"+tp.label+"】"+tp.info+"（教材图6-19 原文）3D 卡可切换对应形式看电机位置。";});
+  });
+  var t=svgEl("text",{x:500,y:298,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
+  t.textContent="粉色块=助力电机安装位置 · 绿圈=转向盘 · 灰斜线=转向轴 · 灰横线=转向齿条 · 点击看驱动对象";
+}
 /* SECTION: cp-guide */
 var CP_STATES=[
 {id:"open",name:"未连接",s3:false,s2:false,k:false,v1:"12V",v2:"—",cc:"开路",
@@ -5817,13 +6133,15 @@ function setView(v){
   if(!renderer&&v==="3d")v="2d";
   state.view=v;
   hideInfoCard();
-  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk");
+  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk"),isStr=(v==="str");
   document.getElementById("viewMot").style.display=isMot?"block":"none";
   if(isMot)motInit();
   document.getElementById("viewHvs").style.display=isHvs?"block":"none";
   if(isHvs)hvsInit();
   document.getElementById("viewBrk").style.display=isBrk?"block":"none";
   if(isBrk)brkInit();
+  document.getElementById("viewStr").style.display=isStr?"block":"none";
+  if(isStr)strInit();
   document.getElementById("viewHome").style.display=isHome?"block":"none";
   document.getElementById("viewProg").style.display=isProg?"block":"none";
   if(isHome)clsHomeRender();
@@ -5837,7 +6155,7 @@ function setView(v){
   document.getElementById("viewBms").style.display=isBms?"block":"none";
   document.getElementById("viewTh").style.display=isTh?"block":"none";
   document.getElementById("viewSafe").style.display=isSafe?"block":"none";
-  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk)?"hidden":"visible";
+  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk||isStr)?"hidden":"visible";
   document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"none":"block";
   if(isBms)bmsInit();
   if(isTh){thInit();thSyncArch();}
@@ -5911,6 +6229,7 @@ function loop(){
   if(state.view==="mot"){motTick(now);mot3dTick(now);}
   if(state.view==="hvs")hvsTick(now);
   if(state.view==="brk")brkTick(now);
+  if(state.view==="str")strTick(now);
   if((state.scenario||state.view==="chg")&&state.view!=="cmp")applyHighlight();
   if(state.view==="cmp")cmpRender(now);
   else if(renderer&&(state.view==="3d"||state.view==="chg"))renderer.render(scene,camera);
@@ -6116,6 +6435,8 @@ function bindUI(){
   document.getElementById("hvsBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("brkBtn").addEventListener("click",function(){setView("brk");});
   document.getElementById("brkBack").addEventListener("click",function(){setView("3d");});
+  document.getElementById("strBtn").addEventListener("click",function(){setView("str");});
+  document.getElementById("strBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("motBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("detailBtn").insertAdjacentHTML("afterend","<button id=\"motEnterBtn\" style=\"display:none;margin-top:8px;width:100%;border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:9px;font-size:13px;min-height:40px\">进入电机专题 →</button>");
   document.getElementById("motEnterBtn").addEventListener("click",function(){setView("mot");});

@@ -38,6 +38,27 @@
 #hvsPinTable th,#hvsPinTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8}
 #hvsPinTable th{background:#101623;color:#8fa0bf}
 @media (max-width:760px){#viewHvs{padding:44px 8px 12px}}
+/* SECTION: brk */
+#brkBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+#viewBrk{position:absolute;inset:0;display:none;background:#0e131c;z-index:6;overflow:auto;padding:52px 12px 16px}
+#brk3dHolder{height:340px;border:1px solid #2c3852;border-radius:10px;overflow:hidden;background:#101623;position:relative}
+#brk3dHolder canvas{display:block;touch-action:none}
+#b3Info{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#b3Pop{display:none;position:absolute;right:10px;top:10px;width:min(320px,80%);max-height:calc(100% - 20px);overflow:auto;background:rgba(20,27,42,.97);border:1px solid #ff7a1a66;border-radius:12px;padding:12px;z-index:5}
+#b3Pop h4{font-size:14px;color:#ff9a4d;margin-bottom:6px;padding-right:26px}
+#b3Pop .sec{margin-top:8px}
+#b3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
+#b3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
+#b3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
+#brkSysSvg,#brkDiscSvg,#brkDrumSvg,#brkVacSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#brkSysSvg .node,#brkDiscSvg .node,#brkDrumSvg .node,#brkVacSvg .node{cursor:pointer}
+#brkSysInfo,#brkDiscInfo,#brkDrumInfo,#brkVacInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#brkFaultTable{width:100%;border-collapse:collapse;font-size:12px}
+#brkFaultTable th,#brkFaultTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8;vertical-align:top}
+#brkFaultTable th{background:#101623;color:#8fa0bf}
+#brkFaultTable td.f{color:#ff9a4d}
+#brkSteps{font-size:12px;color:#c6d2e8;line-height:1.9;padding-left:20px}
+@media (max-width:760px){#viewBrk{padding:44px 8px 12px}}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
 #motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
@@ -236,7 +257,7 @@ body.print-sheet #printSheet{display:block}
 }
 /* 投影高对比：仅改背景/文字，线路规范色保持不变 */
 body.proj{background:#000;color:#fff}
-body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs{background:#000!important;color:#fff}
+body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk{background:#000!important;color:#fff}
 body.proj #notice,body.proj .safeStd,body.proj .diagStd,body.proj .bmsNote,body.proj .thNote{background:#1a1a00;color:#ffd75e}
 body.proj .arch-btn,body.proj button{border-color:#888}
 /* 字号三档 */
@@ -524,6 +545,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
   <button id="thBtn">热管理</button>
   <button id="motBtn">电机专题</button>
   <button id="hvBtn">高压专题</button>
+  <button id="brkBtn">制动专题</button>
   <button id="safeBtn">安全实训</button>
   <button id="diagBtn">诊断训练</button>
   <button id="diagGear" title="教师设置">⚙</button>
@@ -751,6 +773,95 @@ body.fs1 #infoCard h2{font-size:19px!important}
           <div class="faultCard" style="flex:1;min-width:230px"><h4>线束与插接件检修要点</h4><p>橙色高压线束禁止私自 splice/剖接、禁止挤压磨损；插接件查锁止机构、密封圈与端子烧蚀退针；断电+放电等待后才允许插拔；兆欧档测线束对壳/对屏蔽层绝缘；快充线束含低压引脚与车身搭铁线，检修勿遗漏。</p></div>
         </div>
         <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》项目5（5.1.1~5.1.3、图5-1~5-9）整理并扩展；引脚含义按教材图5-2 原文；所有参数为教学示意值。</div></div>
+    </div>
+  </div>
+  <!-- SECTION: brkview -->
+  <div id="viewBrk">
+    <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">辅助系统 · 制动系统构造与检修（教材项目6）</h3><button id="brkBack">← 返回总览</button></div>
+    <div class="bmsGrid">
+      <div class="bmsCard" style="min-width:100%"><h3>制动部件 3D 结构（拖动旋转 · 点击部件看说明 · 「制动」按钮演示夹紧/抽真空循环）</h3>
+        <div id="brk3dHolder"><div id="b3Pop"><button id="b3PopClose">×</button><h4 id="b3PopName"></h4><div class="sec"><h5>结构与作用</h5><p id="b3PopDesc"></p></div><div class="sec"><h5>工作原理</h5><p id="b3PopPrin"></p></div><div class="sec"><h5>常见故障与检修</h5><p id="b3PopFault"></p></div><div class="sec"><h5>当前状况提示</h5><p id="b3PopState"></p></div></div></div>
+        <div class="diagBtnRow">
+          <button id="b3TypeDisc" class="on">盘式制动器</button>
+          <button id="b3TypeDrum">鼓式制动器</button>
+          <button id="b3TypeVac">电动真空助力系统</button>
+          <button id="b3Run" class="on">运行</button>
+          <button id="b3Brake">制动</button>
+        </div>
+        <select id="b3State">
+          <option value="normal">状况：正常运行</option>
+          <option value="wear">状况：摩擦片/衬块磨损</option>
+          <option value="stick">状况：活塞卡滞/制动拖滞</option>
+          <option value="leak">状况：真空泄漏/助力失效</option>
+        </select>
+        <label style="font-size:12px;color:#9fb0cc;display:block">爆炸分解</label>
+        <input type="range" class="m3Range" id="b3Explode" min="0" max="100" value="0">
+        <label style="font-size:12px;color:#9fb0cc;display:block">制动鼓不透明度（鼓式模式）</label>
+        <input type="range" class="m3Range" id="b3Shell" min="0" max="100" value="30">
+        <div id="b3Info">盘式：制动盘旋转，按「制动」活塞推动摩擦片夹紧制动盘；鼓式：制动蹄向外张开摩擦制动鼓内侧；真空助力：按住「制动」消耗真空→泵自动补抽→达设定值停泵，演示教材控制循环。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>制动系统组成 2D 拓扑（对照教材图6-1 · 点击节点看讲解）</h3>
+        <svg id="brkSysSvg" viewBox="0 0 1000 320"></svg>
+        <div id="brkSysInfo">制动系统=制动器×4 + 电动真空助力系统 + ABS（控制单元/泵/传感器）+ 制动踏板。点击任一节点查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>盘式制动器 2D 分解图（对照教材图6-2 · 点击部件看讲解）</h3>
+        <svg id="brkDiscSvg" viewBox="0 0 1000 260"></svg>
+        <div id="brkDiscInfo">浮动钳盘式：制动钳可沿导向销浮动，单侧活塞推动内摩擦片，反作用力拉钳体使外摩擦片压紧。点击部件查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>鼓式制动器 2D 剖面（对照教材图6-3 · 点击区域看讲解）</h3>
+        <svg id="brkDrumSvg" viewBox="0 0 1000 340"></svg>
+        <div id="brkDrumInfo">内张式：制动蹄位于制动鼓内侧，刹车时向外张开摩擦鼓内侧产生摩擦力矩。点击区域查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>电动真空助力系统 2D 原理图（对照教材图6-4 · 点击部件看讲解）</h3>
+        <svg id="brkVacSvg" viewBox="0 0 1000 340"></svg>
+        <div id="brkVacInfo">电动真空泵→单向阀→真空罐→真空助力器；电子控制单元在压力传感器/整车控制器/泵之间传递信号；压力报警器经整车控制器与组合仪表报警。点击部件查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>电动真空助力系统控制过程（教材6.1.1 原文六步）</h3>
+        <ol id="brkSteps">
+          <li>当驾驶员打开启动开关时，电源接通，电子控制单元开始自检。</li>
+          <li>若真空罐内的真空度小于设定值，真空压力传感器输出相应的电压值至整车控制器。</li>
+          <li>整车控制器控制电动真空泵开始工作。</li>
+          <li>当真空度达到设定值时，真空压力传感器输出相应的电压值至整车控制器，此时整车控制器控制电动真空泵停止工作。</li>
+          <li>当真空罐内的真空度因制动消耗小于设定值时，电动真空泵再次开始工作。</li>
+          <li>循环步骤(2)至步骤(5)。</li>
+        </ol>
+        <div class="bmsNote">3D 卡「电动真空助力系统」+按住「制动」即可看到该循环的动画演示（真空度下降→泵启动→达标停泵）。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>制动系统常见故障原因与排除方法（教材表6-7 原文）</h3>
+        <table id="brkFaultTable">
+          <tr><th>故障</th><th>故障原因</th><th>排除方法</th></tr>
+          <tr><td class="f" rowspan="4">制动液位警告灯保持常亮</td><td>制动液不足</td><td>添加制动液至合适液位</td></tr>
+          <tr><td>制动液液位传感器故障</td><td>更换制动液液位传感器</td></tr>
+          <tr><td>制动液液位传感器线束故障</td><td>更换制动液液位传感器线束</td></tr>
+          <tr><td>制动踏板信号故障</td><td>检修制动踏板插接件、整车控制器插接件等</td></tr>
+          <tr><td class="f" rowspan="5">制动系统有噪声</td><td>制动衬块破裂、扭曲、污染等</td><td>更换制动衬块</td></tr>
+          <tr><td>制动钳或制动钳安装支架固定螺栓松动</td><td>拧紧制动钳或制动钳安装支架的固定螺栓</td></tr>
+          <tr><td>制动盘有裂纹</td><td>检修制动盘表面</td></tr>
+          <tr><td>制动衬块导向片松动</td><td>检查并紧固制动衬块导向片</td></tr>
+          <tr><td>制动钳浮动销磨损</td><td>更换制动钳和防尘罩密封圈</td></tr>
+          <tr><td class="f" rowspan="5">制动踏板过软且制动不足</td><td>制动钳活塞卡住</td><td>更换制动钳</td></tr>
+          <tr><td>制动盘有裂纹</td><td>检修制动盘表面</td></tr>
+          <tr><td>制动硬管、软管产生扭曲或变形</td><td>检修制动硬管、软管</td></tr>
+          <tr><td>制动液泄漏</td><td>检查制动液的泄漏情况并进行故障排除</td></tr>
+          <tr><td>制动系统中有空气</td><td>排净制动系统中的空气</td></tr>
+          <tr><td class="f" rowspan="3">制动踏板过硬</td><td>真空泄漏、失效</td><td>检修真空助力器及电动真空泵</td></tr>
+          <tr><td>制动硬管、软管产生扭曲或变形</td><td>检修制动硬管、软管</td></tr>
+          <tr><td>制动踏板的自由行程不足</td><td>调整制动踏板的自由行程</td></tr>
+          <tr><td class="f" rowspan="3">制动拖滞</td><td>制动钳浮动销锈蚀</td><td>更换制动钳和防尘罩密封圈</td></tr>
+          <tr><td>制动钳活塞卡住</td><td>更换制动钳</td></tr>
+          <tr><td>真空助力器卡滞</td><td>检修真空助力器及电动真空泵</td></tr>
+        </table>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>制动系统知识点与扩展</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>功能与组成（6.1.1）</h4><p>制动系统是纯电动汽车的安全系统：按驾驶员意图强制减速甚至停车、各种道路条件稳定驻车、下长坡稳定车速。组成：制动器、电动真空助力系统、ABS（ABS 控制单元、ABS 泵、ABS 传感器）、制动踏板等（图6-1）。制动器个数通常与车轮个数一致，共 4 个。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>盘式 vs 鼓式</h4><p>一般前轮盘式、后轮鼓式。盘式（图6-2）：制动钳、制动盘、制动钳活塞、制动钳安装支架、摩擦片、制动衬块；常用浮动钳式，效率比鼓式高但价格较贵。鼓式（图6-3）：制动鼓、制动蹄、制动缸等，内张式；价格便宜且具备驻车制动功能，被广泛使用。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>课堂讨论：浮动钳为何更广泛（扩展定性）</h4><p>浮动钳单侧设活塞、钳体沿导向销浮动，结构简单、成本低、体积小，对制动盘热变形与端面跳动适应性好；固定钳两侧均设活塞，刚性好但成本高、尺寸大，多用于高性能车。故浮动钳应用更广泛。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>电动真空助力六部件（图6-4）</h4><p>电动真空泵=电动机+叶片泵，电动机驱动叶片泵产生离心力，在助力器接口处产生真空；真空罐装真空压力传感器，罐内真空与外界大气形成压力差；真空助力器把该压力差变为制动缸活塞动作的助力；单向阀保持罐内压力恒定防外泄；电子控制单元在传感器↔整车控制器泵之间传递信号；压力报警器在真空度过低时经整车控制器及组合仪表报警。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：为什么电动车要电动真空泵</h4><p>燃油车真空取自发动机进气歧管；纯电动车没有发动机，故用电动真空泵独立造真空。真空不足→助力失效→踏板过硬（表6-7），检修先查泵/单向阀/罐/助力器密封，再查管路。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：ABS 与检修要点</h4><p>ABS 通过轮速传感器监测车轮，紧急制动时由 ABS 泵高频调节轮缸压力防抱死，保持转向能力（扩展定性）。检修要点：摩擦片/衬块厚度低于极限即换（示意极限见维修手册）；制动液按手册周期更换并排气；盘/鼓表面裂纹、沟槽超限检修或更换；导向销清洁润滑、防尘罩完好；踏板自由行程按手册调整。</p></div>
+        </div>
+        <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》项目6（6.1.1/6.1.2、图6-1~6-4、表6-7）整理并扩展；所有参数为教学示意值。</div></div>
     </div>
   </div>
   <!-- SECTION: homeview -->
@@ -2603,7 +2714,7 @@ function clsVisit(v){cls.prog.visited[v]=1;clsSave();}
 function clsChapterDone(c){cls.prog.chapters[c]=1;clsSave();}
 var HOME_SECS=[
 {name:"认知篇",items:[["3d","3D 整车总览"],["2d","2D 系统详图"],["cmp","架构对比"]]},
-{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"]]},
+{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"]]},
 {name:"实训篇",items:[["safe","高压安全实训"],["diag","故障诊断训练"]]},
 {name:"考核篇",items:[["quiz","测验考核"]]}
 ];
@@ -2631,7 +2742,7 @@ function clsHomeRender(){
   var vh=document.createElement("h3");vh.textContent="版本说明";ver.appendChild(vh);
   var vd=document.createElement("div");vd.style.cssText="font-size:12px;color:#c6d2e8;line-height:1.9;background:#151c2a;border:1px solid #2c3852;border-radius:12px;padding:12px";
   vd.innerHTML="<b style='color:#fff'>版本 V1.1（P1~P13 + 电机专题/独立3D）</b> · 单文件离线 · Three.js 内嵌 · 体积&lt;1MB<br>"+
-   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
+   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
    "<b style='color:#e8b36a'>教学示意声明：</b>本系统为教学示意级通用构型，不代表任何具体车型实车结构；所有参数、读数、波形、故障码均为教学示意值，非实车诊断依据。<br>"+
    "<b style='color:#e8b36a'>依据标准汇总：</b>GB/T 27930-2023（充电通信）、GB/T 20234.1/.3-2023 与 .2-2015（充电接口）、GB/T 18487.1-2023（传导充电）、GB 18384-2025（电动汽车安全）、GB/T 47439-2026（维修作业安全）、《电动汽车安全指南》（放电等待）。";
   ver.appendChild(vd);b.appendChild(ver);
@@ -2730,7 +2841,15 @@ var QUIZ_BANK=[
 {id:"q22",type:"mc",sys:"hv",arch:"all",chap:1,q:"下列哪项不属于高压控制盒内部构件（教材图5-1）？",opts:["熔断器","PTC 控制器","快充继电器","IGBT 模块"],ans:3,why:"高压控制盒内部为熔断器、PTC 控制器、快充继电器等；IGBT 模块属于电机控制器 MCU。对应高压专题。"},
 {id:"q23",type:"tf",sys:"hv",arch:"all",chap:1,q:"DC/DC 变换器相当于传统燃油汽车的发电机，把动力电池高压直流变换为 12V 低压直流。",ans:true,why:"教材5.1.2：为低压蓄电池充电和整车低压用电设备供电。对应高压专题。"},
 {id:"q24",type:"mc",sys:"hv",arch:"all",chap:1,q:"高压线束的外皮标识颜色以什么为主？",opts:["红色","橙色","蓝色","黄色"],ans:1,why:"教材5.1.3：高压线束以橙色为主，连接牢固不易损坏。对应高压专题拓扑图。"},
-{id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"}
+{id:"q26",type:"mc",sys:"lv",arch:"all",chap:1,q:"纯电动汽车一般前轮、后轮分别采用什么形式的制动器？",opts:["前鼓后盘","前盘后鼓","四轮全鼓式","四轮全盘式"],ans:1,why:"教材6.1.1：一般前轮为盘式制动器，后轮为鼓式制动器。对应制动专题。"},
+{id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
+{id:"q28",type:"mc",sys:"lv",arch:"all",chap:1,q:"电动真空泵由什么组成？",opts:["电动机和叶片泵","发动机和叶片泵","电动机和齿轮泵","电动机和柱塞泵"],ans:0,why:"教材6.1.1：电动机为叶片泵提供动力，产生离心力使助力器接口处产生真空。对应制动专题。"},
+{id:"q29",type:"drag",sys:"lv",arch:"all",chap:1,q:"把制动故障拖到对应原因（表6-7）",items:[{name:"制动踏板过硬",slot:"真空泄漏、失效"},{name:"制动拖滞",slot:"浮动销锈蚀/活塞卡住"},{name:"液位警告灯常亮",slot:"制动液不足/传感器故障"},{name:"制动系统有噪声",slot:"衬块破裂/螺栓松动"}],why:"表6-7：踏板过硬查真空助力；拖滞查浮动销/活塞/助力器卡滞；液位灯查液量与传感器；噪声查衬块与紧固。对应制动专题故障表。"},
+{id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"},
+{id:"q26",type:"mc",sys:"lv",arch:"all",chap:1,q:"纯电动汽车一般前轮、后轮分别采用什么形式的制动器？",opts:["前鼓后盘","前盘后鼓","四轮全鼓式","四轮全盘式"],ans:1,why:"教材6.1.1：一般前轮为盘式制动器，后轮为鼓式制动器。对应制动专题。"},
+{id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
+{id:"q28",type:"mc",sys:"lv",arch:"all",chap:1,q:"电动真空泵由什么组成？",opts:["电动机和叶片泵","发动机和叶片泵","电动机和齿轮泵","电动机和柱塞泵"],ans:0,why:"教材6.1.1：电动机为叶片泵提供动力，产生离心力使助力器接口处产生真空。对应制动专题。"},
+{id:"q29",type:"drag",sys:"lv",arch:"all",chap:1,q:"把制动故障拖到对应原因（表6-7）",items:[{name:"制动踏板过硬",slot:"真空泄漏、失效"},{name:"制动拖滞",slot:"浮动销锈蚀/活塞卡住"},{name:"液位警告灯常亮",slot:"制动液不足/传感器故障"},{name:"制动系统有噪声",slot:"衬块破裂/螺栓松动"}],why:"表6-7：踏板过硬查真空助力；拖滞查浮动销/活塞/助力器卡滞；液位灯查液量与传感器；噪声查衬块与紧固。对应制动专题故障表。"}
 ];
 var quiz={ready:false,paper:[],idx:0,answers:{},start:0,limit:0,running:false,scores:[],wrong:[],mode:"normal"};
 function quizInit(){
@@ -4254,6 +4373,322 @@ function harn2dBuild(){
   var lg=svgEl("text",{x:500,y:448,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
   lg.textContent="橙色粗线=高压线束（以橙色为主、连接牢固不易损坏）· 黑色细线=低压/搭铁分支 · 正交走线无遮挡 · 点击连线看连接关系";
 }
+/* SECTION: brk */
+var BRK_POP={
+sysPedal:{name:"制动踏板",desc:"驾驶员制动意图输入件，带踏板行程/开关信号（表6-7 制动踏板信号故障项）。",prin:"踩下踏板→推杆推动真空助力器与制动主缸活塞→建立液压；信号送整车控制器/ABS。",fault:"踏板信号故障→液位灯常亮等异常；自由行程不足→踏板过硬。检修：查插接件、调整自由行程。"},
+sysVac:{name:"电动真空助力系统",desc:"为制动提供助力：电动真空泵、真空罐、真空助力器、单向阀、电子控制单元、压力报警器（图6-4）。",prin:"泵造真空存于罐，罐内真空与大气压力差经助力器放大踏板力；真空度闭环控制泵启停。",fault:"真空泄漏/失效→踏板过硬。检修：检修真空助力器及电动真空泵、单向阀与管路密封。"},
+sysAbsEcu:{name:"ABS 控制单元",desc:"防抱死制动系统控制核心（图6-1）。",prin:"采集轮速传感器信号，判定车轮趋于抱死时指令 ABS 泵调节轮缸压力（扩展定性）。",fault:"轮速信号丢失/单元故障→ABS 灯亮、紧急制动抱死。检修：读故障码、查传感器与线束。"},
+sysAbsPump:{name:"ABS 泵",desc:"液压调节执行器（图6-1），含电磁阀与回流泵。",prin:"按 ABS 控制单元指令对轮缸压力增压/保压/减压，实现高频点刹防抱死（扩展定性）。",fault:"阀卡滞/泵电机失效→调节失效。检修：动作测试、查供电与搭铁。"},
+sysAbsSensor:{name:"ABS 传感器（轮速）",desc:"每个车轮附近的轮速传感器（图6-1）。",prin:"检测车轮转速送 ABS 控制单元，是防抱死判定的输入（扩展定性）。",fault:"脏污/间隙不当/线束断→信号漂移。检修：清洁、查间隙与阻值/波形。"},
+sysBrake:{name:"制动器（×4）",desc:"使运动部件减速、停止或保持停止的装置，个数与车轮一致共4个；一般前盘后鼓。",prin:"摩擦副把动能转化为热能：盘式钳夹盘、鼓式蹄张鼓。",fault:"噪声/拖滞/制动力不足见表6-7。检修：按故障表逐项排查。"},
+discDisc:{name:"制动盘",desc:"随车轮旋转的摩擦盘（图6-2 蓝色盘），与摩擦片构成摩擦副。",prin:"旋转盘被两侧摩擦片夹紧产生摩擦力矩；通风盘内部筋道散热（扩展）。",fault:"裂纹、沟槽、端面跳动超限→噪声/抖动。检修：检修盘表面、测厚度与跳动，超限更换。"},
+discCaliper:{name:"制动钳（浮动钳）",desc:"跨骑制动盘的钳体，可沿导向销轴向浮动（图6-2）。",prin:"单侧活塞推内片压盘，液压反作用力拉钳体使外片同步压紧——浮动钳原理。",fault:"浮动销锈蚀/磨损→拖滞、偏磨。检修：清洁润滑导向销、更换防尘罩密封圈，必要时换钳。"},
+discPiston:{name:"制动钳活塞",desc:"钳体内液压活塞（图6-2），密封圈兼作回位与防尘。",prin:"主缸液压推动活塞外移压紧摩擦片；撤压后密封圈弹性回位。",fault:"活塞卡住→踏板软/制动不足或拖滞。检修：更换制动钳（表6-7）。"},
+discPad:{name:"摩擦片/制动衬块",desc:"带摩擦材料的钢背片，内外各一（图6-2 摩擦片+制动衬块）。",prin:"摩擦材料与盘接触产生摩擦力；衬块导向片定位防响。",fault:"破裂、扭曲、污染、磨损到限→噪声/制动力下降。检修：更换衬块、紧固导向片。"},
+discBracket:{name:"制动钳安装支架",desc:"把钳体固定到转向节/桥壳的支架（图6-2）。",prin:"承受制动反力矩，保证钳与盘相对位置。",fault:"固定螺栓松动→噪声。检修：按规定扭矩拧紧。"},
+discPin:{name:"导向销（浮动销）",desc:"钳体沿其滑动的销轴，带防尘罩（扩展标注）。",prin:"允许钳体轴向浮动实现双侧夹紧；润滑脂保持滑动顺畅。",fault:"锈蚀→拖滞；磨损→异响偏磨。检修：更换制动钳和防尘罩密封圈（表6-7）。"},
+drumDrum:{name:"制动鼓",desc:"随车轮旋转的杯形鼓（图6-3 外圈），内侧为摩擦面。",prin:"制动蹄外张压紧鼓内侧产生摩擦力矩；兼作驻车制动摩擦副。",fault:"内径磨损超限/裂纹/失圆→制动力下降、抖动。检修：测内径、镗削或更换。"},
+drumShoe:{name:"制动蹄",desc:"位于鼓内侧的两片弧形蹄（图6-3），带摩擦衬片。",prin:"制动缸活塞推蹄上端向外张开，摩擦鼓内侧；回位弹簧撤压后拉回。",fault:"衬片磨损/油污/破裂→制动力不足、噪声。检修：换蹄或衬片、查油污来源。"},
+drumWheelCyl:{name:"制动缸（轮缸）",desc:"鼓内顶部的液压缸（图6-3）。",prin:"主缸液压进入轮缸推动两端活塞外移，张开两蹄。",fault:"漏液/活塞卡滞→拖滞或失效。检修：查渗漏、更换轮缸。"},
+drumPiston:{name:"轮缸活塞",desc:"制动缸两端活塞（图6-3 顶部）。",prin:"液压推动外移顶开制动蹄。",fault:"卡住→拖滞。检修：更换制动缸。"},
+drumSpring:{name:"回位弹簧",desc:"连接两蹄的拉簧（图6-3 中部）。",prin:"撤压后把蹄拉回原位，解除制动防拖滞。",fault:"弹簧疲劳/脱落→拖滞、异响。检修：更换弹簧。"},
+drumAdjuster:{name:"调节器机构",desc:"蹄间隙自动/手动调节机构（图6-3 底部）。",prin:"补偿衬片磨损保持蹄鼓间隙恒定。",fault:"调节失效→间隙过大踏板行程长。检修：检修调节机构。"},
+drumPark:{name:"紧急制动机构（驻车）",desc:"鼓式制动器集成的驻车/紧急制动拉索机构（图6-3 右侧）。",prin:"拉索机械撑开制动蹄实现驻车，不依赖液压——鼓式被广泛使用的原因之一。",fault:"拉索锈蚀/调整不当→驻车不牢。检修：润滑调整拉索。"},
+drumHarness:{name:"线束",desc:"鼓式制动器附近传感器线束（图6-3 左侧，如轮速/磨损报警）。",prin:"传递轮速或衬片磨损信号。",fault:"破损/插头松→信号异常。检修：查线束与插接件。"},
+vacPump:{name:"电动真空泵",desc:"电动机+叶片泵组成（教材6.1.1）：电动机为叶片泵提供动力。",prin:"叶片泵工作产生离心力，在真空助力器接口处产生真空；由整车控制器按真空度闭环启停。",fault:"电机/叶片磨损→抽真空慢、泵常转。检修：检修真空泵、查供电与控制信号。"},
+vacTank:{name:"真空罐",desc:"储存真空的罐体，上装真空压力传感器（教材6.1.1）。",prin:"罐内真空环境与外界大气产生压力差，储存助力能量供多次制动。",fault:"罐体/接头泄漏→真空度掉得快、泵频繁启动。检修：打压/保压检漏。"},
+vacBooster:{name:"真空助力器",desc:"把真空压力差转化为推力的膜片式助力器（图6-4）。",prin:"真空罐真空与大气压力差作用于膜片，为制动缸（主缸）活塞动作提供助力。",fault:"膜片破/卡滞→踏板过硬或拖滞。检修：检修真空助力器及电动真空泵（表6-7）。"},
+vacValve:{name:"单向阀",desc:"泵与罐之间的单向阀（图6-4）。",prin:"保持真空罐内压力恒定，防止压力外泄（泵停时罐仍保真空）。",fault:"阀密封不良→停泵后真空快速流失。检修：更换单向阀。"},
+vacEcu:{name:"电子控制单元",desc:"信号中转单元（教材6.1.1），+12V/−12V 供电（图6-4）。",prin:"在真空压力传感器与整车控制器、整车控制器与电动真空泵之间进行信号传递。",fault:"供电/信号故障→泵不启停。检修：查供电、搭铁与信号线。"},
+vacAlarm:{name:"压力报警器",desc:"检测真空罐内压力的报警件（教材6.1.1）。",prin:"真空罐压力过低时通过整车控制器及组合仪表报警，提醒驾驶员检查制动系统故障。",fault:"误报/不报→传感器或线路故障。检修：查报警器与线路。"}};
+var BRK_STATE_TXT={
+normal:"正常运行：摩擦副间隙正常、活塞回位良好、真空度闭环正常，制动随踩随有、随放随回。",
+wear:"摩擦片/衬块磨损：摩擦材料变薄（模型变红变薄），制动行程变长、制动力下降，可能伴噪声。检修：厚度低于极限即更换衬块/蹄片。",
+stick:"活塞卡滞/制动拖滞：活塞或浮动销卡住使摩擦副不能回位（模型保持夹紧、盘/鼓发红），行驶阻力大、发热。对应表6-7 制动拖滞：更换制动钳/防尘罩密封圈。",
+leak:"真空泄漏/助力失效：真空度保持不住（模型报警闪红、泵常转或泵失效不转），踏板过硬。对应表6-7：检修真空助力器及电动真空泵、单向阀与管路。"};
+var BRK_OFF_DISC={discDisc:[0,0,0],discCaliper:[0,1.7,0],discPiston:[-1.5,1.1,0],discPad:[0,1.1,1.2],discBracket:[0,2.3,0],discPin:[1.5,1.7,0]};
+var BRK_OFF_DRUM={drumDrum:[2.2,0,0],drumShoe:[0,0,0],drumWheelCyl:[0,1.6,0],drumPiston:[0,2.2,0],drumSpring:[0,-1.6,0],drumAdjuster:[0,-2.2,0],drumPark:[-1.8,0.6,0],drumHarness:[-1.8,-0.6,0]};
+var BRK_OFF_VAC={vacPump:[-1.2,1.2,0],vacTank:[0,-1.2,0],vacBooster:[1.4,-0.6,0],vacValve:[0,1.2,0],vacEcu:[-1.2,-1.2,0],vacAlarm:[0,-1.8,0.6]};
+var brk={ready:false,type:"disc",renderer:null,scene:null,camera:null,groups:{},pick:[],ctl:{theta:0.9,phi:1.15,radius:7.5},explode:0,shellOp:0.3,shellMat:null,run:true,brake:false,state:"normal",spd:2,clamp:0,vac:0.8,pumpOn:false,discGrp:null,drumGrp:null,padMats:[],padMeshes:[],pistonMesh:null,shoeMeshes:[],impeller:null,alarmMat:null,boosterMat:null,flow:[],last:0,moved:0,lastVacTxt:""};
+function brkInit(){
+  if(brk.ready)return;
+  var holder=document.getElementById("brk3dHolder");
+  try{brk.renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){holder.textContent="当前环境不支持 3D。";return;}
+  brk.ready=true;
+  brk.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  holder.appendChild(brk.renderer.domElement);
+  brk.scene=new THREE.Scene();
+  brk.scene.background=new THREE.Color(0x101623);
+  brk.camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+  brk.scene.add(new THREE.HemisphereLight(0xcfd8e8,0x1a2030,0.95));
+  var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(5,8,6);brk.scene.add(dl);
+  brkBuild("disc");
+  function fit(){var w=holder.clientWidth,hh=holder.clientHeight;if(w<10||hh<10)return;brk.renderer.setSize(w,hh);brk.camera.aspect=w/hh;brk.camera.updateProjectionMatrix();}
+  fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(holder);
+  var el=brk.renderer.domElement,pts={},pinch=0;
+  el.addEventListener("pointerdown",function(e){el.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};brk.moved=0;var v=Object.values(pts);if(v.length===2)pinch=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);});
+  el.addEventListener("pointermove",function(e){var pt=pts[e.pointerId];if(!pt)return;var dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.x=e.clientX;pt.y=e.clientY;brk.moved+=Math.abs(dx)+Math.abs(dy);var v=Object.values(pts);if(v.length===1){brk.ctl.theta-=dx*0.006;brk.ctl.phi=Math.max(0.15,Math.min(2.9,brk.ctl.phi-dy*0.006));}else if(v.length===2){var d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);if(pinch>0)brk.ctl.radius=Math.max(3,Math.min(20,brk.ctl.radius*pinch/d));pinch=d;}});
+  function up(e){var single=Object.keys(pts).length===1;delete pts[e.pointerId];pinch=0;if(single&&brk.moved<8)brkPick(e);}
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointercancel",up);
+  el.addEventListener("wheel",function(e){e.preventDefault();brk.ctl.radius=Math.max(3,Math.min(20,brk.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
+  function typeBtn(id,type,txt){document.getElementById(id).addEventListener("click",function(){["b3TypeDisc","b3TypeDrum","b3TypeVac"].forEach(function(x){document.getElementById(x).classList.remove("on");});this.classList.add("on");brkBuild(type);document.getElementById("b3Info").textContent=txt;});}
+  typeBtn("b3TypeDisc","disc","盘式：制动盘旋转，按「制动」活塞推动摩擦片夹紧制动盘；浮动钳沿导向销浮动实现双侧夹紧。点击部件看讲解。");
+  typeBtn("b3TypeDrum","drum","鼓式：制动蹄位于鼓内侧，按「制动」蹄向外张开摩擦鼓内侧；调节滑杆透明化制动鼓看内部。点击部件看讲解。");
+  typeBtn("b3TypeVac","vac","真空助力：按住「制动」消耗真空→真空度低于设定值泵自动补抽→达标停泵，演示教材六步控制循环；「真空泄漏」状况下泵常转/报警闪红。");
+  document.getElementById("b3Run").addEventListener("click",function(){brk.run=!brk.run;this.classList.toggle("on",brk.run);this.textContent=brk.run?"运行":"停止";});
+  document.getElementById("b3Brake").addEventListener("click",function(){brk.brake=!brk.brake;this.classList.toggle("on",brk.brake);this.textContent=brk.brake?"释放":"制动";});
+  document.getElementById("b3State").addEventListener("change",function(e){brk.state=e.target.value;document.getElementById("b3Info").textContent=BRK_STATE_TXT[brk.state];});
+  document.getElementById("b3Explode").addEventListener("input",function(e){brk.explode=e.target.value/100;});
+  document.getElementById("b3Shell").addEventListener("input",function(e){brk.shellOp=e.target.value/100;});
+  document.getElementById("b3PopClose").addEventListener("click",function(){document.getElementById("b3Pop").style.display="none";});
+  brkSys2d();brkDisc2d();brkDrum2d();brkVac2d();
+}
+function brkBuild(type){
+  brk.type=type;
+  for(var k in brk.groups)brk.scene.remove(brk.groups[k]);
+  brk.groups={};brk.pick=[];brk.padMats=[];brk.padMeshes=[];brk.shoeMeshes=[];brk.flow=[];brk.pistonMesh=null;brk.impeller=null;brk.alarmMat=null;brk.boosterMat=null;brk.discGrp=null;brk.drumGrp=null;brk.shellMat=null;
+  brk.spd=2;brk.clamp=0;brk.vac=0.8;brk.pumpOn=false;
+  function grp(id){var g=new THREE.Group();g.userData.mid=id;brk.groups[id]=g;brk.scene.add(g);return g;}
+  function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);brk.pick.push(mesh);return mesh;}
+  function mat(color,op,side){var m=new THREE.MeshStandardMaterial({color:color,roughness:0.45,metalness:0.35,transparent:true,opacity:(op===undefined?1:op)});if(side)m.side=THREE.DoubleSide;m.transparent=m.opacity<0.999;m.depthWrite=m.opacity>=0.999;return m;}
+  function bx(g,w,hh,d,color,x,y,z,op){var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat(color,op));mesh.position.set(x,y,z);return reg(g,mesh);}
+  function cy(g,r,len,color,x,y,z,axis,op){var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,24),mat(color,op));if(axis==="z")mesh.rotation.x=Math.PI/2;if(axis==="x")mesh.rotation.z=Math.PI/2;mesh.position.set(x,y,z);return reg(g,mesh);}
+  if(type==="disc"){
+    var g=grp("discDisc");brk.discGrp=g;
+    cy(g,1.25,0.14,0x9aa2b1,0,0,0,"x");cy(g,0.55,0.4,0x6b7484,0.25,0,0,"x");
+    for(var h=0;h<5;h++){var ha=h/5*2*Math.PI;cy(g,0.06,0.42,0x30343c,0.25,Math.cos(ha)*0.32,Math.sin(ha)*0.32,"x");}
+    g=grp("discCaliper");bx(g,0.6,0.65,0.55,0xe8b36a,-0.1,1.2,0);bx(g,0.6,0.3,0.55,0xe8b36a,0.25,1.45,0);
+    g=grp("discPiston");brk.pistonMesh=cy(g,0.17,0.3,0xb8bec9,-0.42,1.2,0,"x");
+    g=grp("discPad");
+    var p1=bx(g,0.1,0.5,0.45,0x30343c,-0.16,1.2,0);var p2=bx(g,0.1,0.5,0.45,0x30343c,0.16,1.2,0);
+    brk.padMeshes=[p1,p2];brk.padMats=[p1.material,p2.material];
+    bx(g,0.12,0.55,0.5,0x8b93a5,-0.24,1.2,0);bx(g,0.12,0.55,0.5,0x8b93a5,0.24,1.2,0);
+    g=grp("discBracket");bx(g,0.35,0.3,0.8,0x555b66,0.45,1.6,0);
+    g=grp("discPin");cy(g,0.05,0.7,0xb8bec9,0.1,1.5,0.3,"x");cy(g,0.05,0.7,0xb8bec9,0.1,1.5,-0.3,"x");
+  }else if(type==="drum"){
+    var g2=grp("drumDrum");brk.drumGrp=g2;
+    var dm=cy(g2,1.35,0.55,0x8b93a5,0,0,0,"x",brk.shellOp);brk.shellMat=dm.material;
+    cy(g2,1.35,0.06,0x6b7484,0.28,0,0,"x");
+    g2=grp("drumShoe");
+    for(var sh=0;sh<2;sh++){
+      var sm=new THREE.Mesh(new THREE.CylinderGeometry(1.08,1.08,0.42,20,1,true,sh===0?0.35:Math.PI+0.35,2.4),mat(0x35c46f,1,true));
+      sm.rotation.z=Math.PI/2;sm.userData.mid="drumShoe";g2.add(sm);brk.pick.push(sm);brk.shoeMeshes.push(sm);
+    }
+    g2=grp("drumWheelCyl");bx(g2,0.4,0.28,0.35,0x2f6fed,0,0.95,0);
+    g2=grp("drumPiston");cy(g2,0.07,0.2,0xb8bec9,-0.28,0.95,0,"x");cy(g2,0.07,0.2,0xb8bec9,0.28,0.95,0,"x");
+    g2=grp("drumSpring");bx(g2,0.06,0.7,0.06,0xe8b36a,-0.3,-0.2,0);bx(g2,0.06,0.7,0.06,0xe8b36a,0.3,-0.2,0);bx(g2,0.7,0.06,0.06,0xe8b36a,0,-0.55,0);
+    g2=grp("drumAdjuster");bx(g2,0.5,0.15,0.15,0x555b66,0,-0.95,0);
+    g2=grp("drumPark");bx(g2,0.08,0.8,0.1,0xe33b3b,0.75,0.2,0);cy(g2,0.04,0.6,0xe33b3b,1.0,0.6,0,"x");
+    g2=grp("drumHarness");cy(g2,0.03,0.7,0x30343c,-1.1,-0.5,0.2,"z");
+  }else{
+    var g3=grp("vacPump");
+    cy(g3,0.3,0.7,0x2e8b57,-1.7,0.5,0,"x");bx(g3,0.55,0.55,0.55,0x2e8b57,-1.05,0.5,0);
+    brk.impeller=cy(g3,0.2,0.1,0x7fd6a4,-1.05,0.5,0,"x");
+    g3=grp("vacValve");cy(g3,0.09,0.35,0xb8bec9,-0.45,0.5,0,"x");
+    g3=grp("vacTank");var tk=new THREE.Mesh(new THREE.SphereGeometry(0.45,20,16),mat(0x8b93a5));tk.position.set(0.1,-0.5,0);reg(g3,tk);
+    cy(g3,0.06,0.2,0x35c46f,0.1,-0.05,0,"y");
+    g3=grp("vacBooster");
+    var bm=cy(g3,0.5,0.35,0xc98a8a,1.3,-0.5,0,"x");brk.boosterMat=bm.material;
+    cy(g3,0.35,0.25,0xc98a8a,1.65,-0.5,0,"x");cy(g3,0.06,0.6,0xb8bec9,2.1,-0.5,0,"x");
+    g3=grp("vacEcu");bx(g3,0.45,0.3,0.18,0x4a5a74,-1.7,-0.7,0.4);
+    g3=grp("vacAlarm");var am=bx(g3,0.22,0.28,0.15,0xe8b36a,-0.6,-1.0,0.5);brk.alarmMat=am.material;
+    /* 管路 */
+    var pipeM=mat(0x33405e);
+    function pipe(x1,y1,z1,x2,y2,z2){var len=Math.hypot(x2-x1,y2-y1,z2-z1);var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,len,10),pipeM);mesh.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);mesh.lookAt(x2,y2,z2);mesh.rotateX(Math.PI/2);brk.scene.add(mesh);}
+    pipe(-0.8,0.5,0,-0.62,0.5,0);pipe(-0.28,0.5,0,0.1,0.5,0);pipe(0.1,0.5,0,0.1,-0.05,0);pipe(0.55,-0.5,0,0.95,-0.5,0);
+    for(var d=0;d<6;d++){
+      var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),new THREE.MeshStandardMaterial({color:0x7fd6a4,emissive:0x7fd6a4,emissiveIntensity:0.8}));
+      dot.userData.phase=d/6;brk.scene.add(dot);brk.flow.push(dot);
+    }
+  }
+  for(var gk in brk.groups)brk.groups[gk].userData.base=brk.groups[gk].position.clone();
+}
+function brkPick(e){
+  var el=brk.renderer.domElement,rect=el.getBoundingClientRect();
+  var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(nd,brk.camera);
+  var hits=rc.intersectObjects(brk.pick,false);
+  var pop=document.getElementById("b3Pop");
+  if(!hits.length){pop.style.display="none";return;}
+  var info=BRK_POP[hits[0].object.userData.mid];
+  if(!info){pop.style.display="none";return;}
+  document.getElementById("b3PopName").textContent=info.name;
+  document.getElementById("b3PopDesc").textContent=info.desc;
+  document.getElementById("b3PopPrin").textContent=info.prin;
+  document.getElementById("b3PopFault").textContent=info.fault;
+  var stTxt="当前状况："+document.getElementById("b3State").selectedOptions[0].textContent+"。";
+  if(brk.state!=="normal")stTxt+=BRK_STATE_TXT[brk.state];
+  document.getElementById("b3PopState").textContent=stTxt;
+  pop.style.display="block";
+  document.getElementById("b3Info").textContent="【"+info.name+"】"+info.desc;
+}
+function brkTick(now){
+  if(!brk.ready)return;
+  var dt=Math.min(0.1,(now-(brk.last||now))/1000);brk.last=now;
+  var t=now/1000;
+  var OFF=(brk.type==="disc")?BRK_OFF_DISC:(brk.type==="drum")?BRK_OFF_DRUM:BRK_OFF_VAC;
+  for(var k in brk.groups){var o=OFF[k]||[0,0,0];brk.groups[k].position.set(o[0]*brk.explode,o[1]*brk.explode,o[2]*brk.explode);}
+  if(brk.type==="disc"||brk.type==="drum"){
+    var clampT=(brk.brake||brk.state==="stick")?1:0;
+    brk.clamp+=(clampT-brk.clamp)*Math.min(1,dt*6);
+    var spdT=(brk.run&&!brk.brake)?2:0;
+    if(brk.state==="stick")spdT=0.5;
+    brk.spd+=(spdT-brk.spd)*Math.min(1,dt*3);
+    if(brk.type==="disc"){
+      if(brk.discGrp)brk.discGrp.rotation.x+=brk.spd*dt;
+      var px=0.16-0.07*brk.clamp;
+      if(brk.padMeshes.length===2){brk.padMeshes[0].position.x=-px;brk.padMeshes[1].position.x=px;}
+      if(brk.pistonMesh)brk.pistonMesh.position.x=-0.42+0.12*brk.clamp;
+      brk.padMats.forEach(function(m){
+        if(brk.state==="wear"){m.color.setHex(0x8b3a3a);m.emissive.setRGB(0.25,0.03,0.02);}
+        else if(brk.state==="stick"){m.emissive.setRGB(0.4+0.2*Math.sin(t*6),0.05,0.02);}
+        else{m.color.setHex(0x30343c);m.emissive.setRGB(0.15*brk.clamp,0.06*brk.clamp,0.01*brk.clamp);}
+      });
+      if(brk.state==="wear")brk.padMeshes.forEach(function(p){p.scale.x=0.5;});else brk.padMeshes.forEach(function(p){p.scale.x=1;});
+      if(brk.discGrp&&brk.state==="stick")brk.discGrp.children[0].material.emissive.setRGB(0.2+0.1*Math.sin(t*4),0.03,0.01);
+      else if(brk.discGrp)brk.discGrp.children[0].material.emissive.setRGB(0,0,0);
+    }else{
+      if(brk.drumGrp)brk.drumGrp.rotation.x+=brk.spd*dt;
+      var ex=1+0.07*brk.clamp;
+      brk.shoeMeshes.forEach(function(sm){sm.scale.set(ex,1,ex);
+        if(brk.state==="wear")sm.material.color.setHex(0x8b3a3a);
+        else if(brk.state==="stick")sm.material.emissive.setRGB(0.35+0.2*Math.sin(t*6),0.05,0.02);
+        else{sm.material.color.setHex(0x35c46f);sm.material.emissive.setRGB(0.1*brk.clamp,0.1*brk.clamp,0.02);}
+      });
+      if(brk.shellMat){brk.shellMat.opacity=brk.shellOp;brk.shellMat.transparent=brk.shellOp<0.999;brk.shellMat.depthWrite=brk.shellOp>=0.999;}
+    }
+  }else{
+    /* 真空度闭环：教材六步控制循环演示 */
+    var consume=(brk.brake?0.25:0.02)+(brk.state==="leak"?0.3:0);
+    brk.vac-=consume*dt;
+    if(brk.vac<0.35&&brk.state!=="leak")brk.pumpOn=true;
+    if(brk.state==="leak")brk.pumpOn=true;
+    if(brk.vac>=0.85)brk.pumpOn=false;
+    if(brk.state==="leak"&&brk.vac<0.1)brk.pumpOn=true;
+    brk.vac=Math.max(0.05,Math.min(1,brk.vac+(brk.pumpOn&&brk.run?0.35*dt:0)));
+    if(brk.impeller&&brk.pumpOn&&brk.run)brk.impeller.rotation.x+=12*dt;
+    brk.flow.forEach(function(dot){
+      var on=brk.pumpOn&&brk.run;
+      dot.visible=on;
+      if(!on)return;
+      var frac=(t*0.4+dot.userData.phase)%1;
+      /* 路径：泵→单向阀→罐→助力器 */
+      var pts=[[-0.8,0.5,0],[-0.28,0.5,0],[0.1,0.5,0],[0.1,-0.5,0],[0.95,-0.5,0]];
+      var seg=frac*(pts.length-1),i0=Math.min(pts.length-2,Math.floor(seg)),f=seg-i0;
+      dot.position.set(pts[i0][0]+(pts[i0+1][0]-pts[i0][0])*f,pts[i0][1]+(pts[i0+1][1]-pts[i0][1])*f,pts[i0][2]+(pts[i0+1][2]-pts[i0][2])*f);
+    });
+    if(brk.alarmMat){
+      if(brk.vac<0.35)brk.alarmMat.emissive.setRGB(0.5+0.4*Math.sin(t*8),0.05,0.02);
+      else brk.alarmMat.emissive.setRGB(0,0,0);
+    }
+    if(brk.boosterMat)brk.boosterMat.emissive.setRGB(0.12*brk.vac,0.05*brk.vac,0.05*brk.vac);
+    var vt="真空度 "+Math.round(brk.vac*100)+"% · 泵："+(brk.pumpOn&&brk.run?"工作中":"停止")+(brk.vac<0.35?" · 压力报警器报警（经整车控制器及组合仪表）":"")+(brk.brake?" · 制动消耗真空":"");
+    if(vt!==brk.lastVacTxt){brk.lastVacTxt=vt;document.getElementById("b3Info").textContent=vt+"。按住「制动」观察：真空度<设定值→泵启动→达标停泵（教材控制循环）。";}
+  }
+  var c=brk.ctl;
+  brk.camera.position.set(c.radius*Math.sin(c.phi)*Math.sin(c.theta),c.radius*Math.cos(c.phi),c.radius*Math.sin(c.phi)*Math.cos(c.theta));
+  brk.camera.lookAt(0,0.3,0);
+  brk.renderer.render(brk.scene,brk.camera);
+}
+function brkInfoSet(id,txt){var info=BRK_POP[id];if(info)document.getElementById(txt).textContent="【"+info.name+"】"+info.desc+" 原理："+info.prin+" 检修："+info.fault;}
+function brkSys2d(){
+  var svg=document.getElementById("brkSysSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  svgEl("ellipse",{cx:500,cy:160,rx:430,ry:120,fill:"#2a2013",opacity:0.5},root);
+  function node(id,x,y,w,hh,label){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:8,fill:"#1c2536",stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){brkInfoSet(id,"brkSysInfo");});
+    return g;
+  }
+  function line(x1,y1,x2,y2,c,w){svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c||"#8fa0bf","stroke-width":w||2},root);}
+  node("sysPedal",330,40,120,40,"制动踏板");
+  node("sysVac",330,120,150,45,"电动真空助力系统");
+  node("sysAbsEcu",560,60,130,40,"ABS控制单元");
+  node("sysAbsPump",560,140,110,40,"ABS泵");
+  node("sysBrake",150,120,110,45,"制动器·左前(盘)");
+  node("sysBrake",150,220,110,45,"制动器·左后(鼓)");
+  node("sysBrake",760,120,120,45,"制动器·右前(盘)");
+  node("sysBrake",760,220,120,45,"制动器·右后(鼓)");
+  node("sysAbsSensor",760,40,120,36,"ABS传感器");
+  line(390,80,390,120);line(480,142,560,158);line(625,100,625,140);
+  line(560,160,260,140);line(560,165,260,240);line(670,160,760,140);line(670,165,760,240);
+  line(820,76,820,120,"#35c46f");line(820,76,690,78,"#35c46f");
+  txt(500,300,"图6-1：制动器×4（前盘后鼓）+ 电动真空助力 + ABS（控制单元/泵/传感器）+ 制动踏板 · 点击节点看讲解","#8fa0bf",11);
+}
+function brkDisc2d(){
+  var svg=document.getElementById("brkDiscSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function part(id,x,label,draw){
+    var g=svgEl("g",{"class":"node",transform:"translate("+x+",40)"},root);
+    draw(g);
+    var t=svgEl("text",{x:60,y:180,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){brkInfoSet(id,"brkDiscInfo");});
+  }
+  part("discCaliper",20,"制动钳",function(g){svgEl("path",{d:"M20 20h80v30h-25v60h25v30h-80z",fill:"#e8b36a",opacity:0.9},g);});
+  part("discPiston",180,"制动钳活塞",function(g){svgEl("rect",{x:30,y:50,width:60,height:60,rx:8,fill:"#b8bec9"},g);svgEl("rect",{x:80,y:60,width:20,height:40,fill:"#8b93a5"},g);});
+  part("discPad",340,"摩擦片/制动衬块",function(g){svgEl("rect",{x:25,y:30,width:18,height:100,fill:"#30343c"},g);svgEl("rect",{x:43,y:30,width:10,height:100,fill:"#8b3a3a"},g);svgEl("rect",{x:70,y:30,width:18,height:100,fill:"#30343c"},g);svgEl("rect",{x:60,y:30,width:10,height:100,fill:"#8b3a3a"},g);});
+  part("discDisc",520,"制动盘",function(g){svgEl("circle",{cx:60,cy:80,r:60,fill:"#2f6fed",opacity:0.8},g);svgEl("circle",{cx:60,cy:80,r:22,fill:"#101623"},g);svgEl("circle",{cx:60,cy:80,r:8,fill:"#8b93a5"},g);});
+  part("discBracket",700,"制动钳安装支架",function(g){svgEl("path",{d:"M20 30h80v25h-30v50h30v25h-80z",fill:"#555b66"},g);});
+  part("discPin",860,"导向销",function(g){svgEl("rect",{x:20,y:60,width:80,height:12,rx:6,fill:"#b8bec9"},g);svgEl("rect",{x:20,y:90,width:80,height:12,rx:6,fill:"#b8bec9"},g);});
+  var t=svgEl("text",{x:500,y:240,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
+  t.textContent="图6-2 分解：浮动钳单侧活塞+导向销浮动 · 效率高但价格较贵 · 点击部件看讲解";
+}
+function brkDrum2d(){
+  var svg=document.getElementById("brkDrumSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function region(id,draw,label,lx,ly){
+    var g=svgEl("g",{"class":"node"},root);
+    draw(g);
+    if(label){var t=svgEl("text",{x:lx,y:ly,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);t.textContent=label;}
+    g.addEventListener("click",function(){brkInfoSet(id,"brkDrumInfo");});
+    return g;
+  }
+  var cx=300,cy=170;
+  region("drumDrum",function(g){svgEl("circle",{cx:cx,cy:cy,r:130,fill:"none",stroke:"#2f6fed","stroke-width":16},g);},"制动鼓",cx,cy+160);
+  region("drumShoe",function(g){svgEl("path",{d:"M "+(cx-95)+" "+(cy-60)+" A 112 112 0 0 0 "+(cx-95)+" "+(cy+60),fill:"none",stroke:"#35c46f","stroke-width":18},g);svgEl("path",{d:"M "+(cx+95)+" "+(cy-60)+" A 112 112 0 0 1 "+(cx+95)+" "+(cy+60),fill:"none",stroke:"#35c46f","stroke-width":18},g);},"制动蹄",cx-160,cy);
+  region("drumWheelCyl",function(g){svgEl("rect",{x:cx-40,y:cy-115,width:80,height:34,rx:6,fill:"#2f6fed"},g);},"制动缸",cx,cy-130);
+  region("drumPiston",function(g){svgEl("rect",{x:cx-58,y:cy-106,width:18,height:16,fill:"#b8bec9"},g);svgEl("rect",{x:cx+40,y:cy-106,width:18,height:16,fill:"#b8bec9"},g);},"活塞",cx+90,cy-100);
+  region("drumSpring",function(g){svgEl("line",{x1:cx-60,y1:cy+20,x2:cx+60,y2:cy+20,stroke:"#e8b36a","stroke-width":5},g);svgEl("line",{x1:cx-60,y1:cy+20,x2:cx-60,y2:cy+70,stroke:"#e8b36a","stroke-width":4},g);svgEl("line",{x1:cx+60,y1:cy+20,x2:cx+60,y2:cy+70,stroke:"#e8b36a","stroke-width":4},g);},"回位弹簧",cx,cy+45);
+  region("drumAdjuster",function(g){svgEl("rect",{x:cx-45,y:cy+85,width:90,height:20,rx:5,fill:"#555b66"},g);},"调节器机构",cx,cy+125);
+  region("drumPark",function(g){svgEl("line",{x1:cx+70,y1:cy-40,x2:cx+105,y2:cy+50,stroke:"#e33b3b","stroke-width":7},g);},"紧急制动机构",cx+185,cy+70);
+  region("drumHarness",function(g){svgEl("line",{x1:cx-130,y1:cy+40,x2:cx-180,y2:cy+60,stroke:"#30343c","stroke-width":5},g);},"线束",cx-195,cy+80);
+  var notes=[["制动蹄位于鼓内侧，刹车时向外张开摩擦鼓内侧产生摩擦力矩","内张式"],["价格便宜 + 具备驻车制动功能 → 广泛使用","优点"],["前轮一般盘式、后轮一般鼓式","布置"]];
+  notes.forEach(function(n,i){var t=svgEl("text",{x:700,y:90+i*60,"text-anchor":"middle",fill:"#c6d2e8","font-size":12},root);t.textContent=n[0];var t2=svgEl("text",{x:700,y:110+i*60,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);t2.textContent="——"+n[1];});
+  var t3=svgEl("text",{x:700,y:300,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
+  t3.textContent="图6-3 剖面 · 点击区域看讲解";
+}
+function brkVac2d(){
+  var svg=document.getElementById("brkVacSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function node(id,x,y,w,hh,label){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:8,fill:"#1c2536",stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){brkInfoSet(id,"brkVacInfo");});
+    return g;
+  }
+  function line(x1,y1,x2,y2,c){svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c||"#8fa0bf","stroke-width":2},root);}
+  node("vacPump",760,50,170,55,"电动真空泵");
+  node("vacEcu",430,60,150,45,"电子控制单元");
+  node("vacAlarm",120,60,130,45,"压力报警器");
+  node("vacValve",560,160,100,36,"单向阀");
+  node("vacTank",430,230,130,55,"真空罐");
+  node("vacBooster",700,230,160,55,"真空助力器");
+  line(760,78,660,170);line(560,178,495,230);line(560,258,700,258);
+  line(430,82,250,82,"#35c46f");line(505,105,495,230,"#35c46f");
+  line(580,82,760,70,"#e8b36a");
+  var t1=svgEl("text",{x:505,y:40,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);t1.textContent="+12V / −12V 供电";
+  var t2=svgEl("text",{x:500,y:320,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
+  t2.textContent="图6-4：泵→单向阀→真空罐→助力器（真空通路）；绿线=压力信号/报警，橙线=泵控制 · 点击部件看讲解";
+}
 /* SECTION: cp-guide */
 var CP_STATES=[
 {id:"open",name:"未连接",s3:false,s2:false,k:false,v1:"12V",v2:"—",cc:"开路",
@@ -5369,11 +5804,13 @@ function setView(v){
   if(!renderer&&v==="3d")v="2d";
   state.view=v;
   hideInfoCard();
-  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs");
+  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk");
   document.getElementById("viewMot").style.display=isMot?"block":"none";
   if(isMot)motInit();
   document.getElementById("viewHvs").style.display=isHvs?"block":"none";
   if(isHvs)hvsInit();
+  document.getElementById("viewBrk").style.display=isBrk?"block":"none";
+  if(isBrk)brkInit();
   document.getElementById("viewHome").style.display=isHome?"block":"none";
   document.getElementById("viewProg").style.display=isProg?"block":"none";
   if(isHome)clsHomeRender();
@@ -5387,7 +5824,7 @@ function setView(v){
   document.getElementById("viewBms").style.display=isBms?"block":"none";
   document.getElementById("viewTh").style.display=isTh?"block":"none";
   document.getElementById("viewSafe").style.display=isSafe?"block":"none";
-  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs)?"hidden":"visible";
+  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk)?"hidden":"visible";
   document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"none":"block";
   if(isBms)bmsInit();
   if(isTh){thInit();thSyncArch();}
@@ -5460,6 +5897,7 @@ function loop(){
   if(state.view==="quiz")quizTick(now);
   if(state.view==="mot"){motTick(now);mot3dTick(now);}
   if(state.view==="hvs")hvsTick(now);
+  if(state.view==="brk")brkTick(now);
   if((state.scenario||state.view==="chg")&&state.view!=="cmp")applyHighlight();
   if(state.view==="cmp")cmpRender(now);
   else if(renderer&&(state.view==="3d"||state.view==="chg"))renderer.render(scene,camera);
@@ -5663,6 +6101,8 @@ function bindUI(){
   document.getElementById("motBtn").addEventListener("click",function(){setView("mot");});
   document.getElementById("hvBtn").addEventListener("click",function(){setView("hvs");});
   document.getElementById("hvsBack").addEventListener("click",function(){setView("3d");});
+  document.getElementById("brkBtn").addEventListener("click",function(){setView("brk");});
+  document.getElementById("brkBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("motBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("detailBtn").insertAdjacentHTML("afterend","<button id=\"motEnterBtn\" style=\"display:none;margin-top:8px;width:100%;border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:9px;font-size:13px;min-height:40px\">进入电机专题 →</button>");
   document.getElementById("motEnterBtn").addEventListener("click",function(){setView("mot");});

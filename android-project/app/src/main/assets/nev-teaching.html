@@ -5906,7 +5906,7 @@ function vcuBuild(type){
     g=grp("vcuConnB");bx(g,0.7,0.3,0.3,0x4a5a74,0.6,0,-1.05);
     for(var q=0;q<6;q++){cy(g,0.02,0.34,0x35c46f,0.35+q*0.1,0,-1.07,"z");}
     g=grp("vcuEar");bx(g,0.3,0.12,0.5,0x8b93a5,1.45,-0.3,0);bx(g,0.3,0.12,0.5,0x8b93a5,-1.45,-0.3,0);
-  }else{
+  }else if(type==="sys"){
     /* 等距环形布局：半径3.4、11个外围节点相邻间距约1.9，大于节点尺寸，杜绝重叠 */
     var NODES=[
       {id:"sysVcu",p:[0,0.4,0],c:0xc98a8a,aux:false},

@@ -4072,8 +4072,8 @@ var M3_POP={
 mcuShell:{name:"MCU 壳体与密封",desc:"铝合金壳体+密封圈与周边螺栓，容纳控制板/功率模块并屏蔽电磁干扰。",prin:"壳体兼作散热与防护（IP67），水道集成于底座；螺栓对角均匀紧固保证密封。",fault:"密封圈老化渗水→绝缘故障；壳体裂纹。检修：查密封面、打压检漏。"},
 mcuWater:{name:"水道（水冷底座）",desc:"底座内螺旋/蛇形流道，冷却液循环带走 IGBT 热量（教材图4-13 标注）。",prin:"冷却液进→流道吸热→出，回到电机/散热器回路；IGBT 结温靠它控制在安全区。",fault:"流道堵塞/渗漏→过温降功率、冷却液渗入功率区短路。检修：打压检漏、查流量与温差。"},
 mcuIgbt:{name:"IGBT 模块（六只三相桥）",desc:"绝缘栅双极型晶体管模块，每相上下两只共六只构成三相全桥，是 MCU 核心功率件。",prin:"按 PWM 互补导通把母线直流逆变为电压/频率可调三相交流（VVVF）；回收时反并联二极管整流回充。",fault:"击穿/开路→缺相、过流保护；焊层老化热阻增大。检修：二极管档测桥臂压降、查驱动信号。"},
-mcuDrive:{name:"驱动板",desc:"紧贴 IGBT 的驱动电路，放大控制板 PWM 信号并提供隔离与保护。",prin:"接收控制板弱电 PWM→隔离放大→驱动 IGBT 栅极；检测退饱和实现短路保护。",fault:"驱动电源丢失、光耦老化→误触发/不导通。检修：查驱动供电与栅极波形。"},
-mcuCtrl:{name:"控制板",desc:"MCU 的「大脑」：DSP/MCU 芯片+采样电路+CAN 收发（教材图4-13 绿色大板）。",prin:"采集电流/电压/温度与旋变角度，执行 FOC/PWM 算法，经 CAN 与 VCU 交互转矩指令与状态。",fault:"供电异常、CAN 掉线、采样漂移→限功率/报故障码。检修：查供电/搭铁、CAN 终端电阻、采样基准。"},
+mcuDrive:{name:"驱动板（3D 黄色板）",desc:"紧贴 IGBT 的驱动电路，放大控制板 PWM 信号并提供隔离与保护。",prin:"接收控制板弱电 PWM→隔离放大→驱动 IGBT 栅极；检测退饱和实现短路保护。",fault:"驱动电源丢失、光耦老化→误触发/不导通。检修：查驱动供电与栅极波形。"},
+mcuCtrl:{name:"控制板（3D 绿色板）",desc:"MCU 的「大脑」：DSP/MCU 芯片+采样电路+CAN 收发（教材图4-13 绿色大板）。",prin:"采集电流/电压/温度与旋变角度，执行 FOC/PWM 算法，经 CAN 与 VCU 交互转矩指令与状态。",fault:"供电异常、CAN 掉线、采样漂移→限功率/报故障码。检修：查供电/搭铁、CAN 终端电阻、采样基准。"},
 mcuCap:{name:"母线电容（DC-Link）",desc:"并联在直流母线上的大容量薄膜/电解电容。",prin:"稳定母线电压、吸收 PWM 纹波电流；上电需预充限流。",fault:"容量衰减/鼓包→母线纹波大、过压保护；预充电阻烧蚀。检修：测容量/ESR、查预充回路。"},
 mcuDc:{name:"直流高压插接件（+/−）",desc:"接 PDU/电池母线的两只橙色高压接插件，带 HVIL 互锁。",prin:"直流母线输入通道；互锁针断开即向整车请求断高压。",fault:"端子烧蚀、退针、互锁开路→不上高压。检修：查端子温升/烧蚀、互锁通断。"},
 mcuUvw:{name:"UVW 高压插接件（三相）",desc:"输出到驱动电机的三只橙色高压接插件（U/V/W）。",prin:"三相交流输出通道；相序接反会导致电机反转/报位置故障。",fault:"缺相→抖动/过流；相序错→反转。检修：测三相通断与对壳绝缘、核对相序。"},
@@ -4115,7 +4115,7 @@ function mot3dInit(){
   el.addEventListener("wheel",function(e){e.preventDefault();m3.ctl.radius=Math.max(3,Math.min(20,m3.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
   document.getElementById("m3TypeP").addEventListener("click",function(){this.classList.add("on");document.getElementById("m3TypeA").classList.remove("on");document.getElementById("m3TypeM").classList.remove("on");mot3dBuild("pmsm");});
   document.getElementById("m3TypeA").addEventListener("click",function(){this.classList.add("on");document.getElementById("m3TypeP").classList.remove("on");document.getElementById("m3TypeM").classList.remove("on");mot3dBuild("asm");});
-  document.getElementById("m3TypeM").addEventListener("click",function(){this.classList.add("on");document.getElementById("m3TypeP").classList.remove("on");document.getElementById("m3TypeA").classList.remove("on");mot3dBuild("mcu");document.getElementById("m3Info").textContent="MCU 模式：六只 IGBT 按 PWM 互补导通（橙色发光），水冷底座蓝色脉动=冷却液循环。点击部件看讲解。";});
+  document.getElementById("m3TypeM").addEventListener("click",function(){this.classList.add("on");document.getElementById("m3TypeP").classList.remove("on");document.getElementById("m3TypeA").classList.remove("on");mot3dBuild("mcu");document.getElementById("m3Info").textContent="MCU 模式：黄色板=驱动板（带6个驱动元件）、绿色板=控制板、深色块=IGBT、蓝色=水道；六只 IGBT 按 PWM 互补导通（橙色发光）。点击部件看讲解；壳体调透明后不挡点击。";});
   document.getElementById("m3Run").addEventListener("click",function(){m3.run=!m3.run;this.classList.toggle("on",m3.run);this.textContent=m3.run?"运行":"停止";});
   document.getElementById("m3State").addEventListener("change",function(e){m3.state=e.target.value;document.getElementById("m3Info").textContent=M3_STATE_TXT[m3.state];});
   document.getElementById("m3Explode").addEventListener("input",function(e){m3.explode=e.target.value/100;});
@@ -4194,6 +4194,7 @@ function mot3dPick(e){
   var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
   var rc=new THREE.Raycaster();rc.setFromCamera(nd,m3.camera);
   var hits=rc.intersectObjects(m3.pick,false);
+  if(m3.shellMat&&m3.shellMat.opacity<0.5)hits=hits.filter(function(h){return h.object.userData.mid!=="mcuShell"&&h.object.userData.mid!=="shell";});
   var pop=document.getElementById("m3Pop");
   if(!hits.length){pop.style.display="none";return;}
   var id=hits[0].object.userData.mid;
@@ -4268,7 +4269,7 @@ function mot3dCam(){
   m3.camera.lookAt(0,0,0);
   m3.renderer.render(m3.scene,m3.camera);
 }
-var M3_OFF_MCU={mcuShell:[0,2.3,0],mcuCtrl:[0,1.5,0],mcuDrive:[0,1.0,0],mcuIgbt:[0,0.5,0],mcuCap:[-1.8,0.5,0],mcuWater:[0,-1.1,0],mcuDc:[0,0,1.5],mcuUvw:[0,0,1.5],mcuSensor:[0,0.5,1.1]};
+var M3_OFF_MCU={mcuShell:[0,3.6,0],mcuCtrl:[0,2.2,0],mcuDrive:[0,1.15,0],mcuIgbt:[0,0.35,0],mcuCap:[-2.2,0.35,0],mcuWater:[0,-1.3,0],mcuDc:[0,0,1.8],mcuUvw:[0,0,1.8],mcuSensor:[0,0.35,1.3]};
 function mot3dBuildMcu(){
   m3.type="mcu";
   for(var k in m3.groups)m3.scene.remove(m3.groups[k]);
@@ -4304,7 +4305,9 @@ function mot3dBuildMcu(){
     bx(g,0.5,0.06,0.7,0xb87333,-1.1+leg*1.1,-0.1,up===0?-0.55:0.55);
   }}
   /* 驱动板 */
-  g=grp("mcuDrive");bx(g,3.2,0.06,2.0,0xe8b36a,0,0.08,0);
+  g=grp("mcuDrive");bx(g,3.2,0.12,2.0,0xe8b36a,0,0.1,0);
+  for(var dv=0;dv<6;dv++){bx(g,0.18,0.1,0.18,0x30343c,-1.1+(dv%3)*1.1,0.2,dv<3?-0.55:0.55);}
+  bx(g,0.5,0.08,0.3,0x555b66,0.9,0.2,0);
   /* 控制板 */
   g=grp("mcuCtrl");bx(g,2.6,0.06,1.6,0x2e8b57,0,0.5,0);
   bx(g,0.4,0.08,0.4,0x30343c,-0.6,0.56,0);bx(g,0.3,0.06,0.3,0x30343c,0.4,0.55,0.3);

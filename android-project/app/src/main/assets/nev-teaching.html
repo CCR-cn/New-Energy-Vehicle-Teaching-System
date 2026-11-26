@@ -4890,12 +4890,19 @@ function strBuild(type){
   /* 齿条+横拉杆 */
   g=grp("strRack");str.rackGrp=g;
   cy(g,0.07,2.4,0x9aa2b1,0,-0.28,0,"x");
-  cy(g,0.045,0.7,0x6b7484,-1.5,-0.28,0.15,"x");cy(g,0.045,0.7,0x6b7484,1.5,-0.28,0.15,"x");
-  /* 车轮 */
+  /* 车轮：各绕自身主销（竖直轴）偏转，转向时与齿条成夹角；轮胎轴向沿X（轮面竖直） */
   g=grp("strWheelTire");
-  var t1=cy(g,0.4,0.24,0x23272f,-1.95,-0.28,0.3,"z");var t2=cy(g,0.4,0.24,0x23272f,1.95,-0.28,0.3,"z");
-  str.tireMeshes=[t1,t2];
-  cy(g,0.16,0.26,0xb8bec9,-1.95,-0.28,0.3,"z");cy(g,0.16,0.26,0xb8bec9,1.95,-0.28,0.3,"z");
+  str.wheelPivots=[];
+  [[-1.95,1],[1.95,-1]].forEach(function(w){
+    var pv=new THREE.Group();pv.position.set(w[0],-0.28,0.3);pv.userData.mid="strWheelTire";g.add(pv);
+    var tire=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.24,22),mat(0x23272f));tire.rotation.z=Math.PI/2;tire.userData.mid="strWheelTire";pv.add(tire);str.pick.push(tire);
+    var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.26,18),mat(0xb8bec9));hub.rotation.z=Math.PI/2;hub.userData.mid="strWheelTire";pv.add(hub);str.pick.push(hub);
+    var arm=new THREE.Mesh(new THREE.BoxGeometry(0.75,0.06,0.08),mat(0x6b7484));arm.position.set(w[1]*0.375,0,-0.075);arm.userData.mid="strWheelTire";pv.add(arm);str.pick.push(arm);
+    str.wheelPivots.push({pv:pv,side:w[1],king:[w[0],-0.28,0.3],armEnd:null});
+  });
+  /* 动态横拉杆：每帧连接齿条端点与转向臂端点，随偏转保持铰接 */
+  str.tieRods=[];
+  for(var tr=0;tr<2;tr++){var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,1,10),mat(0x6b7484));rod.userData.mid="strRack";str.scene.add(rod);str.pick.push(rod);str.extra.push(rod);str.tieRods.push(rod);}
   for(var gk in str.groups)str.groups[gk].userData.base=str.groups[gk].position.clone();
 }
 function strPick(e){
@@ -4932,8 +4939,26 @@ function strTick(now){
   var rackMove=rackIn*0.45*((str.state==="noassist")?0.5:1);
   if(str.wheelGrp)str.wheelGrp.rotation.y=str.ang*2.4;
   if(str.rackGrp){var ro=STR_OFF.strRack;str.rackGrp.position.set(ro[0]*str.explode-rackMove,ro[1]*str.explode,ro[2]*str.explode);}
-  str.tireMeshes.forEach(function(tm){tm.rotation.y=0;});
-  if(str.groups["strWheelTire"])str.groups["strWheelTire"].rotation.y=rackMove*0.5;
+  var steerAng=rackMove*0.9;
+  (str.wheelPivots||[]).forEach(function(w){
+    var ack=(steerAng>0)?(w.side>0?1.15:0.85):(w.side>0?0.85:1.15); /* 内侧轮偏转角略大（阿克曼示意） */
+    var th=steerAng*ack;
+    w.pv.rotation.y=th;
+    var ax=w.side*0.75,az=-0.15;
+    var rx=ax*Math.cos(th)+az*Math.sin(th),rz=-ax*Math.sin(th)+az*Math.cos(th);
+    var eo=STR_OFF.strWheelTire;
+    w.armEnd=[w.king[0]+rx+eo[0]*str.explode,w.king[1]+eo[1]*str.explode,w.king[2]+rz+eo[2]*str.explode];
+  });
+  (str.tieRods||[]).forEach(function(rod,i){
+    var w=str.wheelPivots&&str.wheelPivots[i];if(!w||!w.armEnd)return;
+    var rp=str.rackGrp?str.rackGrp.position:{x:0,y:0,z:0};
+    var sx=(i===0?-1.2:1.2)+rp.x,sy=-0.28+rp.y,sz=rp.z;
+    var ex2=w.armEnd[0],ey=w.armEnd[1],ez=w.armEnd[2];
+    var len=Math.max(0.05,Math.hypot(ex2-sx,ey-sy,ez-sz));
+    rod.scale.set(1,len,1);
+    rod.position.set((sx+ex2)/2,(sy+ey)/2,(sz+ez)/2);
+    rod.lookAt(ex2,ey,ez);rod.rotateX(Math.PI/2);
+  });
   var assisting=str.run&&str.state!=="noassist"&&Math.abs(target-str.ang)>0.02;
   if(str.motorMat){
     if(assisting)str.motorMat.emissive.setRGB(0.45*Math.max(0.3,gain),0.12,0.1);

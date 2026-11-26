@@ -111,9 +111,14 @@
 #v3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
 #v3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
 #v3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
-#vcuSysSvg,#vcuHwSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
-#vcuSysSvg .node,#vcuHwSvg .node{cursor:pointer}
-#vcuSysInfo,#vcuHwInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#vcuSysSvg,#vcuHwSvg,#vcuLinkSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#vcuSysSvg .node,#vcuHwSvg .node,#vcuLinkSvg .node{cursor:pointer}
+#vcuSysInfo,#vcuHwInfo,#vcuLinkInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#vcuLinkSel{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
+#vcuFaultTable{width:100%;border-collapse:collapse;font-size:12px}
+#vcuFaultTable th,#vcuFaultTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8;vertical-align:top}
+#vcuFaultTable th{background:#101623;color:#8fa0bf}
+#vcuFaultTable td.f{color:#ff9a4d}
 @media (max-width:760px){#viewVcu{padding:44px 8px 12px}}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
@@ -1078,6 +1083,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
         <div class="diagBtnRow">
           <button id="v3TypeHw" class="on">VCU 控制器硬件</button>
           <button id="v3TypeSys">整车控制系统拓扑</button>
+          <button id="v3TypeLink">VCU 连接系统</button>
           <button id="v3Run" class="on">运行</button>
         </div>
         <select id="v3State">
@@ -1085,6 +1091,18 @@ body.fs1 #infoCard h2{font-size:19px!important}
           <option value="lowbatt">状况：电量低·能量优化管理（关闭辅助用电）</option>
           <option value="limp">状况：非严重故障·跛行回家</option>
           <option value="canfail">状况：CAN 通信故障</option>
+        </select>
+        <select id="v3LinkState" style="display:none">
+          <option value="normal">状况：连接正常</option>
+          <option value="lkGear">故障：VCU↔挡位传感器</option>
+          <option value="lkPedal">故障：VCU↔加速踏板位置传感器</option>
+          <option value="lkBrake">故障：VCU↔制动踏板开关</option>
+          <option value="lkObc">故障：VCU↔车载充电机</option>
+          <option value="lkDcdc">故障：VCU↔DC/DC 变换器</option>
+          <option value="lkMcu">故障：VCU↔电机控制器</option>
+          <option value="lkBms">故障：VCU↔BMS</option>
+          <option value="lkHvBox">故障：VCU↔高压控制盒</option>
+          <option value="lkComp">故障：VCU↔压缩机控制器</option>
         </select>
         <label style="font-size:12px;color:#9fb0cc;display:block">爆炸分解（硬件模式）</label>
         <input type="range" class="m3Range" id="v3Explode" min="0" max="100" value="0">
@@ -1100,6 +1118,52 @@ body.fs1 #infoCard h2{font-size:19px!important}
         <svg id="vcuHwSvg" viewBox="0 0 1000 400"></svg>
         <div id="vcuHwInfo">VCU 硬件示意：壳体+密封+控制板（主芯片/CAN 收发器/电源模块）+两组整车线束插接件+安装耳。点击区域查看。</div>
       </div>
+      <div class="bmsCard" style="min-width:100%"><h3>整车控制系统故障分级（教材表7-13 原文）</h3>
+        <table id="vcuFaultTable">
+          <tr><th>故障等级</th><th>故障影响</th><th>系统响应</th><th>故障示例</th></tr>
+          <tr><td class="f">一级故障</td><td>致命故障，会对车辆和乘车人员安全造成非常严重的影响</td><td>紧急断开高压回路</td><td>电机控制器直流母线过电压、动力电池系统一级故障等</td></tr>
+          <tr><td class="f">二级故障</td><td>严重故障，车辆无法运行</td><td>对于驱动电机系统二级故障，将驱动电机的转矩降为零；对于动力电池系统二级故障，限制动力电池的放电电流，使其小于 20 A</td><td>电机控制器过电流故障，驱动电机节点丢失故障，IGBT、旋变故障，挡位信号故障等</td></tr>
+          <tr><td class="f" rowspan="4">三级故障</td><td rowspan="4">一般故障，车辆可在低性能状态下运行</td><td>进入跛行模式，车辆以低性能运行</td><td>加速踏板信号故障</td></tr>
+          <tr><td>降低驱动电机的功率</td><td>电机控制器开启驱动电机超速保护</td></tr>
+          <tr><td>限功率，动力电池系统以小于 7 kW 的输出功率运行</td><td>SOC&lt;1%，电池单体欠电压，内部通信、硬件等三级故障</td></tr>
+          <tr><td>限速，车辆以小于 15 km/h 的车速行驶</td><td>低压电气控制系统欠电压故障、制动系统故障</td></tr>
+          <tr><td class="f">四级故障</td><td>轻微故障，不影响车辆运行</td><td>四级故障属于维修提示，VCU 不对整车进行限制，仅在组合仪表显示；四级能量回收故障下仅停止能量回收，不影响车辆行驶</td><td>驱动电机温度传感器异常、直流欠电压、DC/DC 变换器异常等故障</td></tr>
+        </table>
+        <div class="bmsNote">整车控制系统根据 VCU、动力电池、驱动电机、DC/DC 变换器、CAN 总线等的状态判断故障对整车的影响，进而判断故障等级并采取相应系统响应（教材7.2.1）。3D「整车控制系统拓扑」的跛行/能量优化状况即三级/四级响应示意。</div></div>
+      <div class="bmsCard" style="min-width:100%"><h3>VCU 连接电路 2D 图（教材图7-6~7-12 · 下拉切换 · 正交走线带引脚号 · 点击部件看讲解）</h3>
+        <select id="vcuLinkSel">
+          <option value="gear">图7-6 挡位传感器信号传输及电源电路（含表7-14 参考值）</option>
+          <option value="pedal">图7-7 加速踏板位置传感器信号传输及电源电路（含表7-15 参考值）</option>
+          <option value="brake">图7-8 制动踏板信号传递原理（常开+常闭双开关）</option>
+          <option value="obc">图7-9 车载充电机与 VCU 的通信原理</option>
+          <option value="dcdc">图7-10 VCU 与 DC/DC 变换器的连接电路</option>
+          <option value="hvbox">图7-11 VCU 与高压控制盒的连接电路</option>
+          <option value="comp">图7-12 VCU 与压缩机控制器的控制原理</option>
+        </select>
+        <svg id="vcuLinkSvg" viewBox="0 0 1000 430"></svg>
+        <div id="vcuLinkInfo">红线=信号/通信线（按教材图注），黑/灰线=电源电路，绿线=CAN，橙线=高压/使能。点击任一部件或连线查看检修要点。</div></div>
+      <div class="bmsCard" style="min-width:100%"><h3>VCU 故障与九类连接故障检修（教材7.2.2 原文摘要）</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>VCU 自身故障</h4><p>VCU 烧损、连接故障或电源供电故障时整车控制系统无法工作：车辆无法启动、故障诊断仪连诊断接口无法与车辆通信。检修顺序：先查诊断接口是否正常→检查 VCU 电源电路供电是否正常→检查 CAN 总线通信是否正常；以上均正常则说明 VCU 故障，应更换 VCU。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>1 挡位传感器连接故障</h4><p>VCU 与挡位传感器连接获取挡位信息并据此调节减速器挡位；连接故障时挡位控制功能失效，车辆无法启动或行驶中无法正常换挡。检修：先查输出信号是否为正常值（表7-14）→通信线路（图7-6 红线）→电源电路（图7-6 黑线）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>2 加速踏板位置传感器连接故障</h4><p>VCU 通过加速踏板位置传感器获取加减速信息并经电机控制器调节转矩转速实现车速控制；连接故障时驾驶员无法通过踏板控制车速，车辆进入跛行模式。检修：先查输出信号是否在正常范围（表7-15）→通信线路（图7-7 黑线 9-2、28-1）→电源电路（图7-7 红线）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>3 制动踏板开关连接故障</h4><p>制动踏板开关内部通常两组开关：一组常闭、一组常开；踩下踏板时把制动信号转换成电压信号传 VCU，VCU 通过两组开关输出电压变化判断制动或减速意图（图7-8）；连接故障时车辆将不能制动。检修：先查供电线束→开关与 VCU 之间线束→温度执行器插接件是否对地短路→开关插接件是否对电源短路。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>4 车载充电机连接故障</h4><p>充电时 OBC 与 VCU 保持通信（图7-9）：充电枪插入后 CC 和 PE 电路导通，OBC 向 VCU 发连接确认信号，VCU 向组合仪表发信号点亮充电指示灯；同时 OBC 发充电唤醒信号，经 VCU 限制行驶功能进入充电模式。连接故障时无法获取连接确认与充电唤醒信号，充电指示灯不亮、无法充电。检修：先查 CC 和 PE 电路→OBC 通信线路。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>5 DC/DC 变换器连接故障</h4><p>需动力电池为低压蓄电池充电时，DC/DC 接收 VCU 使能信号把高压直流变压后输送给低压蓄电池；VCU 对其监控，DC/DC 故障时向 VCU 上报故障信息（图7-10）。连接故障时动力电池无法为低压蓄电池充电、低压蓄电池故障指示灯点亮。检修：检查 DC/DC 及其与 VCU 的连接电路是否正常。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>6 电机控制器连接故障</h4><p>VCU 与电机控制器经 CAN 通信：VCU 发转矩需求信号，电机控制器反馈驱动电机转速、温度与自身温度等。连接故障时车辆无法行驶、组合仪表无驱动电机转速温度等数据显示。检修：检查电机控制器是否正常→其与 VCU 的通信线路是否正常。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>7 BMS 连接故障</h4><p>VCU 与 BMS 经 CAN 通信：VCU 发电能需求信号，BMS 反馈动力电池电量、温度、电压、电流等。连接故障时车辆将无法启动。检修：检查 BMS 及其与 VCU 的通信线路；部分车型总负继电器由 VCU 控制，故还需检查总负继电器及其连接电路是否正常。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>8 高压控制盒连接故障</h4><p>高压控制盒内部一般设置快充继电器、PTC 控制器等（图7-11）；这些部件故障或 VCU 与高压控制盒连接故障时车辆对应功能丧失。检修：先查相应继电器、熔断器是否正常→高压控制盒与 VCU 的连接电路是否正常。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>9 压缩机控制器连接故障</h4><p>VCU 接收空调控制面板的风速控制挡位信号、A/C 信号、冷暖模式选择信号等，处理后把空调压缩机控制信号送给压缩机控制器控制压缩机运行（图7-12）。连接故障时空调压缩机无法启动、空调不制冷。检修：先查压缩机控制器、空调压缩机及其连接电路→压缩机控制器与 VCU 之间的 CAN 总线连接。</p></div>
+        </div>
+        <div class="bmsNote">3D「VCU 连接系统」选择对应故障状况可看该连接中断演示（线路红闪/信号光点停止/节点报警）；2D 卡下拉切换七张电路图对照引脚检修。</div></div>
+      <div class="bmsCard" style="min-width:100%"><h3>实践操作 · 检修整车控制器故障（教材示例）与动动脑筋</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>准备工作（教材原文）</h4><p>所用车型：吉利帝豪 EV450。作业工具：万用表、故障诊断仪、故障检测盒、常用拆装工具等。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>操作步骤（教材示例值）</h4><p>(1) 将启动开关置于 ON 位，连接故障诊断仪读取故障码（图7-13）。(2) 测量低压蓄电池电压，结果为 12.45 V，在标准范围（11~14 V）内（图7-14）。后续按诊断仪指引逐段排查供电/搭铁/CAN/插接件（扩展提示：高压侧作业先断电+放电等待，关联安全实训）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>动动脑筋：熔断器（原文+举例）</h4><p>熔断器是指当电流超过规定值时，用本身产生的热量使熔体熔断、断开电路的一种电器。生活中使用熔断器的电器举例（扩展）：家用配电箱保险丝、插线板过流保护、万用表电流档保险丝、微波炉/电饭煲温度保险丝、汽车低压熔断器盒等。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：双路踏板信号合理性</h4><p>加速踏板两路信号（端子4/3 与 6/5）量程约为 2 倍关系（0.74~4.8V 对 0.37~2.4V），VCU 校验两路比例一致性防单路失效误加速；不一致即判踏板信号故障进入跛行（三级）。挡位四路信号按表7-14 组合编码，多路互校防误挡位。</p></div>
+        </div>
+        <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》7.2（表7-13/7-14/7-15、图7-6~7-12、实践操作）整理并扩展；电压/功率/车速阈值为教材原文示例值，非实车诊断依据。</div></div>
       <div class="bmsCard" style="min-width:100%"><h3>整车控制九大功能（教材7.1.2 原文摘要）</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <div class="faultCard" style="flex:1;min-width:230px"><h4>1 驾驶员意图解析</h4><p>根据加速踏板和制动踏板信号解析驾驶意图（加速、减速、制动等）；VCU 按计算规则把踏板信号转化为驱动电机转矩命令，直接（或经 CAN）送给电机控制器，控制其输出功率进而控制电机转速。</p></div>
@@ -3117,6 +3181,10 @@ var QUIZ_BANK=[
 {id:"q39",type:"tf",sys:"can",arch:"all",chap:1,q:"VCU 一般通过 CAN 总线与各子系统实现通信与管理。",ans:true,why:"教材7.1.1 原文。对应整车控制专题拓扑图。"},
 {id:"q40",type:"mc",sys:"hv",arch:"all",chap:1,q:"制动能量回收时，回收的能量储存到哪里？",opts:["低压蓄电池","动力电池","真空罐","冷凝器"],ans:1,why:"教材7.1.2 第6条：使驱动电机工作再生制动状态，让部分制动能量储存在动力电池中。对应整车控制专题。"},
 {id:"q41",type:"drag",sys:"can",arch:"all",chap:1,q:"把整车控制功能拖到对应描述",items:[{name:"驾驶员意图解析",slot:"踏板信号→转矩命令"},{name:"能量优化管理",slot:"电量低关闭辅助用电"},{name:"故障诊断和处理",slot:"等级分类/存码/跛行回家"},{name:"远程控制",slot:"APP 远程空调/充电/查询"}],why:"教材7.1.2 九大功能原文对应。对应整车控制专题功能卡。"},
+{id:"q42",type:"mc",sys:"safe",arch:"all",chap:1,q:"整车控制系统一级故障（致命故障）的系统响应是？",opts:["仅仪表显示维修提示","紧急断开高压回路","限速15km/h行驶","停止能量回收"],ans:1,why:"表7-13：一级故障致命、对车辆和人员安全影响非常严重→紧急断开高压回路。对应整车控制专题故障分级表。"},
+{id:"q43",type:"tf",sys:"can",arch:"all",chap:1,q:"四级故障属于维修提示，VCU 不对整车进行限制，仅在组合仪表显示。",ans:true,why:"表7-13 四级故障原文；四级能量回收故障下仅停止能量回收不影响行驶。对应整车控制专题。"},
+{id:"q44",type:"mc",sys:"lv",arch:"all",chap:1,q:"按表7-14，D 挡时挡位传感器信号1的输出电压为？",opts:["0.3V","4.5V","12V","2.4V"],ans:1,why:"表7-14：D=信号1 4.5V、信号2 0.3V、信号3 4.5V、信号4 0.3V。对应整车控制专题图7-6。"},
+{id:"q45",type:"drag",sys:"can",arch:"all",chap:1,q:"把 VCU 连接故障拖到对应症状",items:[{name:"挡位传感器连接故障",slot:"无法启动/无法换挡"},{name:"加速踏板连接故障",slot:"无法控速·跛行模式"},{name:"制动踏板开关连接故障",slot:"车辆不能制动"},{name:"车载充电机连接故障",slot:"充电灯不亮·无法充电"}],why:"教材7.2.2 各连接故障症状原文。对应整车控制专题连接故障卡与3D演示。"},
 {id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"},
 {id:"q26",type:"mc",sys:"lv",arch:"all",chap:1,q:"纯电动汽车一般前轮、后轮分别采用什么形式的制动器？",opts:["前鼓后盘","前盘后鼓","四轮全鼓式","四轮全盘式"],ans:1,why:"教材6.1.1：一般前轮为盘式制动器，后轮为鼓式制动器。对应制动专题。"},
 {id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
@@ -3133,7 +3201,11 @@ var QUIZ_BANK=[
 {id:"q38",type:"mc",sys:"can",arch:"all",chap:1,q:"纯电动汽车整车控制系统通常由哪三部分组成？",opts:["低压电气控制、高压电气控制、整车网络化控制","机械、液压、电气","驱动、制动、转向","电池、电机、电控"],ans:0,why:"教材7.1.1：低压电气控制系统、高压电气控制系统、整车网络化控制系统三部分。对应整车控制专题。"},
 {id:"q39",type:"tf",sys:"can",arch:"all",chap:1,q:"VCU 一般通过 CAN 总线与各子系统实现通信与管理。",ans:true,why:"教材7.1.1 原文。对应整车控制专题拓扑图。"},
 {id:"q40",type:"mc",sys:"hv",arch:"all",chap:1,q:"制动能量回收时，回收的能量储存到哪里？",opts:["低压蓄电池","动力电池","真空罐","冷凝器"],ans:1,why:"教材7.1.2 第6条：使驱动电机工作再生制动状态，让部分制动能量储存在动力电池中。对应整车控制专题。"},
-{id:"q41",type:"drag",sys:"can",arch:"all",chap:1,q:"把整车控制功能拖到对应描述",items:[{name:"驾驶员意图解析",slot:"踏板信号→转矩命令"},{name:"能量优化管理",slot:"电量低关闭辅助用电"},{name:"故障诊断和处理",slot:"等级分类/存码/跛行回家"},{name:"远程控制",slot:"APP 远程空调/充电/查询"}],why:"教材7.1.2 九大功能原文对应。对应整车控制专题功能卡。"}
+{id:"q41",type:"drag",sys:"can",arch:"all",chap:1,q:"把整车控制功能拖到对应描述",items:[{name:"驾驶员意图解析",slot:"踏板信号→转矩命令"},{name:"能量优化管理",slot:"电量低关闭辅助用电"},{name:"故障诊断和处理",slot:"等级分类/存码/跛行回家"},{name:"远程控制",slot:"APP 远程空调/充电/查询"}],why:"教材7.1.2 九大功能原文对应。对应整车控制专题功能卡。"},
+{id:"q42",type:"mc",sys:"safe",arch:"all",chap:1,q:"整车控制系统一级故障（致命故障）的系统响应是？",opts:["仅仪表显示维修提示","紧急断开高压回路","限速15km/h行驶","停止能量回收"],ans:1,why:"表7-13：一级故障致命、对车辆和人员安全影响非常严重→紧急断开高压回路。对应整车控制专题故障分级表。"},
+{id:"q43",type:"tf",sys:"can",arch:"all",chap:1,q:"四级故障属于维修提示，VCU 不对整车进行限制，仅在组合仪表显示。",ans:true,why:"表7-13 四级故障原文；四级能量回收故障下仅停止能量回收不影响行驶。对应整车控制专题。"},
+{id:"q44",type:"mc",sys:"lv",arch:"all",chap:1,q:"按表7-14，D 挡时挡位传感器信号1的输出电压为？",opts:["0.3V","4.5V","12V","2.4V"],ans:1,why:"表7-14：D=信号1 4.5V、信号2 0.3V、信号3 4.5V、信号4 0.3V。对应整车控制专题图7-6。"},
+{id:"q45",type:"drag",sys:"can",arch:"all",chap:1,q:"把 VCU 连接故障拖到对应症状",items:[{name:"挡位传感器连接故障",slot:"无法启动/无法换挡"},{name:"加速踏板连接故障",slot:"无法控速·跛行模式"},{name:"制动踏板开关连接故障",slot:"车辆不能制动"},{name:"车载充电机连接故障",slot:"充电灯不亮·无法充电"}],why:"教材7.2.2 各连接故障症状原文。对应整车控制专题连接故障卡与3D演示。"}
 ];
 var quiz={ready:false,paper:[],idx:0,answers:{},start:0,limit:0,running:false,scores:[],wrong:[],mode:"normal"};
 function quizInit(){
@@ -5737,7 +5809,18 @@ sysComp:{name:"空调压缩机",desc:"电动压缩机执行件（图7-1 下排�
 sysPtc:{name:"PTC 加热器",desc:"采暖执行件（图7-1 下排）。",prin:"高压加热冷却液；能量管理约束功率。",fault:"见空调专题。"},
 sysVacPump:{name:"电动真空泵",desc:"制动助力真空源（图7-1 下排）。",prin:"按真空度闭环启停；受 VCU 管理。",fault:"见制动专题。"},
 sysVacTank:{name:"真空罐",desc:"储存真空（图7-1 左下）。",prin:"为助力器提供真空储备。",fault:"见制动专题。"},
-sysWaterPump:{name:"加热器水泵",desc:"采暖冷却液循环泵（图7-1 中部）。",prin:"受控循环 PTC→加热芯体；冷却回路亦受 VCU 热管理协调。",fault:"见空调专题。"}};
+sysWaterPump:{name:"加热器水泵",desc:"采暖冷却液循环泵（图7-1 中部）。",prin:"受控循环 PTC→加热芯体；冷却回路亦受 VCU 热管理协调。",fault:"见空调专题。"},
+lkGear:{name:"挡位传感器",desc:"输出四路信号（信号1~4）编码 R/N/D 挡位，接 VCU 82/90/83/91 脚（图7-6）。",prin:"VCU 据此调节减速器挡位；参考值表7-14：R=0.3/4.5/4.5/0.3，N=0.3/4.5/0.3/4.5，D=4.5/0.3/4.5/0.3（V）。",fault:"连接故障→无法启动/无法换挡。检修：信号正常值→通信线（红）→电源电路（黑）。"},
+lkPedal:{name:"加速踏板位置传感器",desc:"双路电位计式传感器，端子4(+)/2(V)/3(−)与6(+)/1(V)/5(−)，接 VCU 6/9/53/25/28/52（图7-7）。",prin:"0~100% 踏板：4/3 路 0.74~4.8V、6/5 路 0.37~2.4V（表7-15），两路约2倍关系互校。",fault:"连接故障→无法控速、跛行模式。检修：信号范围→通信线9-2/28-1（黑）→电源电路（红）。"},
+lkBrake:{name:"制动踏板开关",desc:"内部常闭+常开两组开关，经熔断器供电（图7-8）。",prin:"踩下踏板两组开关状态翻转输出不同电压，VCU 据此判断制动/减速意图。",fault:"连接故障→车辆不能制动。检修：供电线束→开关至VCU线束→温度执行器插接件对地短路→开关插接件对电源短路。"},
+lkObc:{name:"车载充电机（连接）",desc:"充电时与 VCU 保持通信：连接确认信号(11→70)、充电唤醒信号(15→113)、CAN-H/L(108/101)（图7-9）。",prin:"CC/PE 导通后发连接确认→VCU 点亮充电指示灯；充电唤醒→VCU 限制行驶进入充电模式。",fault:"连接故障→充电指示灯不亮、无法充电。检修：CC/PE 电路→OBC 通信线路。"},
+lkDcdc:{name:"DC/DC 变换器（连接）",desc:"使能信号 VCU63→继电器85/86 回路，故障信号 A2→VCU60；HV+/HV− 经继电器30/87 供入（图7-10）。",prin:"接收使能后把高压直流变压为12V给低压蓄电池充电；故障时上报 VCU。",fault:"连接故障→低压蓄电池不充电、故障灯亮。检修：DC/DC 及其与 VCU 连接电路。"},
+lkMcu:{name:"电机控制器（连接）",desc:"与 VCU 经 CAN 总线通信：转矩需求下行，转速/温度反馈上行。",prin:"VCU 发转矩需求，MCU 反馈驱动电机转速、温度与自身温度。",fault:"连接故障→无法行驶、仪表无电机数据。检修：MCU 本体→与 VCU 通信线路。"},
+lkBms:{name:"BMS（连接）",desc:"与 VCU 经 CAN 通信：电能需求下行，电量/温度/电压/电流反馈上行。",prin:"部分车型总负继电器由 VCU 控制，BMS 通信与总负回路共同决定能否上高压。",fault:"连接故障→车辆无法启动。检修：BMS 与通信线路→总负继电器及其电路。"},
+lkHvBox:{name:"高压控制盒（连接）",desc:"内含快充继电器、PTC 控制器等；VCU 32 空调继电器控制、21 冷暖模式、24 风速挡位、47/31 快充回路控制、CAN 7/8（图7-11）。",prin:"VCU 经硬线+CAN 控制盒内继电器与 PTC 控制器，实现快充/采暖/空调支路通断。",fault:"连接故障→对应功能丧失。检修：继电器/熔断器→盒与 VCU 连接电路。"},
+lkComp:{name:"压缩机控制器（连接）",desc:"接收 VCU 温度信号与 CAN-H/L 指令；高压经 FU6 供入，驱动压缩机 M（图7-12）。",prin:"VCU 处理空调面板风速/A/C/冷暖模式信号后经 CAN 控制压缩机控制器运行。",fault:"连接故障→压缩机不启动、空调不制冷。检修：控制器/压缩机及电路→与 VCU 的 CAN 连接。"}};
+var VCU_LINK_IDS=["lkGear","lkPedal","lkBrake","lkObc","lkDcdc","lkMcu","lkBms","lkHvBox","lkComp"];
+var VCU_LINK_KIND={lkGear:"io",lkPedal:"io",lkBrake:"io",lkObc:"can",lkDcdc:"io",lkMcu:"can",lkBms:"can",lkHvBox:"io",lkComp:"can"};
 var VCU_STATE_TXT={
 normal:"正常运行：CAN 信号往返正常，VCU 按意图/策略下发指令；高压动力路径与低压供电路径正常。",
 lowbatt:"电量低·能量优化管理：VCU 关闭/限制辅助用电（模型空调/压缩机等辅助节点变暗），电能优先供行驶保证安全（教材7.1.2 第4条）。",
@@ -5768,14 +5851,32 @@ function vcuInit(){
   el.addEventListener("pointerup",up);
   el.addEventListener("pointercancel",up);
   el.addEventListener("wheel",function(e){e.preventDefault();vcu.ctl.radius=Math.max(3,Math.min(24,vcu.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
-  document.getElementById("v3TypeHw").addEventListener("click",function(){this.classList.add("on");document.getElementById("v3TypeSys").classList.remove("on");vcuBuild("hw");document.getElementById("v3Info").textContent="VCU 硬件：壳体/上盖密封/控制板/主芯片/CAN 收发器/电源模块/插接件A（输入输出）/插接件B（CAN+供电）/安装耳。点击部件看讲解。";});
-  document.getElementById("v3TypeSys").addEventListener("click",function(){this.classList.add("on");document.getElementById("v3TypeHw").classList.remove("on");vcuBuild("sys");document.getElementById("v3Info").textContent="整车控制拓扑：VCU 居中；绿=CAN（光点往返）、橙=高压动力（电池→MCU）、红=低压（DC/DC→12V→VCU）。切换状况看能量优化/跛行/CAN 故障演示。";});
+  function vcuTypeBtn(id,type,txt){
+    document.getElementById(id).addEventListener("click",function(){
+      ["v3TypeHw","v3TypeSys","v3TypeLink"].forEach(function(x){document.getElementById(x).classList.remove("on");});
+      this.classList.add("on");
+      document.getElementById("v3State").style.display=(type==="link")?"none":"";
+      document.getElementById("v3LinkState").style.display=(type==="link")?"":"none";
+      vcuBuild(type);
+      document.getElementById("v3Info").textContent=txt;
+    });
+  }
+  vcuTypeBtn("v3TypeHw","hw","VCU 硬件：壳体/上盖密封/控制板/主芯片/CAN 收发器/电源模块/插接件A（输入输出）/插接件B（CAN+供电）/安装耳。点击部件看讲解。");
+  vcuTypeBtn("v3TypeSys","sys","整车控制拓扑：VCU 居中；绿=CAN（光点往返）、橙=高压动力（电池→MCU）、红=低压（DC/DC→12V→VCU）。切换状况看能量优化/跛行/CAN 故障演示。");
+  vcuTypeBtn("v3TypeLink","link","VCU 连接系统：九类连接对象环布（绿=CAN、灰=硬线信号/使能）。下拉选择连接故障：该线路红闪、信号光点停止、节点报警，信息栏给出症状与检修顺序。");
+  document.getElementById("v3LinkState").addEventListener("change",function(e){
+    vcu.linkState=e.target.value;
+    if(vcu.linkState==="normal"){document.getElementById("v3Info").textContent="连接正常：九类连接信号往返正常。选择某一连接故障查看中断演示与检修顺序。";}
+    else{var inf=VCU_POP[vcu.linkState];document.getElementById("v3Info").textContent="【"+inf.name+"连接故障】症状与检修："+inf.fault;}
+  });
   document.getElementById("v3Run").addEventListener("click",function(){vcu.run=!vcu.run;this.classList.toggle("on",vcu.run);this.textContent=vcu.run?"运行":"停止";});
   document.getElementById("v3State").addEventListener("change",function(e){vcu.state=e.target.value;document.getElementById("v3Info").textContent=VCU_STATE_TXT[vcu.state];});
   document.getElementById("v3Explode").addEventListener("input",function(e){vcu.explode=e.target.value/100;});
   document.getElementById("v3Shell").addEventListener("input",function(e){vcu.shellOp=e.target.value/100;});
   document.getElementById("v3PopClose").addEventListener("click",function(){document.getElementById("v3Pop").style.display="none";});
   vcuSys2d();vcuHw2d();
+  document.getElementById("vcuLinkSel").addEventListener("change",function(e){vcuLink2dDraw(e.target.value);});
+  vcuLink2dDraw("gear");
 }
 function vcuBuild(type){
   vcu.type=type;
@@ -5846,6 +5947,32 @@ function vcuBuild(type){
     link("sysDcdc","sys12v",0xe33b3b,"lv");
     link("sys12v","sysVcu",0xe33b3b,"lv");
   }
+  if(type==="link"){
+    var g0=grp("sysVcu");
+    bx(g0,0.9,0.35,0.7,0xc98a8a,0,0.4,0);
+    VCU_LINK_IDS.forEach(function(id,i){
+      var a=i/VCU_LINK_IDS.length*2*Math.PI-Math.PI/2;
+      var px=3.4*Math.cos(a),pz=3.4*Math.sin(a);
+      var g=grp(id);
+      var m=bx(g,0.62,0.32,0.46,(VCU_LINK_KIND[id]==="can")?0x35c46f:0x4a5a74,px,0.2,pz);
+      vcu.nodes.push({id:id,mat:m.material,aux:false,base:(VCU_LINK_KIND[id]==="can")?0x35c46f:0x4a5a74});
+      var kind=VCU_LINK_KIND[id];
+      var color=(kind==="can")?0x35c46f:0x8fa0bf;
+      var len=Math.hypot(px,pz);
+      var lm=mat(color);
+      var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,len,8),lm);
+      mesh.position.set(px/2,0.3,pz/2);
+      mesh.lookAt(px,0.3,pz);mesh.rotateX(Math.PI/2);
+      vcu.scene.add(mesh);vcu.extra.push(mesh);
+      var dots=[];
+      for(var d=0;d<3;d++){
+        var dm=new THREE.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:0.8});
+        var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),dm);
+        dot.userData.phase=d/3;vcu.scene.add(dot);vcu.extra.push(dot);dots.push(dot);
+      }
+      vcu.links.push({a:[0,0.4,0],b:[px,0.2,pz],kind:kind,mat:lm,dots:dots,id:id});
+    });
+  }
   for(var gk in vcu.groups)vcu.groups[gk].userData.base=vcu.groups[gk].position.clone();
 }
 function vcuPick(e){
@@ -5884,7 +6011,7 @@ function vcuTick(now){
       else if(vcu.run)m.emissive.setRGB(0.05,0.2+0.1*Math.sin(t*5),0.08);
       else m.emissive.setRGB(0,0,0);
     });
-  }else{
+  }else if(vcu.type==="sys"){
     var canOn=vcu.run&&vcu.state!=="canfail";
     var slow=(vcu.state==="limp")?0.35:1;
     vcu.links.forEach(function(lk){
@@ -5908,6 +6035,25 @@ function vcuTick(now){
     });
     var stS="拓扑：CAN 光点往返=信息反馈/指令下发 · 橙=高压动力 · 红=低压供电"+(vcu.state==="lowbatt"?" · 辅助节点变暗=能量优化关闭辅助用电":"")+(vcu.state==="limp"?" · 动力光点变慢=跛行限功率":"")+(vcu.state==="canfail"?" · CAN 光点停止/线路红闪=通信故障":"");
     if(stS!==vcu.lastTxt){vcu.lastTxt=stS;document.getElementById("v3Info").textContent=stS;}
+  }else if(vcu.type==="link"){
+    var failId=vcu.linkState||"normal";
+    vcu.links.forEach(function(lk){
+      var bad=(lk.id===failId);
+      var on=vcu.run&&!bad;
+      if(bad)lk.mat.emissive.setRGB(0.45+0.3*Math.sin(t*8),0.02,0.02);
+      else lk.mat.emissive.setRGB(0,0,0);
+      lk.dots.forEach(function(dot){
+        dot.visible=on;
+        if(!on)return;
+        var frac=(t*0.3+dot.userData.phase)%1;
+        if(lk.kind==="can"&&dot.userData.phase>0.5)frac=1-frac;
+        dot.position.set(lk.a[0]+(lk.b[0]-lk.a[0])*frac,lk.a[1]+(lk.b[1]-lk.a[1])*frac+0.12,lk.a[2]+(lk.b[2]-lk.a[2])*frac);
+      });
+    });
+    vcu.nodes.forEach(function(nd){
+      if(nd.id===failId)nd.mat.emissive.setRGB(0.5+0.35*Math.sin(t*8),0.04,0.02);
+      else nd.mat.emissive.setRGB(0,0,0);
+    });
   }
   var c=vcu.ctl;
   vcu.camera.position.set(c.radius*Math.sin(c.phi)*Math.sin(c.theta),c.radius*Math.cos(c.phi),c.radius*Math.sin(c.phi)*Math.cos(c.theta));
@@ -6027,6 +6173,141 @@ function vcuHw2d(){
   txt(750,260,"层序：上盖→密封圈→控制板（芯片/CAN/电源）→壳体底；插接件侧出","#8fa0bf",11);
   txt(250,360,"安装耳两侧 · 螺栓对角紧固保证密封","#8fa0bf",11);
   txt(750,300,"检修：供电/搭铁→CAN 差分与终端电阻→插接件密封→读码/刷写","#8fa0bf",11);
+}
+function vcuLink2dDraw(kind){
+  var svg=document.getElementById("vcuLinkSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s2,c,size,anchor){var t=svgEl("text",{x:x,y:y,"text-anchor":anchor||"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  function path(d,c,w){svgEl("path",{d:d,fill:"none",stroke:c||"#8fa0bf","stroke-width":w||2},root);}
+  function box(id,x,y,w,hh,label,fill,info){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:6,fill:fill||"#1c2536",stroke:"#8b93a5","stroke-width":2},g);
+    if(label){var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);t.textContent=label;}
+    if(info)g.addEventListener("click",function(){document.getElementById("vcuLinkInfo").textContent=info;});
+    return g;
+  }
+  function pin(x,y,label,c){svgEl("circle",{cx:x,cy:y,r:3.5,fill:"none",stroke:c||"#e8b36a","stroke-width":1.5},root);txt(x,y-8,label,c||"#e8b36a",10);}
+  var RED="#e33b3b",BLK="#8fa0bf",GRN="#35c46f",ORG="#ff7a1a";
+  if(kind==="gear"){
+    box("lkVcu",60,120,180,170,"VCU","#4a3a6a","【VCU】82/90/83/91 接收挡位四路信号；检修顺序：信号正常值→通信线（红）→电源电路（黑）。");
+    box("lkGear",600,120,160,170,"挡位传感器","#5a3a4a","【挡位传感器】引脚5/4/3/2=信号1~4，8=电源+，1=电源−；参考值见表7-14（右侧）。");
+    var ys=[150,195,240,285],vp=[82,90,83,91],sp=[5,4,3,2];
+    for(var i=0;i<4;i++){
+      pin(240,ys[i],vp[i]);pin(600,ys[i],sp[i]);
+      path("M240 "+ys[i]+"L600 "+ys[i],RED,2);
+      txt(420,ys[i]-6,"信号"+(i+1),RED,10);
+    }
+    pin(680,120,"8");pin(680,290,"1");
+    path("M680 120L680 60L940 60",BLK,2);txt(950,64,"+",BLK,12);
+    path("M680 290L680 370L940 370",BLK,2);txt(950,374,"−",BLK,12);
+    txt(830,120,"表7-14 输出信号电压(V)","#e8b36a",12);
+    txt(830,145,"挡位  信号1 信号2 信号3 信号4","#8fa0bf",11);
+    txt(830,170,"R     0.3   4.5   4.5   0.3","#c6d2e8",11);
+    txt(830,195,"N     0.3   4.5   0.3   4.5","#c6d2e8",11);
+    txt(830,220,"D     4.5   0.3   4.5   0.3","#c6d2e8",11);
+    txt(500,415,"图7-6：红=通信/信号线 · 黑=电源电路 · 点击部件看检修要点","#8fa0bf",11);
+  }else if(kind==="pedal"){
+    box("lkVcu",300,40,400,60,"VCU","#4a3a6a","【VCU】6/53/25/52=两路电源与搭铁，9/28=两路信号V；检修：信号范围→通信线9-2/28-1（黑）→电源（红）。");
+    box("lkPedal",300,230,400,140,"加速踏板位置传感器","#5a3a4a","【加速踏板位置传感器】双电位计：4(+)/2(V)/3(−)与6(+)/1(V)/5(−)；表7-15：0~100% 时 4/3=0.74~4.8V、6/5=0.37~2.4V。");
+    var xs=[340,400,460,540,600,660],vp2=[6,9,53,25,28,52],sp2=[4,2,3,6,1,5],lab2=["+","V","−","+","V","−"];
+    for(var j=0;j<6;j++){
+      pin(xs[j],100,vp2[j]);pin(xs[j],230,sp2[j]);
+      var isSig=(lab2[j]==="V");
+      path("M"+xs[j]+" 100L"+xs[j]+" 230",isSig?BLK:RED,2);
+      txt(xs[j],222,lab2[j],isSig?BLK:RED,10);
+    }
+    svgEl("rect",{x:332,y:260,width:16,height:60,fill:"none",stroke:"#c6d2e8","stroke-width":1.5},root);
+    svgEl("rect",{x:532,y:260,width:16,height:60,fill:"none",stroke:"#c6d2e8","stroke-width":1.5},root);
+    path("M348 290L400 290",BLK,1.5);path("M548 290L600 290",BLK,1.5);
+    txt(500,395,"表7-15：踏板0~100% · 端子4(+)/3(−)=0.74~4.8V · 端子6(+)/5(−)=0.37~2.4V（两路约2倍互校）","#e8b36a",11);
+    txt(500,415,"图7-7：红=电源电路 · 黑=通信线(9-2、28-1) · 点击部件看检修要点","#8fa0bf",11);
+  }else if(kind==="brake"){
+    box("lkFuse",60,170,120,70,"熔断器","#3a3a4a","【熔断器】制动踏板开关供电保护；电流超规定值熔体熔断断开电路。");
+    box("lkBrake",300,120,240,170,"制动踏板开关","#5a3a4a","【制动踏板开关】常开+常闭两组开关：踩下踏板状态翻转输出不同电压，VCU 据此判断制动/减速意图；连接故障车辆不能制动。");
+    box("lkVcu",700,150,220,110,"整车控制器（VCU）","#4a3a6a","【VCU】接收常开/常闭两路电压变化判断制动意图；检修：供电线束→开关至VCU线束→温度执行器插接件对地短路→开关插接件对电源短路。");
+    path("M180 205L300 205",BLK,2);txt(240,197,"供电",BLK,10);
+    path("M340 165L420 150",BLK,2);svgEl("circle",{cx:340,cy:165,r:3,fill:"#c6d2e8"},root);svgEl("circle",{cx:430,cy:165,r:3,fill:"#c6d2e8"},root);path("M430 165L540 165",BLK,2);
+    txt(470,140,"常开开关",BLK,10);
+    path("M340 250L430 250",BLK,2);svgEl("circle",{cx:340,cy:250,r:3,fill:"#c6d2e8"},root);svgEl("circle",{cx:430,cy:250,r:3,fill:"#c6d2e8"},root);path("M430 250L540 250",BLK,2);
+    txt(470,272,"常闭开关",BLK,10);
+    path("M540 165L700 165",RED,2);txt(620,157,"常开信号",RED,10);
+    path("M540 250L700 250",RED,2);txt(620,242,"常闭信号",RED,10);
+    txt(500,415,"图7-8：双开关互校防单路失效 · 点击部件看检修要点","#8fa0bf",11);
+  }else if(kind==="obc"){
+    box("lkSrc",40,140,110,150,"供电设备","#3a3a4a","【供电设备】CC/PE/CP/N/L 接入车载充电机；CC 与 PE 导通是连接确认前提。");
+    box("lkObc",220,140,130,150,"车载充电机","#5a3a4a","【车载充电机】11=连接确认信号→VCU70；15=充电唤醒信号→VCU113；CAN-H/L→VCU108/101。");
+    box("lkVcu",450,140,130,150,"VCU","#4a3a6a","【VCU】收连接确认→向仪表发充电指示；收充电唤醒→限制行驶进入充电模式；45/113/108/101→仪表11/4/9/10。");
+    box("lkCluster",700,140,130,150,"组合仪表","#2e5b3a","【组合仪表】11=充电指示、4=充电唤醒、9/10=CAN-H/L；充电指示灯点亮表示连接确认成功。");
+    var yy=[165,200,235,270];
+    ["CC","PE","CP","N/L"].forEach(function(l,i2){path("M150 "+yy[i2]+"L220 "+yy[i2],BLK,2);txt(185,yy[i2]-6,l,BLK,9);});
+    var ol=[11,15,"H","L"],vl=[70,113,108,101],ll=["连接确认信号","充电唤醒信号","CAN-H","CAN-L"];
+    for(var k=0;k<4;k++){path("M350 "+yy[k]+"L450 "+yy[k],(k<2)?RED:GRN,2);txt(400,yy[k]-6,ll[k],(k<2)?RED:GRN,9);txt(355,yy[k]+12,ol[k], "#e8b36a",9,"start");txt(445,yy[k]+12,vl[k],"#e8b36a",9,"end");}
+    var cl=[45,113,108,101],cr=[11,4,9,10],cll=["充电指示","充电唤醒","CAN-H","CAN-L"];
+    for(var m=0;m<4;m++){path("M580 "+yy[m]+"L700 "+yy[m],(m<2)?RED:GRN,2);txt(640,yy[m]-6,cll[m],(m<2)?RED:GRN,9);txt(585,yy[m]+12,cl[m],"#e8b36a",9,"start");txt(695,yy[m]+12,cr[m],"#e8b36a",9,"end");}
+    txt(500,415,"图7-9：连接故障→充电指示灯不亮、无法充电；检修先 CC/PE 再通信线路 · 点击部件看讲解","#8fa0bf",11);
+  }else if(kind==="dcdc"){
+    path("M400 40L560 40",BLK,2);txt(380,44,"12+",BLK,11);
+    box("lkRelay",400,70,160,110,"继电器","#3a3a4a","【继电器】30=HV+入、87=出至DC/DC A1、86=12+、85=VCU63使能控制；使能接通才吸合供高压。");
+    pin(400,95,"30");pin(560,95,"86");pin(400,155,"87");pin(560,155,"85");
+    path("M300 95L400 95",ORG,3);txt(280,99,"HV+",ORG,11);
+    path("M560 95L560 40",BLK,2);
+    path("M400 155L400 200L480 200L480 220",ORG,3);txt(430,192,"A1",ORG,10);
+    box("lkDcdc",420,220,120,140,"DC/DC 变换器","#5a3a4a","【DC/DC】A1=高压入、A2=故障信号→VCU60；+/−=12V输出至低压蓄电池；HV−底部回路。");
+    box("lkVcu",760,220,140,140,"VCU","#4a3a6a","【VCU】63=使能信号→继电器85；60=故障信号←DC/DC A2；监控DC/DC并接收故障上报。");
+    path("M560 155L680 155L680 250L760 250",ORG,2);txt(700,242,"使能信号 63",ORG,10);
+    path("M540 300L760 300",RED,2);txt(650,292,"故障信号 60",RED,10);txt(545,312,"A2","#e8b36a",9,"start");
+    box("lk12v",120,240,120,100,"低压蓄电池","#2e5b3a","【低压蓄电池】DC/DC 12V输出充电对象；连接故障时不充电、故障指示灯亮。");
+    path("M420 265L240 265",RED,2);txt(330,257,"+",RED,10);
+    path("M420 315L240 315",BLK,2);txt(330,307,"−",BLK,10);
+    path("M480 360L480 400L560 400",ORG,3);txt(580,404,"HV−",ORG,11);
+    txt(500,420,"图7-10：使能→继电器吸合→高压入DC/DC→12V充电；故障经A2上报 · 点击部件看讲解","#8fa0bf",11);
+  }else if(kind==="hvbox"){
+    svgEl("rect",{x:60,y:50,width:14,height:44,fill:"none",stroke:"#c6d2e8","stroke-width":2},root);txt(67,42,"FU15","#c6d2e8",10);
+    path("M67 94L67 160",BLK,2);
+    box("lkPort",140,50,140,50,"快充接口","#2e5b3a","【快充接口】经FU15与快充继电器接动力电池快充正/负；检修先查熔断器与继电器。");
+    path("M210 100L210 160",ORG,3);
+    box("lkHvBox",140,160,420,140,"高压控制盒","#5a3a4a","【高压控制盒】内含快充继电器（1+/2−、GA1/GBL/3−/GB/GA）与PTC控制器（10/9温度传感器、4/5空调继电器控制）；CAN 7/8 对外通信。");
+    svgEl("rect",{x:160,y:190,width:60,height:60,fill:"none",stroke:"#c6d2e8","stroke-width":1.5},root);
+    svgEl("rect",{x:250,y:190,width:60,height:60,fill:"none",stroke:"#c6d2e8","stroke-width":1.5},root);
+    txt(190,262,"快充继电器","#c6d2e8",10);txt(280,262,"快充继电器","#c6d2e8",10);
+    pin(160,180,"1+");pin(190,268,"2−");pin(250,180,"GA1");pin(280,268,"3−");pin(310,180,"GB");
+    box("lkPtcT",380,90,80,40,"PTC温度传感器","#3a3a4a","【PTC温度传感器】接PTC控制器10/9脚，供采暖温度闭环。");
+    path("M400 130L400 160",BLK,2);path("M440 130L440 160",BLK,2);pin(400,168,"10");pin(440,168,"9");
+    txt(480,190,"PTC控制器","#c6d2e8",11);pin(480,210,"4");pin(520,210,"5");
+    box("lkCan",380,330,80,40,"CAN","#2e5b3a","【CAN】高压控制盒7/8脚经CAN与VCU通信。");
+    path("M400 300L400 330",GRN,2);path("M440 300L440 330",GRN,2);pin(400,296,"7");pin(440,296,"8");
+    box("lkVcu",640,160,220,120,"VCU","#4a3a6a","【VCU】32=空调继电器控制信号、21=冷暖模式选择、24=风速控制挡位、47/31=快充回路控制、12+供电；连接故障对应功能丧失。");
+    path("M520 210L640 210",RED,2);txt(580,202,"空调继电器控制 32",RED,9);
+    path("M640 240L600 240L600 120L560 120",BLK,2);txt(600,112,"冷暖模式 21",BLK,9);
+    path("M640 260L620 260L620 130L560 130",BLK,2);txt(620,142,"风速挡位 24",BLK,9);
+    path("M460 350L700 350L700 280",GRN,2);
+    path("M760 280L760 380L340 380L340 300",RED,2);txt(550,372,"快充回路控制 47/31",RED,9);
+    path("M860 220L940 220",BLK,2);txt(950,224,"12+",BLK,11);
+    box("lkBatt",140,360,200,50,"动力电池","#2e5b3a","【动力电池】快充负/快充正经快充继电器接入；检修先继电器/熔断器再连接电路。");
+    path("M190 300L190 360",ORG,3);txt(176,330,"快充负",ORG,9);
+    path("M280 300L280 360",ORG,3);txt(296,330,"快充正",ORG,9);
+    txt(500,420,"图7-11：检修先查继电器/熔断器→盒与VCU连接电路 · 点击部件看讲解","#8fa0bf",11);
+  }else{
+    path("M60 60L700 60",BLK,2);txt(40,64,"+",BLK,11);
+    box("lkPanel",60,140,150,140,"空调控制面板","#5a3a4a","【空调控制面板】输出冷暖模式选择信号、A/C信号、风速控制挡位信号给VCU。");
+    box("lkVcu",330,140,150,140,"VCU","#4a3a6a","【VCU】处理面板三信号→经CAN-H/L与温度信号控制压缩机控制器；下接空调压力开关1/2保护。");
+    box("lkComp",640,140,160,140,"压缩机控制器","#2e5b3a","【压缩机控制器】高压经FU6供入；接收VCU温度信号与CAN指令驱动压缩机M；连接故障→压缩机不启动、空调不制冷。");
+    var sy=[170,210,250],sl=["冷暖模式选择信号","A/C信号","风速控制挡位信号"];
+    for(var q=0;q<3;q++){path("M210 "+sy[q]+"L330 "+sy[q],RED,2);txt(270,sy[q]-6,sl[q],RED,9);}
+    path("M480 170L640 170",RED,2);txt(560,162,"温度信号",RED,9);
+    path("M480 210L640 210",GRN,2);txt(560,202,"CAN-H",GRN,9);
+    path("M480 250L640 250",GRN,2);txt(560,242,"CAN-L",GRN,9);
+    svgEl("rect",{x:700,y:80,width:14,height:40,fill:"none",stroke:"#c6d2e8","stroke-width":2},root);txt(707,72,"FU6","#c6d2e8",10);
+    path("M707 60L707 80",ORG,3);path("M707 120L707 140",ORG,3);txt(760,100,"高压电源",ORG,10);
+    path("M720 280L720 330",ORG,3);
+    svgEl("circle",{cx:720,cy:350,r:20,fill:"#2e5b3a",stroke:"#8b93a5","stroke-width":2},root);
+    txt(720,355,"M","#dfe6f2",12);txt(770,355,"压缩机","#c6d2e8",11);
+    box("lkPs1",360,320,50,50,"压力开关1","#3a3a4a","【空调压力开关1】制冷回路压力保护，异常断开请求停机。");
+    box("lkPs2",430,320,50,50,"压力开关2","#3a3a4a","【空调压力开关2】第二路压力保护，与开关1共同防过压/欠压运行。");
+    path("M385 320L385 280",BLK,2);path("M455 320L455 280",BLK,2);
+    path("M385 370L385 400L455 400L455 370",BLK,2);path("M420 400L420 410",BLK,2);txt(430,414,"−",BLK,11);
+    txt(500,420,"图7-12：检修先控制器/压缩机及电路→与VCU的CAN连接 · 点击部件看讲解","#8fa0bf",11);
+  }
 }
 /* SECTION: cp-guide */
 var CP_STATES=[

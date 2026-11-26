@@ -736,7 +736,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
         <div id="dd2dInfo">点击任一接口查看引脚定义；高压输入端其余引脚为高压互锁短接引脚。</div>
       </div>
       <div class="bmsCard" style="min-width:100%"><h3>高压线束拓扑图（橙色=高压线束 · 点击连线看连接关系与检修要点）</h3>
-        <svg id="harn2dSvg" viewBox="0 0 1000 430"></svg>
+        <svg id="harn2dSvg" viewBox="0 0 1000 460"></svg>
         <div id="harnInfo">高压线束以橙色为主、连接牢固不易损坏；点击橙色连线查看该线束名称与两端部件。</div>
       </div>
       <div class="bmsCard" style="min-width:100%"><h3>高压系统知识点与扩展</h3>
@@ -4220,33 +4220,39 @@ function harn2dBuild(){
     var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},root);
     t.textContent=label;
   }
-  function harness(name,x1,y1,x2,y2,note,extra){
+  function wire(name,pts,note,extra){
     var g=svgEl("g",{"class":"node"},root);
-    svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"#ff7a1a","stroke-width":7,"stroke-linecap":"round",opacity:0.9},g);
-    svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"#ff7a1a","stroke-width":14,opacity:0.001},g);
+    var d=pts.map(function(p,i){return (i?"L":"M")+p[0]+" "+p[1];}).join("");
+    svgEl("path",{d:d,fill:"none",stroke:"#ff7a1a","stroke-width":6,"stroke-linecap":"round","stroke-linejoin":"round",opacity:0.9},g);
+    svgEl("path",{d:d,fill:"none",stroke:"#ff7a1a","stroke-width":16,opacity:0.001},g);
     if(extra)extra(g);
     g.addEventListener("click",function(){document.getElementById("harnInfo").textContent="【"+name+"】"+note;});
     return g;
   }
-  node(40,180,140,60,"动力电池");
-  node(420,170,170,70,"高压控制盒");
-  node(780,60,170,55,"电机控制器 MCU");
-  node(40,50,140,50,"快充接口");
-  node(40,320,140,50,"慢充接口");
-  node(420,330,170,55,"车载充电机 OBC");
-  node(780,300,170,55,"DC/DC 变换器");
-  node(780,190,170,55,"空调压缩机");
-  node(620,250,120,45,"PTC 加热器");
-  harness("动力电池高压线束",180,210,420,205,"连接动力电池与高压控制盒（教材图5-5）：电池电能总入口，两端为动力电池插接件（A负/B正/C、D互锁）。检修：查端子烧蚀与互锁通断、对壳绝缘。");
-  harness("电机控制器线束",590,190,780,90,"连接电机控制器和高压控制盒（教材图5-6）：MCU 直流母线供电通道。检修：核对正负极与互锁、测通断与绝缘。");
-  harness("快充线束",180,75,420,185,"连接快充接口和高压控制盒（教材图5-7）：含接低压线束引脚与车身搭铁线（黑色分支），检修勿遗漏低压与搭铁。",function(g){svgEl("line",{x1:300,y1:130,x2:360,y2:60,stroke:"#30343c","stroke-width":4},g);var t=svgEl("text",{x:380,y:52,fill:"#8fa0bf","font-size":10},g);t.textContent="低压引脚/车身搭铁";});
-  harness("慢充线束",180,345,420,355,"连接慢充接口和车载充电机（教材图5-8）：交流慢充通道，OBC 整流后经高压附件/直流回路入电池。检修：查插接件锁止与密封、线缆磨损。");
-  harness("高压附件线束（总成）·DC/DC",590,225,780,325,"高压附件线束（高压线束总成）之一：连接高压控制盒和 DC/DC 变换器（教材图5-9）。检修：查高压附件插接件 A/G 脚端子与互锁 L 脚。");
-  harness("高压附件线束（总成）·压缩机",590,210,780,215,"高压附件线束之一：连接高压控制盒和空调压缩机（C 正/H 负）。检修：查端子温升、压缩机绝缘。");
-  harness("高压附件线束（总成）·PTC",560,240,620,270,"高压附件线束之一：连接高压控制盒和 PTC 加热器（B 正/D、J 负分组）。检修：查分组端子与 PTC 控制器 CAN/温度采样。");
-  harness("高压附件线束（总成）·OBC",505,240,505,330,"高压附件线束之一：连接高压控制盒和车载充电机（E 正/F 负）。检修：查 OBC 侧端子与互锁。");
-  var lg=svgEl("text",{x:500,y:415,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
-  lg.textContent="橙色粗线=高压线束（以橙色为主、连接牢固不易损坏）· 黑色细线=低压/搭铁分支 · 点击连线看连接关系";
+  /* 节点三列布局：左=充电口/电池，中=高压控制盒/OBC，右=MCU/压缩机/PTC/DC-DC；列间留正交走线通道 */
+  node(40,40,140,50,"快充接口");
+  node(40,190,140,60,"动力电池");
+  node(40,340,140,50,"慢充接口");
+  node(430,180,170,70,"高压控制盒");
+  node(430,340,170,50,"车载充电机 OBC");
+  node(800,40,170,55,"电机控制器 MCU");
+  node(800,150,170,55,"空调压缩机");
+  node(800,260,170,55,"PTC 加热器");
+  node(800,370,170,55,"DC/DC 变换器");
+  wire("动力电池高压线束",[[180,220],[430,220]],"连接动力电池与高压控制盒（教材图5-5）：电池电能总入口，两端为动力电池插接件（A负/B正/C、D互锁）。检修：查端子烧蚀与互锁通断、对壳绝缘。");
+  wire("快充线束",[[180,65],[300,65],[300,190],[430,190]],"连接快充接口和高压控制盒（教材图5-7）：含接低压线束引脚与车身搭铁线（黑色分支），检修勿遗漏低压与搭铁。",function(g){
+    svgEl("path",{d:"M300 120L350 80",fill:"none",stroke:"#30343c","stroke-width":4},g);
+    var t=svgEl("text",{x:356,y:76,fill:"#8fa0bf","font-size":10},g);
+    t.textContent="低压引脚/车身搭铁";
+  });
+  wire("慢充线束",[[180,365],[430,365]],"连接慢充接口和车载充电机（教材图5-8）：交流慢充通道，OBC 整流后经高压附件/直流回路入电池。检修：查插接件锁止与密封、线缆磨损。");
+  wire("高压附件线束（总成）·OBC",[[515,250],[515,340]],"高压附件线束之一：连接高压控制盒和车载充电机（E 正/F 负）。检修：查 OBC 侧端子与互锁。");
+  wire("电机控制器线束",[[600,190],[660,190],[660,67],[800,67]],"连接电机控制器和高压控制盒（教材图5-6）：MCU 直流母线供电通道。检修：核对正负极与互锁、测通断与绝缘。");
+  wire("高压附件线束（总成）·压缩机",[[600,205],[700,205],[700,177],[800,177]],"高压附件线束之一：连接高压控制盒和空调压缩机（C 正/H 负）。检修：查端子温升、压缩机绝缘。");
+  wire("高压附件线束（总成）·PTC",[[600,220],[780,220],[780,287],[800,287]],"高压附件线束之一：连接高压控制盒和 PTC 加热器（B 正/D、J 负分组）。检修：查分组端子与 PTC 控制器 CAN/温度采样。");
+  wire("高压附件线束（总成）·DC/DC",[[600,235],[740,235],[740,397],[800,397]],"高压附件线束（高压线束总成）之一：连接高压控制盒和 DC/DC 变换器（教材图5-9）。检修：查高压附件插接件 A/G 脚端子与互锁 L 脚。");
+  var lg=svgEl("text",{x:500,y:448,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
+  lg.textContent="橙色粗线=高压线束（以橙色为主、连接牢固不易损坏）· 黑色细线=低压/搭铁分支 · 正交走线无遮挡 · 点击连线看连接关系";
 }
 /* SECTION: cp-guide */
 var CP_STATES=[

@@ -4118,6 +4118,7 @@ function hvsInit(){
 function hvsBuild(type){
   hvs.type=type;
   for(var k in hvs.groups)hvs.scene.remove(hvs.groups[k]);
+  (hvs.extra||[]).forEach(function(o){hvs.scene.remove(o);});hvs.extra=[];
   hvs.groups={};hvs.pick=[];hvs.fuseMats=[];hvs.connMats=[];hvs.outMats=[];hvs.flow=[];
   function grp(id){var g=new THREE.Group();g.userData.mid=id;hvs.groups[id]=g;hvs.scene.add(g);return g;}
   function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);hvs.pick.push(mesh);return mesh;}
@@ -4175,7 +4176,7 @@ function hvsBuild(type){
     for(var d=0;d<6;d++){
       var dm=new THREE.MeshStandardMaterial({color:0xe8b36a,emissive:0xe8b36a,emissiveIntensity:0.8,roughness:0.4});
       var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),dm);
-      dot.userData.phase=d/6;hvs.scene.add(dot);hvs.flow.push(dot);
+      dot.userData.phase=d/6;hvs.scene.add(dot);hvs.flow.push(dot);(hvs.extra=hvs.extra||[]).push(dot);
     }
   }
   for(var gk in hvs.groups)hvs.groups[gk].userData.base=hvs.groups[gk].position.clone();
@@ -4447,6 +4448,7 @@ function brkInit(){
 }
 function brkBuild(type){
   brk.type=type;
+  (brk.extra||[]).forEach(function(o){brk.scene.remove(o);});brk.extra=[];
   for(var k in brk.groups)brk.scene.remove(brk.groups[k]);
   brk.groups={};brk.pick=[];brk.padMats=[];brk.padMeshes=[];brk.shoeMeshes=[];brk.flow=[];brk.pistonMesh=null;brk.impeller=null;brk.alarmMat=null;brk.boosterMat=null;brk.discGrp=null;brk.drumGrp=null;brk.shellMat=null;
   brk.spd=2;brk.clamp=0;brk.vac=0.8;brk.pumpOn=false;
@@ -4496,11 +4498,11 @@ function brkBuild(type){
     g3=grp("vacAlarm");var am=bx(g3,0.22,0.28,0.15,0xe8b36a,-0.6,-1.0,0.5);brk.alarmMat=am.material;
     /* 管路 */
     var pipeM=mat(0x33405e);
-    function pipe(x1,y1,z1,x2,y2,z2){var len=Math.hypot(x2-x1,y2-y1,z2-z1);var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,len,10),pipeM);mesh.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);mesh.lookAt(x2,y2,z2);mesh.rotateX(Math.PI/2);brk.scene.add(mesh);}
+    function pipe(x1,y1,z1,x2,y2,z2){var len=Math.hypot(x2-x1,y2-y1,z2-z1);var mesh=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,len,10),pipeM);mesh.position.set((x1+x2)/2,(y1+y2)/2,(z1+z2)/2);mesh.lookAt(x2,y2,z2);mesh.rotateX(Math.PI/2);brk.scene.add(mesh);(brk.extra=brk.extra||[]).push(mesh);}
     pipe(-0.8,0.5,0,-0.62,0.5,0);pipe(-0.28,0.5,0,0.1,0.5,0);pipe(0.1,0.5,0,0.1,-0.05,0);pipe(0.55,-0.5,0,0.95,-0.5,0);
     for(var d=0;d<6;d++){
       var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),new THREE.MeshStandardMaterial({color:0x7fd6a4,emissive:0x7fd6a4,emissiveIntensity:0.8}));
-      dot.userData.phase=d/6;brk.scene.add(dot);brk.flow.push(dot);
+      dot.userData.phase=d/6;brk.scene.add(dot);brk.flow.push(dot);(brk.extra=brk.extra||[]).push(dot);
     }
   }
   for(var gk in brk.groups)brk.groups[gk].userData.base=brk.groups[gk].position.clone();

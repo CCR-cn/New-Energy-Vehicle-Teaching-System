@@ -18,6 +18,26 @@
 #mcu2dSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
 #mcu2dSvg .node{cursor:pointer}
 #mcu2dInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+/* SECTION: hvs */
+#hvBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+#viewHvs{position:absolute;inset:0;display:none;background:#0e131c;z-index:6;overflow:auto;padding:52px 12px 16px}
+#hv3dHolder{height:340px;border:1px solid #2c3852;border-radius:10px;overflow:hidden;background:#101623;position:relative}
+#hv3dHolder canvas{display:block;touch-action:none}
+#h3Info{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#h3Pop{display:none;position:absolute;right:10px;top:10px;width:min(320px,80%);max-height:calc(100% - 20px);overflow:auto;background:rgba(20,27,42,.97);border:1px solid #ff7a1a66;border-radius:12px;padding:12px;z-index:5}
+#h3Pop h4{font-size:14px;color:#ff9a4d;margin-bottom:6px;padding-right:26px}
+#h3Pop .sec{margin-top:8px}
+#h3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
+#h3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
+#h3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
+#hvs2dSvg,#dd2dSvg,#harn2dSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#hvs2dSvg .node,#dd2dSvg .node,#harn2dSvg .node{cursor:pointer}
+#hvs2dInfo,#dd2dInfo,#harnInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#hvsPinTitle{font-size:13px;color:#ff9a4d;margin:8px 0 4px}
+#hvsPinTable{width:100%;border-collapse:collapse;font-size:12px}
+#hvsPinTable th,#hvsPinTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8}
+#hvsPinTable th{background:#101623;color:#8fa0bf}
+@media (max-width:760px){#viewHvs{padding:44px 8px 12px}}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
 #motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
@@ -216,7 +236,7 @@ body.print-sheet #printSheet{display:block}
 }
 /* 投影高对比：仅改背景/文字，线路规范色保持不变 */
 body.proj{background:#000;color:#fff}
-body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz{background:#000!important;color:#fff}
+body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs{background:#000!important;color:#fff}
 body.proj #notice,body.proj .safeStd,body.proj .diagStd,body.proj .bmsNote,body.proj .thNote{background:#1a1a00;color:#ffd75e}
 body.proj .arch-btn,body.proj button{border-color:#888}
 /* 字号三档 */
@@ -503,6 +523,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
   <button id="bmsBtn">BMS 专题</button>
   <button id="thBtn">热管理</button>
   <button id="motBtn">电机专题</button>
+  <button id="hvBtn">高压专题</button>
   <button id="safeBtn">安全实训</button>
   <button id="diagBtn">诊断训练</button>
   <button id="diagGear" title="教师设置">⚙</button>
@@ -679,6 +700,57 @@ body.fs1 #infoCard h2{font-size:19px!important}
         <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》4.1.2 与图4-12/4-13 整理并扩展；所有参数为教学示意值。</div></div>
       <div class="bmsCard" style="min-width:100%"><h3>PMSM 与 ASM 对比</h3><table id="motCmp"></table>
         <div class="bmsNote">依据 GB/T 18488-2024《电动汽车用驱动电机系统》（2024-05-28 实施）：绕组对机壳冷态绝缘≥20MΩ、耐电压 2U+1000V 1min、电机本体 IP67。本页参数为教学示意值。</div></div>
+    </div>
+  </div>
+  <!-- SECTION: hvsview -->
+  <div id="viewHvs">
+    <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">高压系统构造与检修（教材项目5）</h3><button id="hvsBack">← 返回总览</button></div>
+    <div class="bmsGrid">
+      <div class="bmsCard" style="min-width:100%"><h3>高压部件 3D 结构（拖动旋转 · 点击部件看说明）</h3>
+        <div id="hv3dHolder"><div id="h3Pop"><button id="h3PopClose">×</button><h4 id="h3PopName"></h4><div class="sec"><h5>结构与作用</h5><p id="h3PopDesc"></p></div><div class="sec"><h5>工作原理</h5><p id="h3PopPrin"></p></div><div class="sec"><h5>常见故障与检修</h5><p id="h3PopFault"></p></div><div class="sec"><h5>当前状况提示</h5><p id="h3PopState"></p></div></div></div>
+        <div class="diagBtnRow">
+          <button id="h3TypeB" class="on">高压控制盒</button>
+          <button id="h3TypeD">DC/DC 变换器</button>
+          <button id="h3Run" class="on">运行</button>
+        </div>
+        <select id="h3State">
+          <option value="normal">状况：正常运行</option>
+          <option value="fuse">状况：支路熔断器熔断</option>
+          <option value="hvil">状况：互锁回路开路</option>
+          <option value="nodc">状况：DC/DC 无输出</option>
+        </select>
+        <label style="font-size:12px;color:#9fb0cc;display:block">爆炸分解</label>
+        <input type="range" class="m3Range" id="h3Explode" min="0" max="100" value="0">
+        <label style="font-size:12px;color:#9fb0cc;display:block">壳体不透明度</label>
+        <input type="range" class="m3Range" id="h3Shell" min="0" max="100" value="25">
+        <div id="h3Info">高压控制盒：橙色柱=熔断器支路，绿板=PTC 控制器，橙块=快充继电器；前面板五组插接件对照教材图5-2。DC/DC：黑色鳍片=散热器，前面板四接口对照图5-4，光点=高压→12V 能量流。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>高压控制盒 2D 结构图（俯视+剖面+外部接口 · 对照教材图5-1/5-2 · 点击区域或插接件看讲解/引脚）</h3>
+        <svg id="hvs2dSvg" viewBox="0 0 1000 520"></svg>
+        <div id="hvs2dInfo">点击图中内部构件看讲解；点击右侧任一插接件查看引脚定义表。</div>
+        <div id="hvsPinTitle">高压附件插接件 · 引脚定义</div>
+        <table id="hvsPinTable"></table>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>DC/DC 变换器 2D 结构图（侧视鳍片+外部四接口 · 对照教材图5-3/5-4 · 点击接口看引脚）</h3>
+        <svg id="dd2dSvg" viewBox="0 0 1000 300"></svg>
+        <div id="dd2dInfo">点击任一接口查看引脚定义；高压输入端其余引脚为高压互锁短接引脚。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>高压线束拓扑图（橙色=高压线束 · 点击连线看连接关系与检修要点）</h3>
+        <svg id="harn2dSvg" viewBox="0 0 1000 430"></svg>
+        <div id="harnInfo">高压线束以橙色为主、连接牢固不易损坏；点击橙色连线查看该线束名称与两端部件。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>高压系统知识点与扩展</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>分体式与集成式（相关知识）</h4><p>分体式高压系统：动力电池、高压控制盒、DC/DC 变换器、车载充电机、PTC 加热器、电机控制器、高压线束各自独立存在。集成式：部分高压部件集成在一起，如三合一、四合一、五合一。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>高压控制盒功能与构造（5.1.1）</h4><p>对动力电池储存的电能进行输出及分配，并实现对支路用电器件的切断和保护。内部构件：熔断器、PTC 控制器、快充继电器等（图5-1）。外部：高压附件、动力电池、电机控制器、低压控制、快充五组插接件（图5-2）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>DC/DC 功能与接口（5.1.2）</h4><p>相当于传统燃油汽车的发电机：把动力电池高压直流变换为低压 12V 直流，为低压蓄电池充电和整车低压用电设备供电；效率高、体积小、恶劣环境耐受。外部四接口：高压输入端、低压控制端、低压输出正极、低压输出负极（图5-4）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>高压线束分类（5.1.3）</h4><p>在所有高压部件间传输电流，以橙色为主、连接牢固不易损坏。动力电池高压线束（电池↔高压控制盒）、电机控制器线束（MCU↔高压控制盒）、快充线束（快充接口↔高压控制盒）、慢充线束（慢充接口↔车载充电机）、高压附件线束/总成（高压控制盒↔DC/DC、OBC、空调压缩机、PTC）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：HVIL 高压互锁回路</h4><p>各高压插接件的互锁信号线（如电池/电机控制器插接件 C、D 脚）与盒盖开关（快充插接件 4 脚到盒盖开关）串联成环；任一插接件脱开或盒盖打开→回路开路→整车请求断高压，防止带载插拔拉弧。检修先断低压再验电。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：熔断器与继电器检修</h4><p>熔断器熔断必须先查支路短路/过载根因，再换同规格件，严禁铜丝代替或加大规格；快充继电器查线圈供电（低压控制 1/2/3 脚）与触点烧蚀/粘连；主正/负继电器与预充回路属扩展通用知识：预充完成才闭合主继电器。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>扩展：DC/DC 降压原理</h4><p>高压直流经高频开关全桥+隔离变压器+同步整流降为 12V（示意）；低压控制端 A 脚为使能兼控制电源正极、B 脚电源状态信号输出、C 脚控制电路电源。无输出时先查使能与高压输入/熔断器，再查本体。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>线束与插接件检修要点</h4><p>橙色高压线束禁止私自 splice/剖接、禁止挤压磨损；插接件查锁止机构、密封圈与端子烧蚀退针；断电+放电等待后才允许插拔；兆欧档测线束对壳/对屏蔽层绝缘；快充线束含低压引脚与车身搭铁线，检修勿遗漏。</p></div>
+        </div>
+        <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》项目5（5.1.1~5.1.3、图5-1~5-9）整理并扩展；引脚含义按教材图5-2 原文；所有参数为教学示意值。</div></div>
     </div>
   </div>
   <!-- SECTION: homeview -->
@@ -2531,7 +2603,7 @@ function clsVisit(v){cls.prog.visited[v]=1;clsSave();}
 function clsChapterDone(c){cls.prog.chapters[c]=1;clsSave();}
 var HOME_SECS=[
 {name:"认知篇",items:[["3d","3D 整车总览"],["2d","2D 系统详图"],["cmp","架构对比"]]},
-{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"]]},
+{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"]]},
 {name:"实训篇",items:[["safe","高压安全实训"],["diag","故障诊断训练"]]},
 {name:"考核篇",items:[["quiz","测验考核"]]}
 ];
@@ -2559,7 +2631,7 @@ function clsHomeRender(){
   var vh=document.createElement("h3");vh.textContent="版本说明";ver.appendChild(vh);
   var vd=document.createElement("div");vd.style.cssText="font-size:12px;color:#c6d2e8;line-height:1.9;background:#151c2a;border:1px solid #2c3852;border-radius:12px;padding:12px";
   vd.innerHTML="<b style='color:#fff'>版本 V1.1（P1~P13 + 电机专题/独立3D）</b> · 单文件离线 · Three.js 内嵌 · 体积&lt;1MB<br>"+
-   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
+   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
    "<b style='color:#e8b36a'>教学示意声明：</b>本系统为教学示意级通用构型，不代表任何具体车型实车结构；所有参数、读数、波形、故障码均为教学示意值，非实车诊断依据。<br>"+
    "<b style='color:#e8b36a'>依据标准汇总：</b>GB/T 27930-2023（充电通信）、GB/T 20234.1/.3-2023 与 .2-2015（充电接口）、GB/T 18487.1-2023（传导充电）、GB 18384-2025（电动汽车安全）、GB/T 47439-2026（维修作业安全）、《电动汽车安全指南》（放电等待）。";
   ver.appendChild(vd);b.appendChild(ver);
@@ -2654,7 +2726,11 @@ var QUIZ_BANK=[
 {id:"q18",type:"mc",sys:"safe",arch:"all",chap:0,q:"高压维修作业要求几人协同？",opts:["1人","≥2人且1人监护","3人以上","无要求"],ans:1,why:"GB/T 47439—2026 要求≥2人、1人监护。对应安全实训。"},
 {id:"q19",type:"mc",sys:"hv",arch:"all",chap:1,q:"电机控制器中完成直流→交流逆变的核心功率部件是？",opts:["控制板","IGBT 模块","母线电容","电流传感器"],ans:1,why:"IGBT 模块及驱动板是 MCU 核心，把直流逆变成电压频率可调交流。对应电机专题 MCU 卡。"},
 {id:"q20",type:"tf",sys:"hv",arch:"all",chap:1,q:"电机控制器将驱动电机系统运行状态通过 CAN 总线发送给整车控制器。",ans:true,why:"教材4.1.2：MCU 处理传感器信号并经 CAN 上报 VCU。对应电机专题。"},
-{id:"q21",type:"mc",sys:"hv",arch:"all",chap:1,q:"电机控制器输出到驱动电机的 UVW 高压插接件数量为？",opts:["1 个","2 个","3 个","6 个"],ans:2,why:"U/V/W 三相各一只共 3 个；直流输入为 +/− 2 个。对应电机专题 2D 结构图。"}
+{id:"q21",type:"mc",sys:"hv",arch:"all",chap:1,q:"电机控制器输出到驱动电机的 UVW 高压插接件数量为？",opts:["1 个","2 个","3 个","6 个"],ans:2,why:"U/V/W 三相各一只共 3 个；直流输入为 +/− 2 个。对应电机专题 2D 结构图。"},
+{id:"q22",type:"mc",sys:"hv",arch:"all",chap:1,q:"下列哪项不属于高压控制盒内部构件（教材图5-1）？",opts:["熔断器","PTC 控制器","快充继电器","IGBT 模块"],ans:3,why:"高压控制盒内部为熔断器、PTC 控制器、快充继电器等；IGBT 模块属于电机控制器 MCU。对应高压专题。"},
+{id:"q23",type:"tf",sys:"hv",arch:"all",chap:1,q:"DC/DC 变换器相当于传统燃油汽车的发电机，把动力电池高压直流变换为 12V 低压直流。",ans:true,why:"教材5.1.2：为低压蓄电池充电和整车低压用电设备供电。对应高压专题。"},
+{id:"q24",type:"mc",sys:"hv",arch:"all",chap:1,q:"高压线束的外皮标识颜色以什么为主？",opts:["红色","橙色","蓝色","黄色"],ans:1,why:"教材5.1.3：高压线束以橙色为主，连接牢固不易损坏。对应高压专题拓扑图。"},
+{id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"}
 ];
 var quiz={ready:false,paper:[],idx:0,answers:{},start:0,limit:0,running:false,scores:[],wrong:[],mode:"normal"};
 function quizInit(){
@@ -3853,6 +3929,325 @@ function mot3dTickMcu(now,dt){
   });
   if(m3.waterMat)m3.waterMat.emissive.setRGB(0.02,0.1+0.08*Math.sin(t*3),0.25+0.1*Math.sin(t*3));
 }
+/* SECTION: hvs */
+var HVS_POP={
+hvsShell:{name:"高压控制盒壳体",desc:"铝合金壳体+密封盖与周边螺栓，容纳熔断器/继电器/PTC 控制器并屏蔽电磁干扰。",prin:"壳体兼作防护与散热；盒盖开关串入 HVIL 互锁回路（快充插接件4脚到盒盖开关）。",fault:"密封老化渗水→绝缘故障；盒盖开关失效→互锁误报。检修：查密封面与盒盖开关通断。"},
+hvsFuse:{name:"熔断器（支路保护）",desc:"教材图5-1 橙色柱状件，多路并联排布，各支路（PTC/压缩机/DC/DC/OBC 等）过流时熔断切断。",prin:"支路电流超额定值→熔体发热熔断→切断该支路，保护线束与部件；高压控制盒由此实现支路切断和保护。",fault:"熔断=支路短路/过载的信号。检修：先查根因再换同规格熔断器，严禁加大规格或铜丝代替。"},
+hvsPtc:{name:"PTC 控制器",desc:"教材图5-1 绿色板件，控制 PTC 加热器分组投切与功率（低压控制 6~10 脚：GND/CAN-L/CAN-H/温度传感器±）。",prin:"接收整车采暖需求经 CAN 指令，驱动 PTC A/B 组（高压附件 D/J 脚负极、B 脚正极）分级加热；温度传感器闭环防过热。",fault:"CAN 掉线/温度传感器漂移→不加热或过热保护。检修：查 CAN 终端电阻与传感器阻值、供电搭铁。"},
+hvsFcRelay:{name:"快充继电器",desc:"教材图5-1 剖面橙色块，快充回路通断执行件；线圈由低压控制插接件 1/2/3 脚驱动（线圈正极+正/负继电器线圈控制端）。",prin:"快充握手完成后闭合，把快充接口直流母线接入动力电池回路；充满/故障断开。",fault:"触点烧蚀/粘连、线圈开路→不充电或断不开。检修：查线圈供电与控制信号、触点压降。"},
+hvsMainRelay:{name:"主正/负继电器与预充（扩展）",desc:"扩展通用知识：动力电池主回路通断继电器与预充电阻/预充继电器，教材图5-1 未单列。",prin:"上电先经预充电阻给 MCU 母线电容限流充电，母线电压接近电池电压后闭合主继电器、断开预充，防冲击电流。",fault:"预充电阻烧蚀/主继电器粘连→不上高压或断不开。检修：查预充回路阻值与继电器触点。"},
+hvsConnAcc:{name:"高压附件插接件",desc:"圆形多针（A~L）：A=DC/DC 电源正、B=PTC 电源正、C=空调压缩机电源正、D=PTC A 组负、E=OBC 电源正、F=OBC 电源负、G=DC/DC 电源负、H=压缩机负、J=PTC B 组负、L=互锁信号线、K 空脚。",prin:"高压控制盒向各高压附件分配电能的出口总成；互锁针 L 串入 HVIL 环。",fault:"端子烧蚀/退针→附件不工作；互锁开路→不上高压。检修：对照引脚表测通断与温升。"},
+hvsConnBat:{name:"动力电池插接件",desc:"A=动力电池电源负极、B=正极、C/D=互锁信号线。",prin:"动力电池电能进入高压控制盒的总入口；C/D 互锁针串联进 HVIL 环。",fault:"端子烧蚀、互锁开路→整车不上高压。检修：查端子与互锁通断、对壳绝缘。"},
+hvsConnMcu:{name:"电机控制器插接件",desc:"A=电机控制器电源负极、B=正极、C/D=互锁信号线。",prin:"高压控制盒向 MCU 直流母线供电的出口；与 MCU 侧直流高压插接件对接。",fault:"缺相/端子烧蚀→MCU 报母线欠压；互锁开路→断高压。检修：测通断、绝缘与互锁。"},
+hvsConnLv:{name:"低压控制插接件",desc:"10 针：1=快充继电器线圈正、2=快充负继电器线圈控制、3=快充正继电器线圈控制、4=空调继电器线圈正、5=空调继电器线圈控制、6=PTC 控制器 GND、7=CAN-L、8=CAN-H、9=PTC 温度传感器负、10=温度传感器正。",prin:"整车低压控制与通信入口：继电器线圈驱动、PTC CAN 通信与温度采样均由此进入。",fault:"针脚退针/搭铁不良→继电器不动作、PTC 失联。检修：对照引脚表查供电/控制/CAN。"},
+hvsConnFc:{name:"快充插接件",desc:"橙色 4 针：1=快充接口电源负、2=正极、3=互锁信号线、4=互锁信号线（到盒盖开关）。",prin:"快充接口直流母线经此进入高压控制盒，再经快充继电器到电池；4 脚串盒盖开关实现开盖断高压。",fault:"端子烧蚀→充电中断/发热；盒盖开关回路开路→互锁故障。检修：查端子温升与盒盖开关。"},
+ddBody:{name:"DC/DC 本体与散热鳍片",desc:"教材图5-3 黑色鳍片壳体：内部高频开关+隔离变压器+同步整流电路，鳍片自然/强制风冷散热。",prin:"高压直流→高频逆变→变压器降压→同步整流→12V 直流；效率高、体积小、恶劣环境耐受。",fault:"鳍片堵尘/风扇失效→过温降额；内部电容老化→输出纹波大。检修：清鳍片、查风扇与输出纹波。"},
+ddHvIn:{name:"高压输入端（4 引脚）",desc:"教材图5-4：A=动力电池电源负极、B=正极，其余为高压互锁短接引脚。",prin:"高压直流输入通道；互锁短接引脚把 HVIL 环经本部件串联延续。",fault:"输入熔断/端子烧蚀→无输出；互锁短接片缺失→互锁开路。检修：查输入电压与互锁通断。"},
+ddLvCtl:{name:"低压控制端（3 引脚）",desc:"A=控制电路电源正极兼使能、B=电源状态信号输出、C=控制电路电源。",prin:"A 脚使能电平决定 DC/DC 是否工作；B 脚向整车反馈工作状态；C 脚控制回路供电。",fault:"使能丢失→无输出但本体正常。检修：先查 A/C 供电与使能信号，再判本体。"},
+ddOutP:{name:"低压输出正极（1 引脚）",desc:"单引脚大电流输出正，接低压蓄电池正极/整车低压配电。",prin:"12V 输出正通道，为低压蓄电池充电和低压用电设备供电（相当于发电机输出）。",fault:"端子松动/氧化→充电不足、低压亏电。检修：查端子紧固与压降、输出电流。"},
+ddOutN:{name:"低压输出负极（1 引脚）",desc:"单引脚输出负，接车身搭铁/蓄电池负极。",prin:"12V 回流通道，与车身搭铁构成回路。",fault:"搭铁不良→输出漂移、用电设备工作异常。检修：查搭铁点清洁与紧固、回路压降。"}};
+var HVS_PINS={
+acc:{title:"高压附件插接件",rows:[["A","接 DC/DC 变换器电源正极"],["B","接 PTC 加热器电源正极"],["C","接空调压缩机电源正极"],["D","接 PTC 加热器 A 组负极"],["E","接车载充电机电源正极"],["F","接车载充电机电源负极"],["G","接 DC/DC 变换器电源负极"],["H","接空调压缩机电源负极"],["J","接 PTC 加热器 B 组负极"],["L","接互锁信号线"],["K","空脚"]]},
+bat:{title:"动力电池插接件",rows:[["A","接动力电池电源负极"],["B","接动力电池电源正极"],["C","接互锁信号线"],["D","接互锁信号线"]]},
+mcu:{title:"电机控制器插接件",rows:[["A","接电机控制器电源负极"],["B","接电机控制器电源正极"],["C","接互锁信号线"],["D","接互锁信号线"]]},
+lv:{title:"低压控制插接件",rows:[["1","接快充继电器线圈正极"],["2","接快充负继电器线圈控制端"],["3","接快充正继电器线圈控制端"],["4","接空调继电器线圈正极"],["5","接空调继电器线圈控制端"],["6","接 PTC 控制器 GND"],["7","接 PTC 控制器 CAN-L"],["8","接 PTC 控制器 CAN-H"],["9","接 PTC 温度传感器负极"],["10","接 PTC 温度传感器正极"]]},
+fc:{title:"快充插接件",rows:[["1","接快充接口电源负极"],["2","接快充接口电源正极"],["3","接互锁信号线"],["4","接互锁信号线（到盒盖开关）"]]},
+ddHv:{title:"DC/DC 高压输入端",rows:[["A","接动力电池电源负极"],["B","接动力电池电源正极"],["其余","高压互锁短接引脚"]]},
+ddCtl:{title:"DC/DC 低压控制端",rows:[["A","接控制电路电源正极兼使能"],["B","接电源状态信号输出"],["C","接控制电路电源"]]},
+ddOutP:{title:"DC/DC 低压输出正极",rows:[["1","单引脚：12V 输出正，接低压蓄电池/低压配电"]]},
+ddOutN:{title:"DC/DC 低压输出负极",rows:[["1","单引脚：输出负，接车身搭铁/蓄电池负极"]]}};
+var HVS_STATE_TXT={
+normal:"正常运行：各支路熔断器完好、继电器按指令通断、互锁回路闭合；DC/DC 使能正常输出 12V。",
+fuse:"支路熔断器熔断：某支路（示意第2路）过流熔断，该支路用电器断电（模型该熔断器变暗）。熔断是结果不是根因：先查支路短路/过载，再换同规格件。",
+hvil:"互锁回路开路：某插接件脱开或盒盖打开，互锁信号线环断开（模型插接件红色闪烁），整车请求断高压防带载拉弧。检修：逐段查互锁通断与盒盖开关。",
+nodc:"DC/DC 无输出：能量流光点停止、输出端子熄灭。先查低压控制端 A 使能与 C 供电、高压输入与熔断器，再判本体过温/损坏。"};
+var HVS_OFF_BOX={hvsShell:[0,2.2,0],hvsFuse:[-1.6,0.9,0],hvsPtc:[1.6,0.9,0],hvsFcRelay:[0,0.9,1.3],hvsMainRelay:[0,0.9,-1.3],hvsConnAcc:[0,0,1.6],hvsConnBat:[0,0,1.6],hvsConnMcu:[0,0,1.6],hvsConnLv:[0,0,1.6],hvsConnFc:[0,0,1.6]};
+var HVS_OFF_DD={ddBody:[0,1.7,0],ddHvIn:[-1.8,0,0.6],ddLvCtl:[-0.6,0,1.4],ddOutP:[0.8,0,1.4],ddOutN:[1.8,0,1.4]};
+var hvs={ready:false,type:"box",renderer:null,scene:null,camera:null,groups:{},pick:[],ctl:{theta:0.9,phi:1.1,radius:8},explode:0,shellOp:0.25,shellMat:null,run:true,state:"normal",fuseMats:[],connMats:[],outMats:[],flow:[],last:0,moved:0};
+function hvsInit(){
+  if(hvs.ready)return;
+  var holder=document.getElementById("hv3dHolder");
+  try{hvs.renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){holder.textContent="当前环境不支持 3D。";return;}
+  hvs.ready=true;
+  hvs.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  holder.appendChild(hvs.renderer.domElement);
+  hvs.scene=new THREE.Scene();
+  hvs.scene.background=new THREE.Color(0x101623);
+  hvs.camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+  hvs.scene.add(new THREE.HemisphereLight(0xcfd8e8,0x1a2030,0.95));
+  var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(5,8,6);hvs.scene.add(dl);
+  hvsBuild("box");
+  function fit(){var w=holder.clientWidth,hh=holder.clientHeight;if(w<10||hh<10)return;hvs.renderer.setSize(w,hh);hvs.camera.aspect=w/hh;hvs.camera.updateProjectionMatrix();}
+  fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(holder);
+  var el=hvs.renderer.domElement,pts={},pinch=0;
+  el.addEventListener("pointerdown",function(e){el.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};hvs.moved=0;var v=Object.values(pts);if(v.length===2)pinch=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);});
+  el.addEventListener("pointermove",function(e){var pt=pts[e.pointerId];if(!pt)return;var dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.x=e.clientX;pt.y=e.clientY;hvs.moved+=Math.abs(dx)+Math.abs(dy);var v=Object.values(pts);if(v.length===1){hvs.ctl.theta-=dx*0.006;hvs.ctl.phi=Math.max(0.15,Math.min(2.9,hvs.ctl.phi-dy*0.006));}else if(v.length===2){var d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);if(pinch>0)hvs.ctl.radius=Math.max(3,Math.min(20,hvs.ctl.radius*pinch/d));pinch=d;}});
+  function up(e){var single=Object.keys(pts).length===1;delete pts[e.pointerId];pinch=0;if(single&&hvs.moved<8)hvsPick(e);}
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointercancel",up);
+  el.addEventListener("wheel",function(e){e.preventDefault();hvs.ctl.radius=Math.max(3,Math.min(20,hvs.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
+  document.getElementById("h3TypeB").addEventListener("click",function(){this.classList.add("on");document.getElementById("h3TypeD").classList.remove("on");hvsBuild("box");document.getElementById("h3Info").textContent="高压控制盒：橙色柱=熔断器支路，绿板=PTC 控制器，橙块=快充继电器；前面板五组插接件对照教材图5-2。点击部件看讲解。";});
+  document.getElementById("h3TypeD").addEventListener("click",function(){this.classList.add("on");document.getElementById("h3TypeB").classList.remove("on");hvsBuild("dd");document.getElementById("h3Info").textContent="DC/DC：黑色鳍片=散热器，前面板四接口对照图5-4；光点=高压→12V 能量流。点击接口看引脚与讲解。";});
+  document.getElementById("h3Run").addEventListener("click",function(){hvs.run=!hvs.run;this.classList.toggle("on",hvs.run);this.textContent=hvs.run?"运行":"停止";});
+  document.getElementById("h3State").addEventListener("change",function(e){hvs.state=e.target.value;document.getElementById("h3Info").textContent=HVS_STATE_TXT[hvs.state];});
+  document.getElementById("h3Explode").addEventListener("input",function(e){hvs.explode=e.target.value/100;});
+  document.getElementById("h3Shell").addEventListener("input",function(e){hvs.shellOp=e.target.value/100;});
+  document.getElementById("h3PopClose").addEventListener("click",function(){document.getElementById("h3Pop").style.display="none";});
+  hvs2dBuild();dd2dBuild();harn2dBuild();hvsPins("acc");
+}
+function hvsBuild(type){
+  hvs.type=type;
+  for(var k in hvs.groups)hvs.scene.remove(hvs.groups[k]);
+  hvs.groups={};hvs.pick=[];hvs.fuseMats=[];hvs.connMats=[];hvs.outMats=[];hvs.flow=[];
+  function grp(id){var g=new THREE.Group();g.userData.mid=id;hvs.groups[id]=g;hvs.scene.add(g);return g;}
+  function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);hvs.pick.push(mesh);return mesh;}
+  function bx(g,w,hh,d,color,x,y,z,op){
+    var m=new THREE.MeshStandardMaterial({color:color,roughness:0.45,metalness:0.3,transparent:true,opacity:(op===undefined?1:op)});
+    m.transparent=m.opacity<0.999;m.depthWrite=m.opacity>=0.999;
+    var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);mesh.position.set(x,y,z);return reg(g,mesh);
+  }
+  function cy(g,r,len,color,x,y,z,axis,op){
+    var m=new THREE.MeshStandardMaterial({color:color,roughness:0.4,metalness:0.4,transparent:true,opacity:(op===undefined?1:op)});
+    m.transparent=m.opacity<0.999;m.depthWrite=m.opacity>=0.999;
+    var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,20),m);
+    if(axis==="z")mesh.rotation.x=Math.PI/2;if(axis==="x")mesh.rotation.z=Math.PI/2;
+    mesh.position.set(x,y,z);return reg(g,mesh);
+  }
+  if(type==="box"){
+    var g=grp("hvsShell");
+    var sh=bx(g,3.6,1.3,2.6,0x8b93a5,0,0,0,hvs.shellOp);hvs.shellMat=sh.material;
+    for(var b=0;b<10;b++){var bx2=-1.6+b*0.355;cy(g,0.05,0.1,0x555b66,bx2,0.68,1.2,"y");cy(g,0.05,0.1,0x555b66,bx2,0.68,-1.2,"y");}
+    g=grp("hvsFuse");
+    for(var f=0;f<4;f++){var fm=cy(g,0.09,0.9,0xff7a1a,-1.0,0.15,-0.75+f*0.5,"x");hvs.fuseMats.push(fm.material);cy(g,0.11,0.12,0xb8bec9,-1.45,0.15,-0.75+f*0.5,"x");cy(g,0.11,0.12,0xb8bec9,-0.55,0.15,-0.75+f*0.5,"x");}
+    g=grp("hvsPtc");bx(g,1.2,0.08,1.6,0x2e8b57,0.9,0.3,0);bx(g,0.3,0.08,0.3,0x30343c,0.7,0.36,0.3);bx(g,0.25,0.06,0.25,0x30343c,1.2,0.35,-0.3);
+    g=grp("hvsFcRelay");bx(g,0.7,0.5,0.5,0xff7a1a,0.2,-0.2,0.6);
+    g=grp("hvsMainRelay");bx(g,0.6,0.45,0.4,0x555b66,0.0,-0.2,-0.6);bx(g,0.6,0.45,0.4,0x555b66,0.7,-0.2,-0.6);
+    g=grp("hvsConnAcc");
+    var ac=cy(g,0.3,0.3,0x8b93a5,-1.2,0.1,1.45,"z");hvs.connMats.push(ac.material);
+    for(var p=0;p<12;p++){var pa=p/12*2*Math.PI;cy(g,0.03,0.34,0xe8b36a,-1.2+Math.cos(pa)*0.18,0.1+Math.sin(pa)*0.18,1.47,"z");}
+    g=grp("hvsConnBat");
+    var bc=cy(g,0.22,0.3,0x8b93a5,-0.4,-0.2,1.45,"z");hvs.connMats.push(bc.material);
+    cy(g,0.06,0.34,0xe33b3b,-0.47,-0.13,1.47,"z");cy(g,0.06,0.34,0x30343c,-0.33,-0.13,1.47,"z");cy(g,0.03,0.34,0x35c46f,-0.47,-0.28,1.47,"z");cy(g,0.03,0.34,0x35c46f,-0.33,-0.28,1.47,"z");
+    g=grp("hvsConnMcu");
+    var mc=cy(g,0.22,0.3,0x8b93a5,0.3,-0.2,1.45,"z");hvs.connMats.push(mc.material);
+    cy(g,0.06,0.34,0x30343c,0.23,-0.13,1.47,"z");cy(g,0.06,0.34,0xe33b3b,0.37,-0.13,1.47,"z");cy(g,0.03,0.34,0x35c46f,0.23,-0.28,1.47,"z");cy(g,0.03,0.34,0x35c46f,0.37,-0.28,1.47,"z");
+    g=grp("hvsConnLv");
+    var lc=bx(g,0.5,0.25,0.2,0x30343c,0.9,0.35,1.45);hvs.connMats.push(lc.material);
+    for(var q=0;q<10;q++){cy(g,0.015,0.24,0xe8b36a,0.7+ (q%5)*0.1,0.4-(Math.floor(q/5))*0.1,1.47,"z");}
+    g=grp("hvsConnFc");
+    var fc=bx(g,0.5,0.3,0.25,0xff7a1a,1.4,-0.2,1.45);hvs.connMats.push(fc.material);
+    cy(g,0.06,0.29,0x30343c,1.3,-0.2,1.47,"z");cy(g,0.06,0.29,0xe33b3b,1.5,-0.2,1.47,"z");cy(g,0.025,0.29,0x35c46f,1.3,-0.32,1.47,"z");cy(g,0.025,0.29,0x35c46f,1.5,-0.32,1.47,"z");
+  }else{
+    var g2=grp("ddBody");
+    var bd=bx(g2,3.2,1.0,1.6,0x23272f,0,0,0);hvs.shellMat=bd.material;bd.material.opacity=1;bd.material.transparent=false;bd.material.depthWrite=true;
+    for(var i=0;i<24;i++){bx(g2,0.06,0.5,1.6,0x23272f,-1.5+i*0.13,0.75,0);}
+    bx(g2,3.6,0.15,1.8,0x30343c,0,-0.6,0);
+    g2=grp("ddHvIn");
+    var hv=cy(g2,0.22,0.3,0x8b93a5,-1.2,0,0.95,"z");hvs.connMats.push(hv.material);
+    cy(g2,0.06,0.34,0x30343c,-1.28,0.06,0.97,"z");cy(g2,0.06,0.34,0xe33b3b,-1.12,0.06,0.97,"z");cy(g2,0.03,0.34,0x35c46f,-1.28,-0.09,0.97,"z");cy(g2,0.03,0.34,0x35c46f,-1.12,-0.09,0.97,"z");
+    g2=grp("ddLvCtl");
+    var lc2=bx(g2,0.35,0.25,0.2,0x30343c,-0.4,0,0.95);hvs.connMats.push(lc2.material);
+    cy(g2,0.02,0.24,0xe8b36a,-0.5,0.05,0.97,"z");cy(g2,0.02,0.24,0xe8b36a,-0.4,0.05,0.97,"z");cy(g2,0.02,0.24,0xe8b36a,-0.3,0.05,0.97,"z");
+    g2=grp("ddOutP");
+    var op=cy(g2,0.16,0.3,0xe33b3b,0.5,0,0.95,"z");hvs.outMats.push(op.material);
+    g2=grp("ddOutN");
+    var on=cy(g2,0.16,0.3,0x30343c,1.2,0,0.95,"z");hvs.outMats.push(on.material);
+    for(var d=0;d<6;d++){
+      var dm=new THREE.MeshStandardMaterial({color:0xe8b36a,emissive:0xe8b36a,emissiveIntensity:0.8,roughness:0.4});
+      var dot=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,10),dm);
+      dot.userData.phase=d/6;hvs.scene.add(dot);hvs.flow.push(dot);
+    }
+  }
+  for(var gk in hvs.groups)hvs.groups[gk].userData.base=hvs.groups[gk].position.clone();
+}
+function hvsPick(e){
+  var el=hvs.renderer.domElement,rect=el.getBoundingClientRect();
+  var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(nd,hvs.camera);
+  var hits=rc.intersectObjects(hvs.pick,false);
+  var pop=document.getElementById("h3Pop");
+  if(!hits.length){pop.style.display="none";return;}
+  var info=HVS_POP[hits[0].object.userData.mid];
+  if(!info){pop.style.display="none";return;}
+  document.getElementById("h3PopName").textContent=info.name;
+  document.getElementById("h3PopDesc").textContent=info.desc;
+  document.getElementById("h3PopPrin").textContent=info.prin;
+  document.getElementById("h3PopFault").textContent=info.fault;
+  var stTxt="当前状况："+document.getElementById("h3State").selectedOptions[0].textContent+"。";
+  if(hvs.state!=="normal")stTxt+=HVS_STATE_TXT[hvs.state];
+  document.getElementById("h3PopState").textContent=stTxt;
+  pop.style.display="block";
+  document.getElementById("h3Info").textContent="【"+info.name+"】"+info.desc;
+}
+function hvsTick(now){
+  if(!hvs.ready)return;
+  var dt=Math.min(0.1,(now-(hvs.last||now))/1000);hvs.last=now;
+  var t=now/1000;
+  var OFF=(hvs.type==="box")?HVS_OFF_BOX:HVS_OFF_DD;
+  for(var k in hvs.groups){var o=OFF[k]||[0,0,0];hvs.groups[k].position.set(o[0]*hvs.explode,o[1]*hvs.explode,o[2]*hvs.explode);}
+  if(hvs.shellMat&&hvs.type==="box"){hvs.shellMat.opacity=hvs.shellOp;hvs.shellMat.transparent=hvs.shellOp<0.999;hvs.shellMat.depthWrite=hvs.shellOp>=0.999;}
+  if(hvs.type==="box"){
+    hvs.fuseMats.forEach(function(m,i){
+      if(hvs.state==="fuse"&&i===1){m.color.setHex(0x30343c);m.emissive.setRGB(0,0,0);}
+      else{m.color.setHex(0xff7a1a);var v=(hvs.run&&hvs.state!=="hvil")?(0.18+0.12*Math.sin(t*3+i)):0.02;m.emissive.setRGB(v,v*0.4,0.02);}
+    });
+    hvs.connMats.forEach(function(m){
+      if(hvs.state==="hvil")m.emissive.setRGB(0.4+0.3*Math.sin(t*8),0.03,0.02);
+      else m.emissive.setRGB(0,0,0);
+    });
+  }else{
+    var active=hvs.run&&hvs.state!=="nodc";
+    hvs.flow.forEach(function(dot){
+      dot.visible=active;
+      if(!active)return;
+      var frac=(t*0.35+dot.userData.phase)%1;
+      dot.position.set(-2.0+frac*4.0,0.0,0.0);
+      dot.material.color.setHex(frac<0.5?0xff7a1a:0xe33b3b);
+      dot.material.emissive.setHex(frac<0.5?0xff7a1a:0xe33b3b);
+    });
+    hvs.outMats.forEach(function(m){m.emissive.setRGB(active?0.25:0,active?0.05:0,active?0.02:0);});
+    hvs.connMats.forEach(function(m){
+      if(hvs.state==="hvil")m.emissive.setRGB(0.4+0.3*Math.sin(t*8),0.03,0.02);
+      else m.emissive.setRGB(0,0,0);
+    });
+  }
+  var c=hvs.ctl;
+  hvs.camera.position.set(c.radius*Math.sin(c.phi)*Math.sin(c.theta),c.radius*Math.cos(c.phi),c.radius*Math.sin(c.phi)*Math.cos(c.theta));
+  hvs.camera.lookAt(0,0,0);
+  hvs.renderer.render(hvs.scene,hvs.camera);
+}
+function hvsPins(key){
+  var d=HVS_PINS[key];if(!d)return;
+  document.getElementById("hvsPinTitle").textContent=d.title+" · 引脚定义（教材图5-2/5-4 原文）";
+  var tb=document.getElementById("hvsPinTable");
+  tb.innerHTML="<tr><th>引脚</th><th>含义</th></tr>";
+  d.rows.forEach(function(r){var tr=document.createElement("tr");r.forEach(function(c){var td=document.createElement("td");td.textContent=c;tr.appendChild(td);});tb.appendChild(tr);});
+}
+function hvs2dBuild(){
+  var svg=document.getElementById("hvs2dSvg");
+  svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s;return t;}
+  function region(id,x,y,w,hh,fill,label){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:4,fill:fill,stroke:"#33405e","stroke-width":1.5,opacity:0.9},g);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){
+      var info=HVS_POP[id];
+      if(info)document.getElementById("hvs2dInfo").textContent="【"+info.name+"】"+info.desc+" 原理："+info.prin+" 检修："+info.fault;
+    });
+    return g;
+  }
+  txt(250,24,"俯视图（对照教材图5-1上）","#8fa0bf",12);
+  txt(250,268,"剖面图（对照教材图5-1下）","#8fa0bf",12);
+  txt(750,24,"外部接口面（对照教材图5-2 · 点击看引脚表）","#8fa0bf",12);
+  svgEl("rect",{x:60,y:40,width:380,height:200,rx:10,fill:"none",stroke:"#2f6fed","stroke-width":4},root);
+  for(var i=0;i<8;i++){svgEl("circle",{cx:80+i*48,cy:40,r:4,fill:"#8fa0bf"},root);svgEl("circle",{cx:80+i*48,cy:240,r:4,fill:"#8fa0bf"},root);}
+  for(var f=0;f<4;f++){region("hvsFuse",90,60+f*42,140,26,"#ff7a1a","熔断器"+(f+1));}
+  region("hvsPtc",260,60,150,120,"#2e8b57","PTC控制器");
+  region("hvsFcRelay",260,190,90,40,"#c95f10","快充继电器");
+  region("hvsMainRelay",360,190,60,40,"#555b66","主继电器*");
+  txt(250,252,"*主正/负继电器与预充为扩展通用知识","#6d7d9c",10);
+  region("hvsShell",60,282,380,22,"#8b93a5","上盖/壳体");
+  region("hvsFuse",80,312,120,40,"#ff7a1a","熔断器排");
+  region("hvsPtc",220,312,110,40,"#2e8b57","PTC控制器");
+  region("hvsFcRelay",340,312,80,40,"#c95f10","快充继电器");
+  region("hvsShell",60,362,380,20,"#555b66","壳体底");
+  txt(250,400,"层序：上盖→熔断器/PTC控制器/快充继电器→壳体底","#8fa0bf",11);
+  svgEl("rect",{x:520,y:40,width:440,height:440,rx:10,fill:"#1c2536",stroke:"#8b93a5","stroke-width":3},root);
+  function conn(key,cx,cy2,r,shape,label,ly){
+    var g=svgEl("g",{"class":"node"},root);
+    if(shape==="circle"){svgEl("circle",{cx:cx,cy:cy2,r:r,fill:"#30343c",stroke:"#8b93a5","stroke-width":3},g);}
+    else{svgEl("rect",{x:cx-r,y:cy2-r*0.7,width:r*2,height:r*1.4,rx:6,fill:(key==="fc"?"#ff7a1a":"#30343c"),stroke:"#8b93a5","stroke-width":3},g);}
+    var t=svgEl("text",{x:cx,y:ly,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){hvsPins(key);document.getElementById("hvs2dInfo").textContent="【"+HVS_PINS[key].title+"】引脚定义见下表；点击其他插接件切换。";});
+    return g;
+  }
+  var ga=conn("acc",640,140,62,"circle","高压附件插接件",232);
+  var letters=["F","E","G","D","H","L","C","J","A","B","K"];
+  for(var a=0;a<11;a++){var aa=-Math.PI/2+a/11*2*Math.PI;var px=640+Math.cos(aa)*40,py=140+Math.sin(aa)*40;svgEl("circle",{cx:px,cy:py,r:5,fill:"#e8b36a"},ga);var lt=svgEl("text",{x:px,y:py+3,"text-anchor":"middle",fill:"#101623","font-size":7},ga);lt.textContent=letters[a];}
+  conn("bat",620,330,44,"rect","动力电池插接件",392);
+  svgEl("circle",{cx:606,cy:322,r:7,fill:"#e33b3b"},root);svgEl("circle",{cx:634,cy:322,r:7,fill:"#30343c",stroke:"#8fa0bf"},root);svgEl("circle",{cx:606,cy:342,r:4,fill:"#35c46f"},root);svgEl("circle",{cx:634,cy:342,r:4,fill:"#35c46f"},root);
+  conn("mcu",760,330,44,"rect","电机控制器插接件",392);
+  svgEl("circle",{cx:746,cy:322,r:7,fill:"#30343c",stroke:"#8fa0bf"},root);svgEl("circle",{cx:774,cy:322,r:7,fill:"#e33b3b"},root);svgEl("circle",{cx:746,cy:342,r:4,fill:"#35c46f"},root);svgEl("circle",{cx:774,cy:342,r:4,fill:"#35c46f"},root);
+  conn("lv",880,140,50,"rect","低压控制插接件",212);
+  for(var q2=0;q2<10;q2++){svgEl("circle",{cx:846+(q2%5)*17,cy:126+Math.floor(q2/5)*22,r:3.5,fill:"#e8b36a"},root);}
+  conn("fc",880,330,44,"rect","快充插接件",392);
+  svgEl("circle",{cx:866,cy:330,r:7,fill:"#30343c",stroke:"#8fa0bf"},root);svgEl("circle",{cx:894,cy:330,r:7,fill:"#e33b3b"},root);
+  txt(750,440,"橙色=快充高压 · 绿点=互锁信号针 · 红/黑=正/负端子","#8fa0bf",11);
+  txt(750,462,"互锁针串联成环：任一脱开或开盖→断高压","#8fa0bf",11);
+}
+function dd2dBuild(){
+  var svg=document.getElementById("dd2dSvg");
+  svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function txt(x,y,s,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s;return t;}
+  txt(230,24,"侧视（对照教材图5-3 · 散热鳍片）","#8fa0bf",12);
+  txt(720,24,"外部接口面（对照教材图5-4 · 点击看引脚）","#8fa0bf",12);
+  svgEl("rect",{x:60,y:60,width:340,height:150,rx:6,fill:"#23272f",stroke:"#8b93a5","stroke-width":2},root);
+  for(var i=0;i<26;i++){svgEl("line",{x1:70+i*13,y1:40,x2:70+i*13,y2:60,stroke:"#23272f","stroke-width":6},root);}
+  svgEl("rect",{x:50,y:210,width:360,height:16,fill:"#30343c"},root);
+  txt(230,250,"鳍片散热 · 安装法兰 · 效率高/体积小/恶劣环境耐受","#8fa0bf",11);
+  svgEl("rect",{x:480,y:50,width:480,height:180,rx:8,fill:"#1c2536",stroke:"#8b93a5","stroke-width":3},root);
+  function port(key,cx,label){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("circle",{cx:cx,cy:140,r:34,fill:"#30343c",stroke:"#8b93a5","stroke-width":3},g);
+    var t=svgEl("text",{x:cx,y:205,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){hvsPins(key);document.getElementById("dd2dInfo").textContent="【"+HVS_PINS[key].title+"】引脚定义见高压控制盒卡片下方引脚表。";});
+    return g;
+  }
+  var p1=port("ddHv",560,"高压输入端");
+  svgEl("circle",{cx:548,cy:132,r:7,fill:"#30343c",stroke:"#8fa0bf"},p1);svgEl("circle",{cx:572,cy:132,r:7,fill:"#e33b3b"},p1);svgEl("circle",{cx:548,cy:152,r:4,fill:"#35c46f"},p1);svgEl("circle",{cx:572,cy:152,r:4,fill:"#35c46f"},p1);
+  var p2=port("ddCtl",680,"低压控制端");
+  svgEl("circle",{cx:668,cy:134,r:4,fill:"#e8b36a"},p2);svgEl("circle",{cx:680,cy:134,r:4,fill:"#e8b36a"},p2);svgEl("circle",{cx:692,cy:134,r:4,fill:"#e8b36a"},p2);
+  var p3=port("ddOutP",800,"低压输出正极");
+  svgEl("circle",{cx:800,cy:140,r:10,fill:"#e33b3b"},p3);
+  var p4=port("ddOutN",910,"低压输出负极");
+  svgEl("circle",{cx:910,cy:140,r:10,fill:"#30343c",stroke:"#8fa0bf","stroke-width":2},p4);
+  txt(720,262,"高压直流→12V 直流：为低压蓄电池充电与整车低压设备供电（相当于发电机）","#8fa0bf",11);
+  txt(720,282,"无输出排查顺序：使能(A)/控制电源(C)→高压输入与熔断器→本体过温/损坏","#8fa0bf",11);
+}
+function harn2dBuild(){
+  var svg=document.getElementById("harn2dSvg");
+  svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function node(x,y,w,hh,label){
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:8,fill:"#1c2536",stroke:"#8b93a5","stroke-width":2},root);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},root);
+    t.textContent=label;
+  }
+  function harness(name,x1,y1,x2,y2,note,extra){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"#ff7a1a","stroke-width":7,"stroke-linecap":"round",opacity:0.9},g);
+    svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:"#ff7a1a","stroke-width":14,opacity:0.001},g);
+    if(extra)extra(g);
+    g.addEventListener("click",function(){document.getElementById("harnInfo").textContent="【"+name+"】"+note;});
+    return g;
+  }
+  node(40,180,140,60,"动力电池");
+  node(420,170,170,70,"高压控制盒");
+  node(780,60,170,55,"电机控制器 MCU");
+  node(40,50,140,50,"快充接口");
+  node(40,320,140,50,"慢充接口");
+  node(420,330,170,55,"车载充电机 OBC");
+  node(780,300,170,55,"DC/DC 变换器");
+  node(780,190,170,55,"空调压缩机");
+  node(620,250,120,45,"PTC 加热器");
+  harness("动力电池高压线束",180,210,420,205,"连接动力电池与高压控制盒（教材图5-5）：电池电能总入口，两端为动力电池插接件（A负/B正/C、D互锁）。检修：查端子烧蚀与互锁通断、对壳绝缘。");
+  harness("电机控制器线束",590,190,780,90,"连接电机控制器和高压控制盒（教材图5-6）：MCU 直流母线供电通道。检修：核对正负极与互锁、测通断与绝缘。");
+  harness("快充线束",180,75,420,185,"连接快充接口和高压控制盒（教材图5-7）：含接低压线束引脚与车身搭铁线（黑色分支），检修勿遗漏低压与搭铁。",function(g){svgEl("line",{x1:300,y1:130,x2:360,y2:60,stroke:"#30343c","stroke-width":4},g);var t=svgEl("text",{x:380,y:52,fill:"#8fa0bf","font-size":10},g);t.textContent="低压引脚/车身搭铁";});
+  harness("慢充线束",180,345,420,355,"连接慢充接口和车载充电机（教材图5-8）：交流慢充通道，OBC 整流后经高压附件/直流回路入电池。检修：查插接件锁止与密封、线缆磨损。");
+  harness("高压附件线束（总成）·DC/DC",590,225,780,325,"高压附件线束（高压线束总成）之一：连接高压控制盒和 DC/DC 变换器（教材图5-9）。检修：查高压附件插接件 A/G 脚端子与互锁 L 脚。");
+  harness("高压附件线束（总成）·压缩机",590,210,780,215,"高压附件线束之一：连接高压控制盒和空调压缩机（C 正/H 负）。检修：查端子温升、压缩机绝缘。");
+  harness("高压附件线束（总成）·PTC",560,240,620,270,"高压附件线束之一：连接高压控制盒和 PTC 加热器（B 正/D、J 负分组）。检修：查分组端子与 PTC 控制器 CAN/温度采样。");
+  harness("高压附件线束（总成）·OBC",505,240,505,330,"高压附件线束之一：连接高压控制盒和车载充电机（E 正/F 负）。检修：查 OBC 侧端子与互锁。");
+  var lg=svgEl("text",{x:500,y:415,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
+  lg.textContent="橙色粗线=高压线束（以橙色为主、连接牢固不易损坏）· 黑色细线=低压/搭铁分支 · 点击连线看连接关系";
+}
 /* SECTION: cp-guide */
 var CP_STATES=[
 {id:"open",name:"未连接",s3:false,s2:false,k:false,v1:"12V",v2:"—",cc:"开路",
@@ -4968,9 +5363,11 @@ function setView(v){
   if(!renderer&&v==="3d")v="2d";
   state.view=v;
   hideInfoCard();
-  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot");
+  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs");
   document.getElementById("viewMot").style.display=isMot?"block":"none";
   if(isMot)motInit();
+  document.getElementById("viewHvs").style.display=isHvs?"block":"none";
+  if(isHvs)hvsInit();
   document.getElementById("viewHome").style.display=isHome?"block":"none";
   document.getElementById("viewProg").style.display=isProg?"block":"none";
   if(isHome)clsHomeRender();
@@ -4984,7 +5381,7 @@ function setView(v){
   document.getElementById("viewBms").style.display=isBms?"block":"none";
   document.getElementById("viewTh").style.display=isTh?"block":"none";
   document.getElementById("viewSafe").style.display=isSafe?"block":"none";
-  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"hidden":"visible";
+  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs)?"hidden":"visible";
   document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"none":"block";
   if(isBms)bmsInit();
   if(isTh){thInit();thSyncArch();}
@@ -5056,6 +5453,7 @@ function loop(){
   if(state.view==="diag")diagScopeTick(now);
   if(state.view==="quiz")quizTick(now);
   if(state.view==="mot"){motTick(now);mot3dTick(now);}
+  if(state.view==="hvs")hvsTick(now);
   if((state.scenario||state.view==="chg")&&state.view!=="cmp")applyHighlight();
   if(state.view==="cmp")cmpRender(now);
   else if(renderer&&(state.view==="3d"||state.view==="chg"))renderer.render(scene,camera);
@@ -5257,6 +5655,8 @@ function bindUI(){
   document.getElementById("quizBack").addEventListener("click",function(){setView("3d");});
   /* P14：电机专题 */
   document.getElementById("motBtn").addEventListener("click",function(){setView("mot");});
+  document.getElementById("hvBtn").addEventListener("click",function(){setView("hvs");});
+  document.getElementById("hvsBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("motBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("detailBtn").insertAdjacentHTML("afterend","<button id=\"motEnterBtn\" style=\"display:none;margin-top:8px;width:100%;border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:9px;font-size:13px;min-height:40px\">进入电机专题 →</button>");
   document.getElementById("motEnterBtn").addEventListener("click",function(){setView("mot");});

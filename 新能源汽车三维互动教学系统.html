@@ -4675,19 +4675,30 @@ function brkVac2d(){
     g.addEventListener("click",function(){brkInfoSet(id,"brkVacInfo");});
     return g;
   }
-  function line(x1,y1,x2,y2,c){svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c||"#8fa0bf","stroke-width":2},root);}
-  node("vacPump",760,50,170,55,"电动真空泵");
-  node("vacEcu",430,60,150,45,"电子控制单元");
-  node("vacAlarm",120,60,130,45,"压力报警器");
-  node("vacValve",560,160,100,36,"单向阀");
-  node("vacTank",430,230,130,55,"真空罐");
-  node("vacBooster",700,230,160,55,"真空助力器");
-  line(760,78,660,170);line(560,178,495,230);line(560,258,700,258);
-  line(430,82,250,82,"#35c46f");line(505,105,495,230,"#35c46f");
-  line(580,82,760,70,"#e8b36a");
-  var t1=svgEl("text",{x:505,y:40,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);t1.textContent="+12V / −12V 供电";
-  var t2=svgEl("text",{x:500,y:320,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
-  t2.textContent="图6-4：泵→单向阀→真空罐→助力器（真空通路）；绿线=压力信号/报警，橙线=泵控制 · 点击部件看讲解";
+  function path(d,c){svgEl("path",{d:d,fill:"none",stroke:c||"#8fa0bf","stroke-width":2},root);}
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  /* 三行布局：上=报警器/电子控制单元/泵，中=单向阀（泵正下方），下=真空罐/助力器；正交走线无交叉 */
+  node("vacAlarm",60,50,150,55,"压力报警器");
+  node("vacEcu",330,50,160,55,"电子控制单元");
+  node("vacPump",760,50,180,55,"电动真空泵");
+  node("vacValve",790,160,120,40,"单向阀");
+  node("vacTank",430,250,150,55,"真空罐");
+  node("vacBooster",760,250,180,55,"真空助力器");
+  /* 真空通路（灰）：泵→单向阀→真空罐→助力器 */
+  path("M850 105L850 160");
+  path("M850 200L850 225L505 225L505 250");
+  path("M580 277L760 277");
+  /* 绿=压力信号/报警：罐上传感器→电子控制单元；报警器→电子控制单元 */
+  path("M470 250L470 105","#35c46f");
+  path("M330 77L210 77","#35c46f");
+  /* 橙=泵控制：电子控制单元→电动真空泵 */
+  path("M490 77L760 77","#e8b36a");
+  txt(410,40,"+12V / −12V 供电","#8fa0bf",11);
+  txt(270,68,"报警信号","#35c46f",10);
+  txt(620,68,"泵控制","#e8b36a",10);
+  txt(478,180,"压力信号","#35c46f",10);
+  txt(677,218,"真空通路","#8fa0bf",10);
+  txt(500,325,"图6-4：泵→单向阀→真空罐→助力器（真空通路）· 绿线=压力信号/报警 · 橙线=泵控制 · 正交走线无交叉 · 点击部件看讲解","#8fa0bf",11);
 }
 /* SECTION: cp-guide */
 var CP_STATES=[

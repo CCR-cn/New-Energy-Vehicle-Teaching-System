@@ -79,6 +79,26 @@
 #strFaultTable th{background:#101623;color:#8fa0bf}
 #strFaultTable td.f{color:#ff9a4d}
 @media (max-width:760px){#viewStr{padding:44px 8px 12px}}
+/* SECTION: ac */
+#acBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
+#viewAc{position:absolute;inset:0;display:none;background:#0e131c;z-index:6;overflow:auto;padding:52px 12px 16px}
+#ac3dHolder{height:340px;border:1px solid #2c3852;border-radius:10px;overflow:hidden;background:#101623;position:relative}
+#ac3dHolder canvas{display:block;touch-action:none}
+#a3Info{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#a3Pop{display:none;position:absolute;right:10px;top:10px;width:min(320px,80%);max-height:calc(100% - 20px);overflow:auto;background:rgba(20,27,42,.97);border:1px solid #ff7a1a66;border-radius:12px;padding:12px;z-index:5}
+#a3Pop h4{font-size:14px;color:#ff9a4d;margin-bottom:6px;padding-right:26px}
+#a3Pop .sec{margin-top:8px}
+#a3Pop .sec h5{font-size:11px;color:#8fa0bf;letter-spacing:1px;margin-bottom:3px}
+#a3Pop .sec p{font-size:12px;color:#dfe6f2;line-height:1.7}
+#a3PopClose{position:absolute;right:8px;top:8px;border:none;background:#1c2536;color:#9fb0cc;font-size:14px;width:26px;height:26px;border-radius:6px;cursor:pointer}
+#acCycleSvg,#acHeatSvg,#acCompSvg,#acPtcSvg{width:100%;height:auto;display:block;border:1px solid #2c3852;border-radius:10px;background:#101623}
+#acCycleSvg .node,#acHeatSvg .node,#acCompSvg .node,#acPtcSvg .node{cursor:pointer}
+#acCycleInfo,#acHeatInfo,#acCompInfo,#acPtcInfo{font-size:12px;color:#c6d2e8;line-height:1.8;background:#101623;border-radius:8px;padding:8px;margin-top:8px}
+#acFaultTable{width:100%;border-collapse:collapse;font-size:12px}
+#acFaultTable th,#acFaultTable td{border:1px solid #2c3852;padding:5px 8px;text-align:left;color:#c6d2e8;vertical-align:top}
+#acFaultTable th{background:#101623;color:#8fa0bf}
+#acFaultTable td.f{color:#ff9a4d}
+@media (max-width:760px){#viewAc{padding:44px 8px 12px}}
 .m3Range{width:100%;accent-color:#ff7a1a;height:24px}
 #m3State{width:100%;background:#1c2536;color:#dfe6f2;border:1px solid #33405e;border-radius:8px;padding:8px;font-size:14px;margin:6px 0}
 #motBtn{border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:8px 14px;font-size:14px;min-height:40px}
@@ -277,7 +297,7 @@ body.print-sheet #printSheet{display:block}
 }
 /* 投影高对比：仅改背景/文字，线路规范色保持不变 */
 body.proj{background:#000;color:#fff}
-body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk,body.proj #viewStr{background:#000!important;color:#fff}
+body.proj #topbar,body.proj #footer,body.proj .quizCard,body.proj .safeCard,body.proj .bmsCard,body.proj .diagCard,body.proj .homeCard,body.proj #toolbar,body.proj #infoCard,body.proj #diffPanel,body.proj #lecturePanel,body.proj .qItem,body.proj .cmpCard,body.proj #viewHome,body.proj #viewProg,body.proj #view2d,body.proj #viewCmp,body.proj #viewChg,body.proj #viewBms,body.proj #viewTh,body.proj #viewSafe,body.proj #viewDiag,body.proj #viewQuiz,body.proj #viewHvs,body.proj #viewBrk,body.proj #viewStr,body.proj #viewAc{background:#000!important;color:#fff}
 body.proj #notice,body.proj .safeStd,body.proj .diagStd,body.proj .bmsNote,body.proj .thNote{background:#1a1a00;color:#ffd75e}
 body.proj .arch-btn,body.proj button{border-color:#888}
 /* 字号三档 */
@@ -567,6 +587,7 @@ body.fs1 #infoCard h2{font-size:19px!important}
   <button id="hvBtn">高压专题</button>
   <button id="brkBtn">制动专题</button>
   <button id="strBtn">转向专题</button>
+  <button id="acBtn">空调专题</button>
   <button id="safeBtn">安全实训</button>
   <button id="diagBtn">诊断训练</button>
   <button id="diagGear" title="教师设置">⚙</button>
@@ -950,6 +971,81 @@ body.fs1 #infoCard h2{font-size:19px!important}
           <div class="faultCard" style="flex:1;min-width:230px"><h4>检修要点（6.2.2 + 扩展）</h4><p>故障灯常亮先读故障码：转向角传感器故障更换传感器、控制单元故障检修控制单元（表6-14）。自由行程过大查固定螺母/球头/轴承间隙；转向沉重先查胎压与机械件，再查助力是否失效（传感器/电机/离合器/供电）。转矩传感器拆装后需按手册标定（扩展）。</p></div>
         </div>
         <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》6.2（6.2.1/6.2.2、图6-18/6-19、表6-14）整理并扩展；所有参数为教学示意值。</div></div>
+    </div>
+  </div>
+  <!-- SECTION: acview -->
+  <div id="viewAc">
+    <div class="motHead"><h3 style="font-size:15px;color:#dfe6f2">辅助系统 · 空调系统构造与检修（教材6.3）</h3><button id="acBack">← 返回总览</button></div>
+    <div class="bmsGrid">
+      <div class="bmsCard" style="min-width:100%"><h3>空调部件 3D 结构（拖动旋转 · 点击部件看说明）</h3>
+        <div id="ac3dHolder"><div id="a3Pop"><button id="a3PopClose">×</button><h4 id="a3PopName"></h4><div class="sec"><h5>结构与作用</h5><p id="a3PopDesc"></p></div><div class="sec"><h5>工作原理</h5><p id="a3PopPrin"></p></div><div class="sec"><h5>常见故障与检修</h5><p id="a3PopFault"></p></div><div class="sec"><h5>当前状况提示</h5><p id="a3PopState"></p></div></div></div>
+        <div class="diagBtnRow">
+          <button id="a3TypeScroll" class="on">涡旋压缩机</button>
+          <button id="a3TypePtcC">黏接陶瓷 PTC</button>
+          <button id="a3TypePtcM">金属管状 PTC</button>
+          <button id="a3Run" class="on">运行</button>
+        </div>
+        <select id="a3State">
+          <option value="normal">状况：正常运行</option>
+          <option value="compFail">状况：空调压缩机故障</option>
+          <option value="sensorFail">状况：PTC 温度传感器失效</option>
+          <option value="overheat">状况：控制单元温度过高（制冷时断时续）</option>
+        </select>
+        <label style="font-size:12px;color:#9fb0cc;display:block">外界温度：<span id="a3TempVal">10</span> ℃（PTC 自限温演示：温度升高→电阻增大→发热降低）</label>
+        <input type="range" class="m3Range" id="a3Temp" min="-10" max="60" value="10">
+        <label style="font-size:12px;color:#9fb0cc;display:block">爆炸分解</label>
+        <input type="range" class="m3Range" id="a3Explode" min="0" max="100" value="0">
+        <label style="font-size:12px;color:#9fb0cc;display:block">壳体不透明度（压缩机模式）</label>
+        <input type="range" class="m3Range" id="a3Shell" min="0" max="100" value="25">
+        <div id="a3Info">涡旋压缩机：动涡盘在定涡盘内按轨迹公转（不自转），六个工作腔由外向内体积逐渐缩小→连续吸气/压缩/排气，中心阀片排出。PTC：滑杆改变外界温度看电阻与发热功率自调节。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>制冷循环 2D 原理图（对照教材图6-26 · 正交走线 · 点击部件看讲解）</h3>
+        <svg id="acCycleSvg" viewBox="0 0 1000 340"></svg>
+        <div id="acCycleInfo">红=高温高压气态 · 绿=液态 · 青=气液混合 · 蓝=低温低压气态。制冷剂往复循环把车内热量排到车外。点击部件查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>制热循环 2D 原理图（对照教材图6-27 · 正交走线 · 点击部件看讲解）</h3>
+        <svg id="acHeatSvg" viewBox="0 0 1000 320"></svg>
+        <div id="acHeatInfo">红=高温冷却液 · 蓝=低温冷却液 · 灰虚线=空气路径（鼓风机→蒸发芯体/加热芯体→出风口热风）。点击部件查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>涡旋压缩机 2D 结构（定涡盘/动涡盘相位差180° · 六工作腔由外向内缩小 · 点击看讲解）</h3>
+        <svg id="acCompSvg" viewBox="0 0 1000 320"></svg>
+        <div id="acCompInfo">定涡盘固定机架、动涡盘由驱动电机驱动公转；两盘啮合相位差180°；外围滤芯吸气、中心孔阀片排气。点击区域查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>PTC 加热器 2D 结构（对照教材图6-25 · 黏接陶瓷式/金属管状式 · 点击看讲解）</h3>
+        <svg id="acPtcSvg" viewBox="0 0 1000 280"></svg>
+        <div id="acPtcInfo">左：黏接式陶瓷 PTC（陶瓷芯片+铝波纹散热片+耐高温树脂胶）；右：金属管状 PTC（镍铁合金丝发热管+铝散热片+温度控制器/热熔断器配套）。点击区域查看。</div>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>空调系统常见故障原因与排除方法（教材表6-21 原文）</h3>
+        <table id="acFaultTable">
+          <tr><th>故障</th><th>故障原因</th><th>排除方法</th></tr>
+          <tr><td class="f" rowspan="5">系统无法启动</td><td>出风口无风吹出，鼓风机失效</td><td>更换鼓风机</td></tr>
+          <tr><td>PTC 温度传感器失效</td><td>更换 PTC 温度传感器</td></tr>
+          <tr><td>制冷剂泄漏</td><td>检查并修复制冷剂泄漏点，重新加注制冷剂</td></tr>
+          <tr><td>压力开关失效</td><td>更换压力开关</td></tr>
+          <tr><td>空调压缩机故障</td><td>更换空调压缩机</td></tr>
+          <tr><td class="f" rowspan="6">不制冷</td><td>制冷剂泄漏</td><td>检查并修复制冷剂泄漏点，重新加注制冷剂</td></tr>
+          <tr><td>制冷剂中水分含量过高</td><td>更换新的制冷剂</td></tr>
+          <tr><td>膨胀阀的开度过大</td><td>调小膨胀阀开度</td></tr>
+          <tr><td>膨胀阀损坏</td><td>更换膨胀阀</td></tr>
+          <tr><td>空调压缩机故障</td><td>更换空调压缩机</td></tr>
+          <tr><td>空调滤芯堵塞</td><td>更换空调滤芯</td></tr>
+          <tr><td class="f" rowspan="2">制冷时断时续</td><td>空调控制单元温度过高</td><td>更换空调控制单元</td></tr>
+          <tr><td>PTC 温度传感器故障</td><td>更换 PTC 温度传感器</td></tr>
+          <tr><td class="f">无法调节风量</td><td>鼓风机调速模块烧坏</td><td>更换鼓风机调速模块</td></tr>
+        </table>
+      </div>
+      <div class="bmsCard" style="min-width:100%"><h3>空调系统知识点与扩展</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>构造（6.3.1）</h4><p>纯电动车空调与传统燃油车基本相同，含制冷系统和制热系统。制冷系统：空调压缩机、冷凝器、蒸发器、膨胀阀等；制热系统：PTC 加热器、加热器水泵、加热芯体、鼓风机、PTC 温度传感器等。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>电动涡旋压缩机（原文）</h4><p>纯电动车空调压缩机为电动压缩机，以动力电池为动力来源；驱动电机、空调压缩机及空调控制单元结合为一体。最常用涡旋式：振动小、噪声低、寿命长、质量轻、转速高。主要部件定涡盘+动涡盘，相互啮合、安装相位差180°；定涡盘固定机架，动涡盘由驱动电机驱动，在定涡盘内按轨迹运转，气体经滤芯吸到定涡盘外部，两盘间形成由外向内体积逐渐缩小的六个工作腔，逐步压缩后从定涡盘中心孔经阀片排出，保证连续吸气、压缩、排气。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>视野拓展：无进气阀</h4><p>涡旋式压缩机不需要进气阀，只有排气阀，可简化构造、消除打开气阀所产生的压力损失、提高压缩效率（教材视野拓展原文）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>PTC 自限温原理（原文）</h4><p>PTC 加热器采用 PTC 热敏电阻为发热源，节能、恒温、安全、寿命长。PTC=正温度系数：电阻随外界温度升高而增大→发热量随之降低；外界温度降低→电阻减小→发热量升高，自动恒温。分黏接式陶瓷 PTC（多陶瓷芯片+铝波纹散热片，耐高温树脂胶黏接，散热好、电气性能稳定）与金属管状 PTC（镍铁合金丝发热管+外部镶铝散热片，散热好；通常与温度控制器、热熔断器配套使用更安全）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>视野拓展：PTC 热敏电阻两大类</h4><p>按材料/结构/工艺分：①硅化物组成（硅半导体材料），用于 PTC 温度传感器，电阻与温度呈线性关系；②开关型（陶瓷或有机高分子聚合物半导体）：陶瓷类广泛用于 PTC 加热器/温度传感器，有机高分子聚合物类由特殊塑料制成、用作可复位熔断器；开关型电阻与温度呈非线性关系（教材原文）。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>制冷原理（图6-26 原文摘要）</h4><p>制冷剂在蒸发器吸收车内空气热量变为低温低压气态→进入压缩机受高压电驱动变为高温高压气态→送入冷凝器把热量传给车外空气变为液态→经储液干燥瓶干燥过滤→进入膨胀阀温度压力降低变为气液混合→再入蒸发器下一轮循环，不断把车内热量排到车外。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>制热原理（图6-27 原文摘要）</h4><p>加热模式时 PTC 加热器在高压电作用下对冷却液加热变为高温冷却液→被加热器水泵抽入加热芯体；同时空气在鼓风机作用下流过加热芯体，吸收高温冷却液热量后从出风口排出热风，提高车内温度。</p></div>
+          <div class="faultCard" style="flex:1;min-width:230px"><h4>检修要点与扩展</h4><p>表6-21 四类故障逐项排查；制冷剂泄漏先检漏修复再按规范加注（水分过高需换制冷剂/干燥瓶）；电动压缩机为高压部件：检修前断电+放电等待、测对壳绝缘（扩展安全要求，关联安全实训）；鼓风机/调速模块查供电与 PWM 信号；PTC 查高压供电、温度传感器与配套温度控制器/热熔断器。</p></div>
+        </div>
+        <div class="bmsNote">依据教材《新能源汽车构造与检修（第2版）》6.3（6.3.1/6.3.2、图6-25~6-27、表6-21）整理并扩展；所有参数为教学示意值。</div></div>
     </div>
   </div>
   <!-- SECTION: homeview -->
@@ -2802,7 +2898,7 @@ function clsVisit(v){cls.prog.visited[v]=1;clsSave();}
 function clsChapterDone(c){cls.prog.chapters[c]=1;clsSave();}
 var HOME_SECS=[
 {name:"认知篇",items:[["3d","3D 整车总览"],["2d","2D 系统详图"],["cmp","架构对比"]]},
-{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"],["str","转向系统专题"]]},
+{name:"专题篇",items:[["chg","充电流程时序"],["bms","BMS 专题"],["th","热管理回路"],["mot","驱动电机专题"],["hvs","高压系统专题"],["brk","制动系统专题"],["str","转向系统专题"],["ac","空调系统专题"]]},
 {name:"实训篇",items:[["safe","高压安全实训"],["diag","故障诊断训练"]]},
 {name:"考核篇",items:[["quiz","测验考核"]]}
 ];
@@ -2830,7 +2926,7 @@ function clsHomeRender(){
   var vh=document.createElement("h3");vh.textContent="版本说明";ver.appendChild(vh);
   var vd=document.createElement("div");vd.style.cssText="font-size:12px;color:#c6d2e8;line-height:1.9;background:#151c2a;border:1px solid #2c3852;border-radius:12px;padding:12px";
   vd.innerHTML="<b style='color:#fff'>版本 V1.1（P1~P13 + 电机专题/独立3D）</b> · 单文件离线 · Three.js 内嵌 · 体积&lt;1MB<br>"+
-   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 转向系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
+   "模块清单：3D 整车总览 / 2D 系统详图 / 架构对比 / 充电流程时序 / BMS 专题 / 热管理回路 / 高压安全实训 / 故障诊断训练 / 测验考核 / 高压系统专题 / 制动系统专题 / 转向系统专题 / 空调系统专题 / 课堂辅助（投影·字号·讲义打印·学习进度·首页）。<br>"+
    "<b style='color:#e8b36a'>教学示意声明：</b>本系统为教学示意级通用构型，不代表任何具体车型实车结构；所有参数、读数、波形、故障码均为教学示意值，非实车诊断依据。<br>"+
    "<b style='color:#e8b36a'>依据标准汇总：</b>GB/T 27930-2023（充电通信）、GB/T 20234.1/.3-2023 与 .2-2015（充电接口）、GB/T 18487.1-2023（传导充电）、GB 18384-2025（电动汽车安全）、GB/T 47439-2026（维修作业安全）、《电动汽车安全指南》（放电等待）。";
   ver.appendChild(vd);b.appendChild(ver);
@@ -2937,6 +3033,10 @@ var QUIZ_BANK=[
 {id:"q31",type:"tf",sys:"lv",arch:"all",chap:1,q:"纯电动汽车的转向系统多采用电动助力转向系统（EPS）。",ans:true,why:"教材6.2.1 原文：纯电动汽车多采用电动助力转向系统。对应转向专题。"},
 {id:"q32",type:"mc",sys:"lv",arch:"all",chap:1,q:"齿条助力式 EPS 的助力电机经减速机构直接驱动什么？",opts:["转向轴","转向齿轮","转向齿条","转向盘"],ans:2,why:"教材6.2.1 分类原文：齿条助力式电机、减速机构与转向齿条相连，直接驱动转向齿条。对应转向专题三形式对比。"},
 {id:"q33",type:"drag",sys:"lv",arch:"all",chap:1,q:"把转向故障拖到对应原因（表6-14）",items:[{name:"转向盘自由行程过大",slot:"固定螺母松动/球头磨损"},{name:"转向沉重",slot:"胎压不足/轴承预紧力过大"},{name:"前轮摆动",slot:"前轮定位失常/质量不平衡"},{name:"故障灯常亮",slot:"转向角传感器/控制单元故障"}],why:"表6-14：自由行程查间隙件；沉重查胎压与机械预紧；摆动查定位与动平衡；故障灯查传感器与控制单元。对应转向专题故障表。"},
+{id:"q34",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机的主要部件是？",opts:["定涡盘和动涡盘","活塞和气缸","叶片和转子","齿轮和齿条"],ans:0,why:"教材6.3.1：主要部件为定涡盘和动涡盘，相互啮合、安装相位差180°。对应空调专题。"},
+{id:"q35",type:"tf",sys:"th",arch:"all",chap:1,q:"PTC 热敏电阻的电阻随外界温度升高而增大，因此 PTC 加热器发热量随温度升高而降低。",ans:true,why:"教材6.3.1 正温度系数自限温原文。对应空调专题 PTC 演示。"},
+{id:"q36",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机定涡盘与动涡盘安装时的相位角相差多少？",opts:["90°","120°","180°","360°"],ans:2,why:"教材6.3.1 原文：安装时相差180°，即相位角相差180°。对应空调专题涡旋结构图。"},
+{id:"q37",type:"drag",sys:"th",arch:"all",chap:1,q:"把空调故障拖到对应原因（表6-21）",items:[{name:"系统无法启动",slot:"鼓风机失效/压力开关失效"},{name:"不制冷",slot:"制冷剂泄漏/膨胀阀损坏"},{name:"制冷时断时续",slot:"控制单元温度过高"},{name:"无法调节风量",slot:"鼓风机调速模块烧坏"}],why:"表6-21 原文对应关系。对应空调专题故障表。"},
 {id:"q25",type:"drag",sys:"hv",arch:"all",chap:1,q:"把高压线束名称拖到其连接两端",items:[{name:"动力电池高压线束",slot:"电池↔高压控制盒"},{name:"快充线束",slot:"快充接口↔高压控制盒"},{name:"慢充线束",slot:"慢充接口↔车载充电机"},{name:"高压附件线束",slot:"高压控制盒↔DC/DC等附件"}],why:"教材5.1.3 图5-5~5-9：慢充线束接 OBC 而非高压控制盒，快充线束接高压控制盒。对应高压专题拓扑图。"},
 {id:"q26",type:"mc",sys:"lv",arch:"all",chap:1,q:"纯电动汽车一般前轮、后轮分别采用什么形式的制动器？",opts:["前鼓后盘","前盘后鼓","四轮全鼓式","四轮全盘式"],ans:1,why:"教材6.1.1：一般前轮为盘式制动器，后轮为鼓式制动器。对应制动专题。"},
 {id:"q27",type:"tf",sys:"lv",arch:"all",chap:1,q:"鼓式制动器价格便宜且具备驻车制动功能，因此被广泛使用。",ans:true,why:"教材6.1.1 鼓式制动器原文。对应制动专题 2D 剖面。"},
@@ -2945,7 +3045,11 @@ var QUIZ_BANK=[
 {id:"q30",type:"mc",sys:"lv",arch:"all",chap:1,q:"EPS 中根据驾驶员输入力大小和方向产生助力计算依据信号的是？",opts:["车速传感器","转矩传感器","转向角传感器","轮速传感器"],ans:1,why:"教材6.2.1：转矩传感器根据输入力的大小和方向产生相应转矩信号，与车速信号一起供控制单元计算助力。对应转向专题。"},
 {id:"q31",type:"tf",sys:"lv",arch:"all",chap:1,q:"纯电动汽车的转向系统多采用电动助力转向系统（EPS）。",ans:true,why:"教材6.2.1 原文：纯电动汽车多采用电动助力转向系统。对应转向专题。"},
 {id:"q32",type:"mc",sys:"lv",arch:"all",chap:1,q:"齿条助力式 EPS 的助力电机经减速机构直接驱动什么？",opts:["转向轴","转向齿轮","转向齿条","转向盘"],ans:2,why:"教材6.2.1 分类原文：齿条助力式电机、减速机构与转向齿条相连，直接驱动转向齿条。对应转向专题三形式对比。"},
-{id:"q33",type:"drag",sys:"lv",arch:"all",chap:1,q:"把转向故障拖到对应原因（表6-14）",items:[{name:"转向盘自由行程过大",slot:"固定螺母松动/球头磨损"},{name:"转向沉重",slot:"胎压不足/轴承预紧力过大"},{name:"前轮摆动",slot:"前轮定位失常/质量不平衡"},{name:"故障灯常亮",slot:"转向角传感器/控制单元故障"}],why:"表6-14：自由行程查间隙件；沉重查胎压与机械预紧；摆动查定位与动平衡；故障灯查传感器与控制单元。对应转向专题故障表。"}
+{id:"q33",type:"drag",sys:"lv",arch:"all",chap:1,q:"把转向故障拖到对应原因（表6-14）",items:[{name:"转向盘自由行程过大",slot:"固定螺母松动/球头磨损"},{name:"转向沉重",slot:"胎压不足/轴承预紧力过大"},{name:"前轮摆动",slot:"前轮定位失常/质量不平衡"},{name:"故障灯常亮",slot:"转向角传感器/控制单元故障"}],why:"表6-14：自由行程查间隙件；沉重查胎压与机械预紧；摆动查定位与动平衡；故障灯查传感器与控制单元。对应转向专题故障表。"},
+{id:"q34",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机的主要部件是？",opts:["定涡盘和动涡盘","活塞和气缸","叶片和转子","齿轮和齿条"],ans:0,why:"教材6.3.1：主要部件为定涡盘和动涡盘，相互啮合、安装相位差180°。对应空调专题。"},
+{id:"q35",type:"tf",sys:"th",arch:"all",chap:1,q:"PTC 热敏电阻的电阻随外界温度升高而增大，因此 PTC 加热器发热量随温度升高而降低。",ans:true,why:"教材6.3.1 正温度系数自限温原文。对应空调专题 PTC 演示。"},
+{id:"q36",type:"mc",sys:"th",arch:"all",chap:1,q:"涡旋式压缩机定涡盘与动涡盘安装时的相位角相差多少？",opts:["90°","120°","180°","360°"],ans:2,why:"教材6.3.1 原文：安装时相差180°，即相位角相差180°。对应空调专题涡旋结构图。"},
+{id:"q37",type:"drag",sys:"th",arch:"all",chap:1,q:"把空调故障拖到对应原因（表6-21）",items:[{name:"系统无法启动",slot:"鼓风机失效/压力开关失效"},{name:"不制冷",slot:"制冷剂泄漏/膨胀阀损坏"},{name:"制冷时断时续",slot:"控制单元温度过高"},{name:"无法调节风量",slot:"鼓风机调速模块烧坏"}],why:"表6-21 原文对应关系。对应空调专题故障表。"}
 ];
 var quiz={ready:false,paper:[],idx:0,answers:{},start:0,limit:0,running:false,scores:[],wrong:[],mode:"normal"};
 function quizInit(){
@@ -5043,6 +5147,335 @@ function strType2d(){
   var t=svgEl("text",{x:500,y:298,"text-anchor":"middle",fill:"#8fa0bf","font-size":11},root);
   t.textContent="粉色块=助力电机安装位置 · 绿圈=转向盘 · 灰斜线=转向轴 · 灰横线=转向齿条 · 点击看驱动对象";
 }
+/* SECTION: ac */
+var AC_POP={
+acFixed:{name:"定涡盘",desc:"固定在机架上的涡旋盘（教材6.3.1），外周接吸气滤芯、中心孔接排气阀片。",prin:"与动涡盘啮合（相位差180°）形成六个工作腔；腔体由外向内体积逐渐缩小实现压缩。",fault:"涡旋壁磨损/断裂→压缩不足、异响。检修：查壁面与间隙，更换压缩机总成。"},
+acOrbit:{name:"动涡盘",desc:"由驱动电机驱动的涡旋盘，与定涡盘相位差180°啮合。",prin:"在定涡盘内按轨迹公转（不自转），使工作腔连续由外向内收缩→连续吸气/压缩/排气。",fault:"轴承/防自转机构磨损→轨迹失准、效率下降。检修：查异响与振动，更换总成。"},
+acChamber:{name:"六个工作腔",desc:"定/动涡盘啮合形成的月牙腔，由外向内共六个（教材原文）。",prin:"外侧腔吸气、中间腔压缩、中心腔排气；各腔处于不同压缩状况，保证连续不断吸气压缩排气。",fault:"密封条老化→腔间泄漏、制冷不足。检修：查密封与压缩性能。"},
+acDischarge:{name:"排气阀片（中心孔）",desc:"定涡盘中心孔处的排气阀片。",prin:"压缩到位的气体经中心孔顶开阀片排出；涡旋式不需要进气阀，只有排气阀（视野拓展）。",fault:"阀片疲劳/卡滞→排气不畅、过压。检修：查阀片，更换压缩机。"},
+acFilter:{name:"吸气滤芯",desc:"压缩机吸气口滤芯（教材：气体通过滤芯吸到定涡盘外部）。",prin:"过滤回气杂质保护涡旋腔；堵塞→吸气不足。",fault:"堵塞→制冷不足。检修：更换空调滤芯/滤芯（表6-21）。"},
+acMotor:{name:"驱动电机（电动压缩机）",desc:"以动力电池为动力来源的驱动电机，与压缩机、空调控制单元结合为一体。",prin:"高压电驱动电机旋转带动动涡盘公转；转速高、振动小、噪声低。",fault:"绕组/轴承/控制故障→压缩机不转（表6-21 更换空调压缩机）。检修：高压断电放电后查绝缘与供电。"},
+acCtrl:{name:"空调控制单元",desc:"与压缩机一体的控制单元（教材6.3.1）。",prin:"按需求控制压缩机转速与保护；温度过高时保护停机→制冷时断时续（表6-21）。",fault:"温度过高→更换空调控制单元（表6-21）。检修：查散热与供电。"},
+acChip:{name:"陶瓷 PTC 芯片",desc:"黏接式陶瓷 PTC 的发热元件，多个芯片用耐高温树脂胶黏接（教材6.3.1）。",prin:"正温度系数：温度升高电阻增大→发热自动降低，恒温安全。",fault:"芯片开裂/胶老化→发热不均、绝缘下降。检修：查绝缘与功率，更换加热器。"},
+acFin:{name:"铝波纹散热片",desc:"黏接式陶瓷 PTC 两侧的铝波纹散热片。",prin:"把芯片热量传给流经空气/冷却液；波纹增大换热面积。",fault:"积尘/变形→换热差、过热。检修：清洁或更换。"},
+acTube:{name:"镍铁合金丝发热管",desc:"金属管状 PTC 的发热管（镍铁合金丝）。",prin:"电阻发热经管壁传给铝散热片；通常与温度控制器、热熔断器配套使用保证安全。",fault:"丝断/管壁击穿→不热或漏电。检修：查阻值与绝缘，更换加热器。"},
+acAlFin:{name:"铝散热片（管状式）",desc:"金属管状 PTC 外部镶铝散热片。",prin:"散热效果好，把发热管热量带走供采暖回路。",fault:"积尘→过热保护频繁。检修：清洁。"},
+acThermo:{name:"温度控制器（配套）",desc:"金属管状 PTC 配套的温度控制器。",prin:"超温切断供电防过热，与热熔断器双重保护。",fault:"触点失效→不加热或无保护。检修：查通断温度点，更换。"},
+acFuse:{name:"热熔断器（配套）",desc:"金属管状 PTC 配套的热熔断器（一次性超温熔断）。",prin:"温度超限熔断切断电路，最后一道防过热保护。",fault:"熔断后不加热。检修：查超温根因后更换同规格件。"},
+acComp:{name:"空调压缩机（制冷循环）",desc:"图6-26 循环起点：受高压电驱动把低温低压气态制冷剂压缩为高温高压气态。",prin:"压缩升压升温，为冷凝放热创造条件。",fault:"故障→不制冷/系统无法启动（表6-21 更换空调压缩机）。"},
+acCond:{name:"冷凝器",desc:"图6-26：高温高压气态制冷剂在此把热量传给车外空气变为液态。",prin:"放热冷凝：气态→液态，热量排到车外。",fault:"脏堵/风扇失效→冷凝不良、高压过高。检修：清洁翅片、查风扇。"},
+acDryer:{name:"储液干燥瓶",desc:"图6-26：液态制冷剂经储液干燥瓶干燥过滤。",prin:"储存液态制冷剂、吸收水分过滤杂质，防冰堵与腐蚀。",fault:"干燥剂饱和→水分过高（表6-21 更换新的制冷剂/干燥瓶）。检修：按手册更换。"},
+acValve:{name:"膨胀阀",desc:"图6-26：液态制冷剂经膨胀阀温度压力降低变为气液混合。",prin:"节流降压降温，为蒸发器吸热创造条件；开度决定供液量。",fault:"开度过大→调小开度；损坏→更换膨胀阀（表6-21）。"},
+acEvap:{name:"蒸发器",desc:"图6-26：气液混合制冷剂在此吸收车内空气热量变为低温低压气态。",prin:"吸热蒸发：车内空气被冷却除湿，制冷剂气态回压缩机。",fault:"脏堵/结冰→风量小不制冷。检修：清洁、查滤芯与鼓风。"},
+acPtc:{name:"PTC 加热器（制热循环）",desc:"图6-27：高压电作用下对冷却液加热变为高温冷却液。",prin:"正温度系数自限温发热，节能恒温安全。",fault:"不热查高压供电/温度传感器/配套保护件。"},
+acPump:{name:"加热器水泵",desc:"图6-27：把高温冷却液抽入加热芯体。",prin:"驱动采暖冷却液循环：PTC→加热芯体→回 PTC。",fault:"泵不转→无热风。检修：查供电与泵体。"},
+acCore:{name:"加热芯体",desc:"图6-27：高温冷却液流经的换热芯体。",prin:"空气流过芯体吸收冷却液热量变为热风。",fault:"堵塞/泄漏→不热或湿雾。检修：查管路渗漏与芯体通畅。"},
+acEvapCore:{name:"蒸发芯体",desc:"图6-27 风道中的蒸发芯体（制冷除湿用）。",prin:"制热时空气也可流经它除湿后再加热（风道布置示意）。",fault:"脏堵→风量小。检修：清洁/换滤芯。"},
+acBlower:{name:"鼓风机",desc:"图6-27：驱动车外新风/车内循环风流过芯体。",prin:"风量由调速模块控制；失效→出风口无风（表6-21）。",fault:"失效→更换鼓风机；调速模块烧坏→无法调节风量（表6-21）。"},
+acOutlet:{name:"出风口",desc:"图6-27：热风出口。",prin:"吸收热量后的空气从此排出提高车内温度。",fault:"无风查鼓风机/风门/滤芯。"},
+acTempSensor:{name:"PTC 温度传感器",desc:"检测温度供控制与保护（教材构造列表）。",prin:"硅化物线性 PTC 热敏电阻常用于温度传感器（视野拓展）。",fault:"失效→系统无法启动/制冷时断时续（表6-21 更换）。"}};
+var AC_STATE_TXT={
+normal:"正常运行：压缩机连续吸气压缩排气；PTC 按外界温度自限温发热；制冷/制热循环正常。",
+compFail:"空调压缩机故障：动涡盘停转、无排气（模型光点停止）。对应表6-21：系统无法启动/不制冷→更换空调压缩机；检修前高压断电+放电。",
+sensorFail:"PTC 温度传感器失效：自限温反馈丢失，模型演示发热失控全功率闪红警示。对应表6-21：更换 PTC 温度传感器。",
+overheat:"空调控制单元温度过高：保护性间歇停机→制冷时断时续（模型压缩机blink停转）。对应表6-21：更换空调控制单元。"};
+var AC_OFF_SCROLL={acFixed:[0,1.2,0],acOrbit:[0,0.6,0],acChamber:[0,0.3,0],acDischarge:[0,1.8,0],acFilter:[0,-0.4,1.4],acMotor:[0,-1.4,0],acCtrl:[1.6,0.6,0]};
+var AC_OFF_PTCC={acChip:[0,1.0,0],acFin:[0,0.5,1.2],acTempSensor:[1.5,0.6,0]};
+var AC_OFF_PTCM={acTube:[0,1.0,0],acAlFin:[0,0.5,1.2],acThermo:[-1.6,0.6,0],acFuse:[1.6,0.6,0]};
+var ac={ready:false,type:"scroll",renderer:null,scene:null,camera:null,groups:{},pick:[],ctl:{theta:0.8,phi:1.05,radius:7},explode:0,shellOp:0.25,shellMat:null,run:true,state:"normal",temp:10,orbitGrp:null,chamberDots:[],dischargeMat:null,chipMats:[],tubeMat:null,extra:[],last:0,moved:0,lastTxt:""};
+function acInit(){
+  if(ac.ready)return;
+  var holder=document.getElementById("ac3dHolder");
+  try{ac.renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){holder.textContent="当前环境不支持 3D。";return;}
+  ac.ready=true;
+  ac.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  holder.appendChild(ac.renderer.domElement);
+  ac.scene=new THREE.Scene();
+  ac.scene.background=new THREE.Color(0x101623);
+  ac.camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+  ac.scene.add(new THREE.HemisphereLight(0xcfd8e8,0x1a2030,0.95));
+  var dl=new THREE.DirectionalLight(0xffffff,0.85);dl.position.set(5,8,6);ac.scene.add(dl);
+  acBuild("scroll");
+  function fit(){var w=holder.clientWidth,hh=holder.clientHeight;if(w<10||hh<10)return;ac.renderer.setSize(w,hh);ac.camera.aspect=w/hh;ac.camera.updateProjectionMatrix();}
+  fit();
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(holder);
+  var el=ac.renderer.domElement,pts={},pinch=0;
+  el.addEventListener("pointerdown",function(e){el.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};ac.moved=0;var v=Object.values(pts);if(v.length===2)pinch=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);});
+  el.addEventListener("pointermove",function(e){var pt=pts[e.pointerId];if(!pt)return;var dx=e.clientX-pt.x,dy=e.clientY-pt.y;pt.x=e.clientX;pt.y=e.clientY;ac.moved+=Math.abs(dx)+Math.abs(dy);var v=Object.values(pts);if(v.length===1){ac.ctl.theta-=dx*0.006;ac.ctl.phi=Math.max(0.15,Math.min(2.9,ac.ctl.phi-dy*0.006));}else if(v.length===2){var d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y);if(pinch>0)ac.ctl.radius=Math.max(3,Math.min(20,ac.ctl.radius*pinch/d));pinch=d;}});
+  function up(e){var single=Object.keys(pts).length===1;delete pts[e.pointerId];pinch=0;if(single&&ac.moved<8)acPick(e);}
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointercancel",up);
+  el.addEventListener("wheel",function(e){e.preventDefault();ac.ctl.radius=Math.max(3,Math.min(20,ac.ctl.radius*Math.pow(1.0015,e.deltaY)));},{passive:false});
+  function typeBtn(id,type,txt){document.getElementById(id).addEventListener("click",function(){["a3TypeScroll","a3TypePtcC","a3TypePtcM"].forEach(function(x){document.getElementById(x).classList.remove("on");});this.classList.add("on");acBuild(type);document.getElementById("a3Info").textContent=txt;});}
+  typeBtn("a3TypeScroll","scroll","涡旋压缩机：动涡盘公转（不自转），六工作腔由外向内缩小→连续吸气/压缩/排气；中心阀片排气、外周滤芯吸气。点击部件看讲解。");
+  typeBtn("a3TypePtcC","ptcC","黏接陶瓷 PTC：陶瓷芯片+铝波纹散热片+树脂胶黏接。拖外界温度滑杆：温度升高→电阻增大→发热降低（自限温）。点击部件看讲解。");
+  typeBtn("a3TypePtcM","ptcM","金属管状 PTC：镍铁合金丝发热管+镶铝散热片，配套温度控制器+热熔断器。拖温度滑杆看自限温。点击部件看讲解。");
+  document.getElementById("a3Run").addEventListener("click",function(){ac.run=!ac.run;this.classList.toggle("on",ac.run);this.textContent=ac.run?"运行":"停止";});
+  document.getElementById("a3State").addEventListener("change",function(e){ac.state=e.target.value;document.getElementById("a3Info").textContent=AC_STATE_TXT[ac.state];});
+  document.getElementById("a3Temp").addEventListener("input",function(e){ac.temp=+e.target.value;document.getElementById("a3TempVal").textContent=ac.temp;});
+  document.getElementById("a3Explode").addEventListener("input",function(e){ac.explode=e.target.value/100;});
+  document.getElementById("a3Shell").addEventListener("input",function(e){ac.shellOp=e.target.value/100;});
+  document.getElementById("a3PopClose").addEventListener("click",function(){document.getElementById("a3Pop").style.display="none";});
+  acCycle2d();acHeat2d();acComp2d();acPtc2d();
+}
+function acBuild(type){
+  ac.type=type;
+  (ac.extra||[]).forEach(function(o){ac.scene.remove(o);});ac.extra=[];
+  for(var k in ac.groups)ac.scene.remove(ac.groups[k]);
+  ac.groups={};ac.pick=[];ac.chamberDots=[];ac.chipMats=[];ac.orbitGrp=null;ac.dischargeMat=null;ac.tubeMat=null;ac.shellMat=null;
+  function grp(id){var g=new THREE.Group();g.userData.mid=id;ac.groups[id]=g;ac.scene.add(g);return g;}
+  function reg(g,mesh){mesh.userData.mid=g.userData.mid;g.add(mesh);ac.pick.push(mesh);return mesh;}
+  function mat(color,op){var m=new THREE.MeshStandardMaterial({color:color,roughness:0.45,metalness:0.35,transparent:true,opacity:(op===undefined?1:op)});m.transparent=m.opacity<0.999;m.depthWrite=m.opacity>=0.999;return m;}
+  function bx(g,w,hh,d,color,x,y,z,op){var mesh=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),mat(color,op));mesh.position.set(x,y,z);return reg(g,mesh);}
+  function cy(g,r,len,color,x,y,z,axis,op){var mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,22),mat(color,op));if(axis==="z")mesh.rotation.x=Math.PI/2;if(axis==="x")mesh.rotation.z=Math.PI/2;mesh.position.set(x,y,z);return reg(g,mesh);}
+  function spiral(g,color,phase,y){
+    for(var i=0;i<44;i++){
+      var t=i/44*2.6*2*Math.PI;
+      var r=0.22+0.62*t/(2.6*2*Math.PI);
+      var a=t+phase;
+      var mesh=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.3,0.06),mat(color));
+      mesh.position.set(r*Math.cos(a),y,r*Math.sin(a));
+      mesh.rotation.y=-a;
+      mesh.userData.mid=g.userData.mid;g.add(mesh);ac.pick.push(mesh);
+    }
+  }
+  if(type==="scroll"){
+    var g=grp("acFixed");
+    cy(g,1.15,0.1,0x4a5a74,0,-0.2,0,"y");
+    spiral(g,0x2f6fed,0,0);
+    g=grp("acOrbit");ac.orbitGrp=g;
+    cy(g,1.0,0.08,0x8b93a5,0,0.12,0,"y");
+    spiral(g,0xff7a1a,Math.PI,0.28);
+    g=grp("acChamber");
+    for(var c=0;c<6;c++){
+      var dm=new THREE.MeshStandardMaterial({color:0x7fd6a4,emissive:0x7fd6a4,emissiveIntensity:0.7});
+      var dot=new THREE.Mesh(new THREE.SphereGeometry(0.07,10,10),dm);
+      dot.userData.mid="acChamber";dot.userData.idx=c;g.add(dot);ac.pick.push(dot);ac.chamberDots.push(dot);
+    }
+    g=grp("acDischarge");
+    var dv=cy(g,0.12,0.25,0xe8b36a,0,0.5,0,"y");ac.dischargeMat=dv.material;
+    g=grp("acFilter");
+    var ft=new THREE.Mesh(new THREE.TorusGeometry(1.25,0.09,10,30),mat(0x35c46f));ft.rotation.x=Math.PI/2;ft.position.y=-0.05;reg(g,ft);
+    g=grp("acMotor");cy(g,0.7,0.7,0x2e8b57,0,-0.75,0,"y");
+    g=grp("acCtrl");bx(g,0.5,0.4,0.3,0x4a5a74,1.5,0.3,0);
+    /* 壳体（归入定涡盘组，随爆炸移动） */
+    var sh=cy(g,1.35,1.5,0x8b93a5,0,0.1,0,"y",ac.shellOp);ac.shellMat=sh.material;
+  }else if(type==="ptcC"){
+    var g2=grp("acChip");
+    bx(g2,2.6,0.12,1.2,0x30343c,0,-0.25,0);bx(g2,2.6,0.12,1.2,0x30343c,0,0.25,0);
+    for(var i2=0;i2<6;i2++){var cm=bx(g2,0.3,0.36,1.0,0xc98a8a,-1.05+i2*0.42,0,0);ac.chipMats.push(cm.material);}
+    g2=grp("acFin");
+    for(var f2=0;f2<12;f2++){bx(g2,0.05,0.6,1.1,0xb8bec9,-1.2+f2*0.22,0,0.68);bx(g2,0.05,0.6,1.1,0xb8bec9,-1.2+f2*0.22,0,-0.68);}
+    g2=grp("acTempSensor");cy(g2,0.06,0.5,0x35c46f,1.5,0,0.3,"x");cy(g2,0.03,0.6,0xe33b3b,1.7,0.1,0.3,"x");cy(g2,0.03,0.6,0x30343c,1.7,-0.1,0.3,"x");
+  }else{
+    var g3=grp("acTube");
+    var tm=cy(g3,0.12,2.4,0x9aa2b1,0,0,0,"x");ac.tubeMat=tm.material;
+    g3=grp("acAlFin");
+    for(var f3=0;f3<16;f3++){bx(g3,0.04,0.8,1.0,0xb8bec9,-1.1+f3*0.147,0,0);}
+    g3=grp("acThermo");bx(g3,0.35,0.25,0.2,0x4a5a74,-1.5,0.3,0);
+    g3=grp("acFuse");cy(g3,0.07,0.3,0xe8b36a,1.5,0.3,0,"x");
+  }
+  for(var gk in ac.groups)ac.groups[gk].userData.base=ac.groups[gk].position.clone();
+}
+function acPick(e){
+  var el=ac.renderer.domElement,rect=el.getBoundingClientRect();
+  var nd=new THREE.Vector2(((e.clientX-rect.left)/rect.width)*2-1,-((e.clientY-rect.top)/rect.height)*2+1);
+  var rc=new THREE.Raycaster();rc.setFromCamera(nd,ac.camera);
+  var hits=rc.intersectObjects(ac.pick,false);
+  var pop=document.getElementById("a3Pop");
+  if(!hits.length){pop.style.display="none";return;}
+  var info=AC_POP[hits[0].object.userData.mid];
+  if(!info){pop.style.display="none";return;}
+  document.getElementById("a3PopName").textContent=info.name;
+  document.getElementById("a3PopDesc").textContent=info.desc;
+  document.getElementById("a3PopPrin").textContent=info.prin;
+  document.getElementById("a3PopFault").textContent=info.fault;
+  var stTxt="当前状况："+document.getElementById("a3State").selectedOptions[0].textContent+"。";
+  if(ac.state!=="normal")stTxt+=AC_STATE_TXT[ac.state];
+  document.getElementById("a3PopState").textContent=stTxt;
+  pop.style.display="block";
+  document.getElementById("a3Info").textContent="【"+info.name+"】"+info.desc;
+}
+function acTick(now){
+  if(!ac.ready)return;
+  var dt=Math.min(0.1,(now-(ac.last||now))/1000);ac.last=now;
+  var t=now/1000;
+  var OFF=(ac.type==="scroll")?AC_OFF_SCROLL:(ac.type==="ptcC")?AC_OFF_PTCC:AC_OFF_PTCM;
+  for(var k in ac.groups){var o=OFF[k]||[0,0,0];ac.groups[k].position.set(o[0]*ac.explode,o[1]*ac.explode,o[2]*ac.explode);}
+  if(ac.type==="scroll"){
+    var run=ac.run&&ac.state!=="compFail";
+    if(ac.state==="overheat")run=run&&(Math.sin(t*1.5)>-0.2); /* 时断时续 */
+    if(ac.orbitGrp&&run){
+      var w=t*2.2;
+      ac.orbitGrp.position.set(0.12*Math.cos(w)+AC_OFF_SCROLL.acOrbit[0]*ac.explode,AC_OFF_SCROLL.acOrbit[1]*ac.explode,0.12*Math.sin(w)+AC_OFF_SCROLL.acOrbit[2]*ac.explode);
+    }
+    ac.chamberDots.forEach(function(dot){
+      var frac=(t*0.18+dot.userData.idx/6)%1;
+      var r=0.95-0.72*frac;
+      var a=dot.userData.idx/6*2*Math.PI+t*0.6;
+      dot.position.set(r*Math.cos(a),0.2,r*Math.sin(a));
+      dot.visible=run;
+      var heat=frac;
+      dot.material.color.setRGB(0.3+0.7*heat,0.8-0.5*heat,0.6-0.4*heat);
+      dot.material.emissive.setRGB(0.2+0.5*heat,0.4-0.25*heat,0.3-0.2*heat);
+    });
+    if(ac.dischargeMat)ac.dischargeMat.emissive.setRGB(run?(0.4+0.3*Math.sin(t*6)):0,run?0.2:0,0.02);
+    if(ac.shellMat){ac.shellMat.opacity=ac.shellOp;ac.shellMat.transparent=ac.shellOp<0.999;ac.shellMat.depthWrite=ac.shellOp>=0.999;}
+    var st2="压缩机："+(run?"连续吸气/压缩/排气":"停机")+(ac.state==="overheat"?"（保护间歇）":"")+" · 工作腔光点由外向内=吸气→压缩→排气 · 中心阀片闪=排气";
+    if(st2!==ac.lastTxt){ac.lastTxt=st2;document.getElementById("a3Info").textContent=st2;}
+  }else{
+    /* PTC 自限温：开关型示意，居里点约40℃ */
+    var power=(ac.state==="sensorFail")?1:(ac.temp<40?1:Math.max(0.12,1-(ac.temp-40)/22));
+    if(!ac.run)power=0;
+    var glow=power;
+    ac.chipMats.forEach(function(m){
+      if(ac.state==="sensorFail")m.emissive.setRGB(0.5+0.4*Math.sin(t*8),0.08,0.03);
+      else m.emissive.setRGB(0.55*glow,0.16*glow,0.03*glow);
+    });
+    if(ac.tubeMat){
+      if(ac.state==="sensorFail")ac.tubeMat.emissive.setRGB(0.5+0.4*Math.sin(t*8),0.08,0.03);
+      else ac.tubeMat.emissive.setRGB(0.55*glow,0.16*glow,0.03*glow);
+    }
+    var rTxt=(ac.temp<40)?"低（示意）":"急增（开关型非线性）";
+    var st3="外界温度 "+ac.temp+"℃ · PTC 电阻："+rTxt+" · 发热功率 "+Math.round(power*100)+"%"+(ac.state==="sensorFail"?" · 传感器失效：自限温反馈丢失，全功率闪红警示":" · 温度升高→电阻增大→发热降低（自限温）");
+    if(st3!==ac.lastTxt){ac.lastTxt=st3;document.getElementById("a3Info").textContent=st3;}
+  }
+  var c=ac.ctl;
+  ac.camera.position.set(c.radius*Math.sin(c.phi)*Math.sin(c.theta),c.radius*Math.cos(c.phi),c.radius*Math.sin(c.phi)*Math.cos(c.theta));
+  ac.camera.lookAt(0,0,0);
+  ac.renderer.render(ac.scene,ac.camera);
+}
+function acInfoSet(id,el){var info=AC_POP[id];if(info)document.getElementById(el).textContent="【"+info.name+"】"+info.desc+" 原理："+info.prin+" 检修："+info.fault;}
+function acCycle2d(){
+  var svg=document.getElementById("acCycleSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function node(id,x,y,w,hh,label,fill){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:8,fill:fill||"#1c2536",stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){acInfoSet(id,"acCycleInfo");});
+    return g;
+  }
+  function path(d,c){svgEl("path",{d:d,fill:"none",stroke:c,"stroke-width":4},root);}
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  node("acComp",80,240,140,50,"空调压缩机","#4a3a6a");
+  node("acCond",300,220,260,90,"冷凝器","#5a2a2a");
+  node("acDryer",700,190,60,80,"储液干燥瓶","#2a4a3a");
+  node("acValve",660,55,90,40,"膨胀阀","#2a4a4a");
+  node("acEvap",380,55,140,40,"蒸发器","#6a2a2a");
+  path("M220 265L300 265","#e33b3b");
+  path("M560 265L730 265L730 270","#35c46f");
+  path("M730 190L730 75L750 75","#35c46f");
+  path("M660 75L520 75","#7fd6d6");
+  path("M380 75L150 75L150 240","#2f6fed");
+  txt(260,255,"高温高压气态","#e33b3b",10);
+  txt(640,255,"液态","#35c46f",10);
+  txt(760,140,"液态","#35c46f",10);
+  txt(590,65,"气液混合","#7fd6d6",10);
+  txt(260,65,"低温低压气态","#2f6fed",10);
+  txt(500,325,"图6-26：蒸发器吸热→压缩机升压→冷凝器放热→干燥过滤→膨胀阀节流→回蒸发器 · 正交走线 · 点击部件看讲解","#8fa0bf",11);
+}
+function acHeat2d(){
+  var svg=document.getElementById("acHeatSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function node(id,x,y,w,hh,label,fill){
+    var g=svgEl("g",{"class":"node"},root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:8,fill:fill||"#1c2536",stroke:"#8b93a5","stroke-width":2},g);
+    var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":12},g);
+    t.textContent=label;
+    g.addEventListener("click",function(){acInfoSet(id,"acHeatInfo");});
+    return g;
+  }
+  function path(d,c,dash){var p=svgEl("path",{d:d,fill:"none",stroke:c,"stroke-width":3},root);if(dash)p.setAttribute("stroke-dasharray","6 4");return p;}
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  node("acBlower",60,140,100,80,"鼓风机","#3a3a4a");
+  node("acEvapCore",250,250,140,45,"蒸发芯体","#4a3a6a");
+  node("acCore",250,150,140,50,"加热芯体","#6a3a3a");
+  node("acOutlet",250,40,140,45,"出风口","#3a4a3a");
+  node("acPtc",600,40,180,55,"PTC加热器","#6a2a2a");
+  node("acPump",600,150,90,40,"加热器水泵","#2a3a5a");
+  /* 冷却液回路：PTC→泵→加热芯体（红）；加热芯体→PTC（蓝） */
+  path("M690 95L690 150","#e33b3b");
+  path("M600 170L480 170L480 120L320 120L320 150","#e33b3b");
+  path("M390 175L450 175L450 230L560 230L560 67L600 67","#2f6fed");
+  /* 空气路径：鼓风机→蒸发芯体→加热芯体→出风口（灰虚线） */
+  path("M160 180L200 180L200 272L250 272","#8fa0bf",true);
+  path("M320 250L320 200","#8fa0bf",true);
+  path("M250 175L220 175L220 62L250 62","#8fa0bf",true);
+  txt(700,125,"高温","#e33b3b",10);
+  txt(520,163,"高温冷却液","#e33b3b",10);
+  txt(505,222,"低温冷却液","#2f6fed",10);
+  txt(180,168,"自然风/循环风","#8fa0bf",10);
+  txt(330,228,"吸热后","#8fa0bf",10);
+  txt(205,110,"热风","#e8b36a",10);
+  txt(430,300,"图6-27：PTC 加热冷却液→水泵→加热芯体；鼓风机空气流过芯体吸热→出风口热风 · 正交走线 · 点击部件看讲解","#8fa0bf",11);
+}
+function acComp2d(){
+  var svg=document.getElementById("acCompSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function spiralPath(cx,cy2,phase,color,g){
+    var d="";
+    for(var i=0;i<=60;i++){
+      var t=i/60*2.6*2*Math.PI;
+      var r=14+62*t/(2.6*2*Math.PI);
+      var a=t+phase;
+      d+=(i?"L":"M")+(cx+r*Math.cos(a)).toFixed(1)+" "+(cy2+r*Math.sin(a)).toFixed(1);
+    }
+    svgEl("path",{d:d,fill:"none",stroke:color,"stroke-width":7,"stroke-linecap":"round"},g);
+  }
+  var gf=svgEl("g",{"class":"node"},root);
+  svgEl("circle",{cx:280,cy:160,r:110,fill:"none",stroke:"#33405e","stroke-width":3},gf);
+  spiralPath(280,160,0,"#2f6fed",gf);
+  gf.addEventListener("click",function(){acInfoSet("acFixed","acCompInfo");});
+  var go=svgEl("g",{"class":"node"},root);
+  spiralPath(292,160,Math.PI,"#ff7a1a",go);
+  go.addEventListener("click",function(){acInfoSet("acOrbit","acCompInfo");});
+  var gc=svgEl("g",{"class":"node"},root);
+  for(var c=0;c<6;c++){
+    var rr=95-c*14;
+    var aa=c/6*2*Math.PI+0.5;
+    svgEl("circle",{cx:280+rr*Math.cos(aa),cy:160+rr*Math.sin(aa),r:9-c,fill:"#7fd6a4",opacity:0.85},gc);
+  }
+  gc.addEventListener("click",function(){acInfoSet("acChamber","acCompInfo");});
+  var gd=svgEl("g",{"class":"node"},root);
+  svgEl("circle",{cx:280,cy:160,r:12,fill:"#e8b36a"},gd);
+  gd.addEventListener("click",function(){acInfoSet("acDischarge","acCompInfo");});
+  var gfl=svgEl("g",{"class":"node"},root);
+  svgEl("circle",{cx:280,cy:160,r:122,fill:"none",stroke:"#35c46f","stroke-width":6,"stroke-dasharray":"10 6"},gfl);
+  gfl.addEventListener("click",function(){acInfoSet("acFilter","acCompInfo");});
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  txt(280,300,"蓝=定涡盘（固定）· 橙=动涡盘（公转·相位差180°）· 绿点=六工作腔由外向内缩小 · 中心=排气阀片 · 外圈=吸气滤芯","#8fa0bf",11);
+  txt(720,80,"涡旋式优点（原文）","#e8b36a",13);
+  ["振动小、噪声低","使用寿命长、质量轻","转速高","不需要进气阀，只有排气阀","简化构造、消除气阀压力损失","提高压缩效率"].forEach(function(l,i){txt(720,110+i*26,l,"#c6d2e8",12);});
+  txt(720,285,"点击左图区域看讲解","#8fa0bf",11);
+}
+function acPtc2d(){
+  var svg=document.getElementById("acPtcSvg");svg.innerHTML="";
+  var root=svgEl("g",{},svg);
+  function region(id,x,y,w,hh,fill,label,parent){
+    var g=svgEl("g",{"class":"node"},parent||root);
+    svgEl("rect",{x:x,y:y,width:w,height:hh,rx:4,fill:fill,stroke:"#33405e","stroke-width":1.5,opacity:0.92},g);
+    if(label){var t=svgEl("text",{x:x+w/2,y:y+hh/2+4,"text-anchor":"middle",fill:"#dfe6f2","font-size":11},g);t.textContent=label;}
+    g.addEventListener("click",function(){acInfoSet(id,"acPtcInfo");});
+    return g;
+  }
+  function txt(x,y,s2,c,size){var t=svgEl("text",{x:x,y:y,"text-anchor":"middle",fill:c||"#8fa0bf","font-size":size||11},root);t.textContent=s2;return t;}
+  txt(250,26,"黏接式陶瓷 PTC（图6-25）","#8fa0bf",12);
+  txt(750,26,"金属管状 PTC","#8fa0bf",12);
+  svgEl("rect",{x:60,y:50,width:380,height:150,rx:8,fill:"none",stroke:"#8b93a5","stroke-width":3},root);
+  for(var i=0;i<6;i++){region("acChip",85+i*58,90,40,70,"#c98a8a","芯片");}
+  for(var f=0;f<12;f++){svgEl("line",{x1:75+f*31,y1:55,x2:75+f*31,y2:85,stroke:"#b8bec9","stroke-width":4},root);svgEl("line",{x1:75+f*31,y1:165,x2:75+f*31,y2:195,stroke:"#b8bec9","stroke-width":4},root);}
+  region("acFin",60,205,380,26,"#b8bec9","铝波纹散热片（上下两侧）");
+  txt(250,250,"耐高温树脂胶黏接多芯片 · 散热好、电气性能稳定","#8fa0bf",11);
+  svgEl("rect",{x:560,y:60,width:380,height:120,rx:8,fill:"none",stroke:"#8b93a5","stroke-width":3},root);
+  region("acTube",580,105,340,30,"#9aa2b1","镍铁合金丝发热管");
+  for(var f2=0;f2<16;f2++){svgEl("line",{x1:580+f2*22,y1:65,x2:580+f2*22,y2:100,stroke:"#b8bec9","stroke-width":4},root);svgEl("line",{x1:580+f2*22,y1:140,x2:580+f2*22,y2:175,stroke:"#b8bec9","stroke-width":4},root);}
+  region("acAlFin",560,185,380,24,"#b8bec9","外部镶铝散热片");
+  region("acThermo",600,225,150,32,"#4a5a74","温度控制器（配套）");
+  region("acFuse",780,225,150,32,"#e8b36a","热熔断器（配套）");
+  txt(750,272,"配套保护更安全 · 散热效果好","#8fa0bf",11);
+}
 /* SECTION: cp-guide */
 var CP_STATES=[
 {id:"open",name:"未连接",s3:false,s2:false,k:false,v1:"12V",v2:"—",cc:"开路",
@@ -6158,7 +6591,7 @@ function setView(v){
   if(!renderer&&v==="3d")v="2d";
   state.view=v;
   hideInfoCard();
-  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk"),isStr=(v==="str");
+  var is2d=(v==="2d"),isCmp=(v==="cmp"),isChg=(v==="chg"),isBms=(v==="bms"),isTh=(v==="th"),isSafe=(v==="safe"),isDiag=(v==="diag"),isQuiz=(v==="quiz"),isHome=(v==="home"),isProg=(v==="prog"),isMot=(v==="mot"),isHvs=(v==="hvs"),isBrk=(v==="brk"),isStr=(v==="str"),isAc=(v==="ac");
   document.getElementById("viewMot").style.display=isMot?"block":"none";
   if(isMot)motInit();
   document.getElementById("viewHvs").style.display=isHvs?"block":"none";
@@ -6167,6 +6600,8 @@ function setView(v){
   if(isBrk)brkInit();
   document.getElementById("viewStr").style.display=isStr?"block":"none";
   if(isStr)strInit();
+  document.getElementById("viewAc").style.display=isAc?"block":"none";
+  if(isAc)acInit();
   document.getElementById("viewHome").style.display=isHome?"block":"none";
   document.getElementById("viewProg").style.display=isProg?"block":"none";
   if(isHome)clsHomeRender();
@@ -6180,7 +6615,7 @@ function setView(v){
   document.getElementById("viewBms").style.display=isBms?"block":"none";
   document.getElementById("viewTh").style.display=isTh?"block":"none";
   document.getElementById("viewSafe").style.display=isSafe?"block":"none";
-  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk||isStr)?"hidden":"visible";
+  if(renderer&&renderer.domElement)renderer.domElement.style.visibility=(is2d||isCmp||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot||isHvs||isBrk||isStr||isAc)?"hidden":"visible";
   document.getElementById("toolbar").style.display=(isCmp||isChg||isBms||isTh||isSafe||isDiag||isQuiz||isHome||isProg||isMot)?"none":"block";
   if(isBms)bmsInit();
   if(isTh){thInit();thSyncArch();}
@@ -6255,6 +6690,7 @@ function loop(){
   if(state.view==="hvs")hvsTick(now);
   if(state.view==="brk")brkTick(now);
   if(state.view==="str")strTick(now);
+  if(state.view==="ac")acTick(now);
   if((state.scenario||state.view==="chg")&&state.view!=="cmp")applyHighlight();
   if(state.view==="cmp")cmpRender(now);
   else if(renderer&&(state.view==="3d"||state.view==="chg"))renderer.render(scene,camera);
@@ -6462,6 +6898,8 @@ function bindUI(){
   document.getElementById("brkBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("strBtn").addEventListener("click",function(){setView("str");});
   document.getElementById("strBack").addEventListener("click",function(){setView("3d");});
+  document.getElementById("acBtn").addEventListener("click",function(){setView("ac");});
+  document.getElementById("acBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("motBack").addEventListener("click",function(){setView("3d");});
   document.getElementById("detailBtn").insertAdjacentHTML("afterend","<button id=\"motEnterBtn\" style=\"display:none;margin-top:8px;width:100%;border:1px solid #ff7a1a;background:#2a1c10;color:#ff9a4d;border-radius:8px;padding:9px;font-size:13px;min-height:40px\">进入电机专题 →</button>");
   document.getElementById("motEnterBtn").addEventListener("click",function(){setView("mot");});
